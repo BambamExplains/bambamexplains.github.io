@@ -36,6 +36,14 @@ input:focus{border-color:#f5b800;box-shadow:0 0 0 4px #fff1bf}
 .foot{margin-top:40px;font-size:14px;color:#888}
 .sub{display:inline-block;background:#ff0000;color:#fff!important;text-decoration:none;font-weight:800;font-size:18px;padding:14px 34px;border-radius:999px;box-shadow:0 4px 12px rgba(255,0,0,.25)}
 .sub:hover{background:#d90000}
+.shop{margin:0 0 24px;padding:18px;border:2px solid #111;border-radius:16px;text-align:center;background:#fffbea}
+.shop-t{font-weight:800;font-size:16px;margin-bottom:12px}
+.gift{display:block;background:#f5b800;color:#111!important;text-decoration:none;font-weight:800;font-size:19px;padding:15px 18px;border-radius:12px;box-shadow:0 4px 12px rgba(245,184,0,.35)}
+.gift:hover{background:#e5aa00}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.chips a{flex:1;min-width:90px;border:2px solid #111;border-radius:999px;padding:9px 10px;color:#111;text-decoration:none;font-weight:700;font-size:15px;background:#fff}
+.chips a:hover{background:#fff1bf}
+.disc{font-size:11px;color:#999;margin-top:10px}
 </style>
 <script data-goatcounter="https://bambamexplains.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -65,13 +73,35 @@ function draw(){sug.innerHTML=hits.map((i,n)=>`<div data-i="${i}" class="${n===s
 q.addEventListener("input",()=>{hits=find(q.value);sel=0;draw()});
 q.addEventListener("keydown",e=>{if(e.key==="ArrowDown"){sel=Math.min(sel+1,hits.length-1);draw();e.preventDefault()}else if(e.key==="ArrowUp"){sel=Math.max(sel-1,0);draw();e.preventDefault()}else if(e.key==="Enter"&&hits.length)show(hits[sel])});
 sug.addEventListener("click",e=>{const d=e.target.closest("div[data-i]");if(d)show(+d.dataset.i)});
+const TAG="bambamexplain-21";
+const MERCH=new Set(["English Premier League","English Football League - Championship","English Football League - League One","English Football League - League Two","Scottish Premiership","Spanish La Liga","German Bundesliga","Italian Serie A","French Ligue 1","Dutch Eredivisie","Portuguese Liga","Saudi Pro League","US Major League Soccer"]);
+const amz=q=>"https://www.amazon.co.uk/s?k="+encodeURIComponent(q)+"&tag="+TAG;
+function shop(i){
+ const club=T[i][0],cty=T[i][1],big=MERCH.has(T[i][2])||T[i][3]<=150;
+ const now=new Date(),mo=now.getMonth(),xmas=mo===10||(mo===11&&now.getDate()<=25),cal=(mo>=9||mo===0)&&["England","Scotland","Spain","Germany","Italy","France"].includes(T[i][1]);
+ const yr=mo>=9?now.getFullYear()+1:now.getFullYear();
+ let title,main,chips;
+ if(big){
+  title=xmas?`Back ${club} this Christmas`:`Back ${club}`;
+  main=[`🎁 ${club} gifts on Amazon →`,`${club} football gifts`,"gifts"];
+  chips=[["Shirt",`${club} football shirt`,"shirt"],["Scarf",`${club} scarf`,"scarf"],cal?["Calendar",`${club} ${yr} calendar`,"calendar"]:["Ball",`${club} football`,"ball"]];
+ }else{
+  title=xmas?`Football gifts for ${cty} fans`:`Gear for ${cty} fans`;
+  main=[`🎁 ${cty} football gifts →`,`${cty} football gifts`,"gifts"];
+  chips=[["Shirt",`${cty} football shirt`,"shirt"],["Scarf",`${cty} football scarf`,"scarf"],["Ball","football size 5","ball"]];
+ }
+ const a=(cls,txt,q,k)=>`<a class="${cls}" href="${amz(q)}" target="_blank" rel="sponsored nofollow noopener" data-k="${k}">${esc(txt)}</a>`;
+ return `<div class="shop" data-club="${esc(club+" ("+cty+")")}"><div class="shop-t">${esc(title)}</div>${a("gift",main[0],main[1],main[2])}<div class="chips">${chips.map(c=>a("",c[0],c[1],c[2])).join("")}</div><div class="disc">As an Amazon Associate I earn from qualifying purchases.</div></div>`;
+}
+document.addEventListener("click",e=>{const l=e.target.closest(".shop a");if(!l)return;const c=l.closest(".shop").dataset.club;try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:"shop/"+l.dataset.k+"/"+c,title:"Shop click: "+l.dataset.k+" – "+c,event:true})}catch(_){}});
+
 function show(i){
  sug.innerHTML="";q.value=T[i][0];q.blur();
  const g=games[i],last=g[g.length-1],champ=won(last,i);
  const verdict=champ?`<div class="verdict win">🏆 Champions of the world</div>`:(last[0]===12?`<div class="verdict">🥈 Runners-up</div>`:`<div class="verdict">Knocked out in the ${RN[last[0]]}</div>`);
  const rows=g.map(m=>{const o=m[1]===i?m[2]:m[1],w=won(m,i);return `<div class="row"><div class="rd">${RN[m[0]]}</div><div class="vs">vs ${esc(T[o][0])}</div><div class="sc ${w?'w':'l'}">${w?'W':'L'} ${sc(m,i)}</div></div>`}).join("");
  try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:"club/"+T[i][0]+" ("+T[i][1]+")",title:"Searched: "+T[i][0],event:true})}catch(e){}
- res.innerHTML=`<div class="club">${esc(T[i][0])}</div><div class="cty">${esc(T[i][1])}</div>${verdict}${rows}`;
+ res.innerHTML=`<div class="club">${esc(T[i][0])}</div><div class="cty">${esc(T[i][1])}</div>${verdict}${shop(i)}${rows}`;
 }
 const h=decodeURIComponent(location.hash.slice(1));if(h){const f=find(h);if(f.length)show(f[0])}
 </script>
