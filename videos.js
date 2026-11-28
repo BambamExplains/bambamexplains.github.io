@@ -12,6 +12,7 @@
    ===================================================================== */
 
 const VIDEOS = {
+  "nCQL97bCn20": "Invincibles vs Today's Arsenal: Who Wins?",
   "8LPKx5SnDMM": "What If Every Country Was in the World Cup?",
   "wqo_PasQi2Q": "What If Every Continent Sent ONE Team to the World Cup?",
   "BvINHwFqI3I": "Who Wins the World Cup If Everyone Plays for the Country They Were Born In?",
@@ -25,6 +26,7 @@ const VIDEOS = {
 
 /* club name -> [videoId, line shown to the viewer]  (newest first) */
 const CLUBS = {
+  "Arsenal": ["nCQL97bCn20", "Watch the Invincibles take on today's Arsenal"],
   // "Arsenal": ["VIDEO_ID", "Watch Arsenal take on England"],
 };
 
