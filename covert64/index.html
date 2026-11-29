@@ -25,7 +25,7 @@ h1 em{font-style:normal;color:#d62828}
 .pill{display:inline-block;background:#111;color:#fff;font-weight:800;font-size:12px;letter-spacing:2px;padding:6px 12px;border-radius:99px;margin-bottom:6px}
 .hero{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.25);margin:10px 0 26px;aspect-ratio:16/9;background:#222}
 .hero video{width:100%;height:100%;object-fit:cover;display:block}
-.snd{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:99px;padding:7px 12px;font:800 11px Inter,sans-serif;letter-spacing:1px;cursor:pointer}
+.snd{position:absolute;right:12px;bottom:12px;background:#d62828;color:#fff;border:0;border-radius:99px;padding:9px 14px;font:800 12px Inter,sans-serif;letter-spacing:1px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .hero .badge{position:absolute;left:14px;top:14px;background:#d62828;color:#fff;font-family:Anton,Impact,sans-serif;font-size:16px;letter-spacing:1px;padding:5px 12px;border-radius:8px}
 .card{border:2px solid #111;border-radius:18px;padding:22px 20px;margin:0 auto 30px;max-width:560px;text-align:left}
 .deal{background:#111;color:#fff;border-radius:12px;padding:12px 14px;margin:0 0 16px;display:flex;flex-direction:column;gap:2px}
@@ -75,7 +75,7 @@ footer{color:#999;font-size:12px;margin-top:26px}
   <div class="pill">COMING SOON · ANDROID · iPHONE · BROWSER</div>
   <p class="tag">A classic-style secret agent shooter for your phone and browser. Twenty missions of stealth, gunfights, boss showdowns, car chases and jet escapes.</p>
 
-  <div class="hero"><video id="heroVid" src="promo.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto"></video><div class="badge">IN DEVELOPMENT</div><button id="snd" class="snd" type="button" aria-label="Replay">↻ REPLAY</button></div>
+  <div class="hero"><video id="heroVid" src="promo.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto"></video><div class="badge">IN DEVELOPMENT</div><button id="snd" class="snd" type="button" aria-label="Turn sound on">🔊 TAP FOR SOUND</button></div>
 
   <div class="card" id="card">
     <form id="wl">
@@ -139,7 +139,7 @@ $('wl').addEventListener('submit',async ev=>{ ev.preventDefault(); const em=$('e
 try{ if(localStorage.getItem('c64wl')){ $('wl').style.display='none'; $('done').style.display='block'; } }catch(e){}
 $('subBtn').addEventListener('click',()=>gc('covert64-subscribe-click','Covert 64 page subscribe click'));
 // replay button + gallery tap opens the image full size
-const vid=$('heroVid'); $('snd').addEventListener('click',()=>{ vid.currentTime=0; vid.play(); });
+const vid=$('heroVid'); $('snd').addEventListener('click',()=>{ if(vid.muted){ vid.muted=false; vid.currentTime=0; vid.play(); $('snd').textContent='🔇 MUTE'; gc('covert64-promo-sound','Covert 64 promo sound on'); } else { vid.muted=true; $('snd').textContent='🔊 TAP FOR SOUND'; } });
 document.querySelectorAll('.gal img').forEach(i=>i.addEventListener('click',()=>window.open(i.src,'_blank')));
 </script>
 </body>
