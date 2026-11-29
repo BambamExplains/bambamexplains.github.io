@@ -24,9 +24,14 @@ h1 em{font-style:normal;color:#d62828}
 .tag{font-size:19px;font-weight:600;margin:0 auto 22px;max-width:560px;line-height:1.4}
 .pill{display:inline-block;background:#111;color:#fff;font-weight:800;font-size:12px;letter-spacing:2px;padding:6px 12px;border-radius:99px;margin-bottom:6px}
 .hero{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.25);margin:10px 0 26px;aspect-ratio:16/9;background:#222}
-.hero img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .6s}
+.hero video{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:99px;padding:7px 12px;font:800 11px Inter,sans-serif;letter-spacing:1px;cursor:pointer}
 .hero .badge{position:absolute;left:14px;top:14px;background:#d62828;color:#fff;font-family:Anton,Impact,sans-serif;font-size:16px;letter-spacing:1px;padding:5px 12px;border-radius:8px}
 .card{border:2px solid #111;border-radius:18px;padding:22px 20px;margin:0 auto 30px;max-width:560px;text-align:left}
+.deal{background:#111;color:#fff;border-radius:12px;padding:12px 14px;margin:0 0 16px;display:flex;flex-direction:column;gap:2px}
+.deal b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:13px;letter-spacing:3px;color:#ffb0a0}
+.deal span{font-weight:700;font-size:16px}
+.deal em{font-style:normal;color:#ffd24a;font-family:Anton,Impact,sans-serif;font-size:24px;font-weight:400}
 .card h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;margin:0 0 4px;text-transform:uppercase}
 .card p{margin:0 0 16px;color:#444}
 input[type=email]{width:100%;font-size:19px;padding:15px 18px;border:2px solid #111;border-radius:14px;outline:none;font-family:inherit}
@@ -50,7 +55,7 @@ button.go:disabled{opacity:.6}
 h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;text-transform:uppercase;margin:6px 0 14px}
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:34px}
 .gal img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block;cursor:pointer}
-@media(max-width:560px){.gal{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.gal{grid-template-columns:repeat(2,1fr)}.pill{font-size:10px;letter-spacing:1px}}
 .sub{background:#111;color:#fff;border-radius:18px;padding:26px 20px;display:flex;align-items:center;gap:18px;text-align:left;flex-wrap:wrap;justify-content:center}
 .sub img{width:72px;height:72px;border-radius:50%}
 .sub .t{flex:1;min-width:200px}
@@ -67,25 +72,27 @@ footer{color:#999;font-size:12px;margin-top:26px}
   <div class="top"><img class="logo" data-logo="1" alt="Bambam Explains"><div class="brand"><small>BAMBAM EXPLAINS PRESENTS</small>A Bambam game</div></div>
 
   <h1>Covert <em>64</em></h1>
-  <div class="pill">COMING SOON · ANDROID &amp; iPHONE</div>
-  <p class="tag">A classic-style secret agent shooter, built for your phone. Twenty missions of stealth, gunfights, boss showdowns, car chases and jet escapes.</p>
+  <div class="pill">COMING SOON · ANDROID · iPHONE · BROWSER</div>
+  <p class="tag">A classic-style secret agent shooter for your phone and browser. Twenty missions of stealth, gunfights, boss showdowns, car chases and jet escapes.</p>
 
-  <div class="hero"><img id="heroImg" src="shot2.jpg" alt="Covert 64 gameplay"><div class="badge">IN DEVELOPMENT</div></div>
+  <div class="hero"><video id="heroVid" src="promo.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto"></video><div class="badge">IN DEVELOPMENT</div><button id="snd" class="snd" type="button" aria-label="Replay">↻ REPLAY</button></div>
 
   <div class="card" id="card">
     <form id="wl">
+      <div class="deal"><b>WAITLIST EXCLUSIVE</b><span>Lifetime unlock — every mission, no ads, forever — for just <em>$1</em></span></div>
       <h2>Get it first</h2>
-      <p>Join the waitlist and we'll email you the moment Covert 64 is ready to download. No spam, just the launch.</p>
+      <p>Join the waitlist and we'll email you the moment Covert 64 is ready, with your $1 lifetime unlock. No spam, just the launch.</p>
       <input type="email" id="em" placeholder="you@email.com" required autocomplete="email">
       <div class="phones">
         <label><input type="radio" name="ph" value="Android" checked><span>Android</span></label>
         <label><input type="radio" name="ph" value="iPhone"><span>iPhone</span></label>
+        <label><input type="radio" name="ph" value="Browser"><span>Browser</span></label>
       </div>
       <button class="go" id="goBtn" type="submit">Notify me</button>
       <div class="err" id="err"></div>
-      <div class="fine">We only use your email to tell you when the game launches.</div>
+      <div class="fine">We only use your email to tell you about the launch. $1 USD or your local equivalent; one unlock per email.</div>
     </form>
-    <div class="done" id="done"><div class="big">You're on the list ✓</div><p style="text-align:center">We'll email you as soon as Covert 64 drops. While you wait, come and hang out on the channel.</p><p style="text-align:center"><a class="ytsub" href="https://www.youtube.com/@BambamExplains?sub_confirmation=1" target="_blank" rel="noopener" onclick="gc('covert64-subscribe-click','Covert 64 page subscribe click')">▶ Subscribe to Bambam Explains</a></p></div>
+    <div class="done" id="done"><div class="big">You're on the list ✓</div><p style="text-align:center">Your $1 lifetime unlock is reserved. We'll email you as soon as Covert 64 drops. While you wait, come and hang out on the channel.</p><p style="text-align:center"><a class="ytsub" href="https://www.youtube.com/@BambamExplains?sub_confirmation=1" target="_blank" rel="noopener" onclick="gc('covert64-subscribe-click','Covert 64 page subscribe click')">▶ Subscribe to Bambam Explains</a></p></div>
   </div>
 
   <div class="feat">
@@ -94,7 +101,7 @@ footer{color:#999;font-size:12px;margin-top:26px}
     <div><b>Real bosses</b><span>Each boss has his own look, entrance and fight phases. They get angrier as they get weaker.</span></div>
     <div><b>Smart enemies</b><span>Soldiers take cover, flank, throw grenades and call for backup. Heavies soak up a magazine.</span></div>
     <div><b>Not just on foot</b><span>Door-gun a helicopter, skydive into a base, chase through city streets and fly a stolen jet.</span></div>
-    <div><b>Made for phones</b><span>Touch controls with aim assist, plus full controller support.</span></div>
+    <div><b>Phone or browser</b><span>Touch controls with aim assist, keyboard and mouse, plus full controller support.</span></div>
   </div>
 
   <h3>Screenshots</h3>
@@ -102,8 +109,9 @@ footer{color:#999;font-size:12px;margin-top:26px}
     <img src="shot1.jpg" alt="Soldiers in the rail yard" loading="lazy">
     <img src="shot3.jpg" alt="A heavy armoured soldier" loading="lazy">
     <img src="shot2.jpg" alt="Boss fight" loading="lazy">
-    <img src="m6.jpg" alt="City car chase" loading="lazy">
-    <img src="m5.jpg" alt="Jet escape" loading="lazy">
+    
+    <img src="jet.jpg" alt="Dodging missiles in a stolen jet" loading="lazy">
+    <img src="heli.jpg" alt="Helicopter door gunner" loading="lazy">
     <img src="m7.jpg" alt="Night sniping at the docks" loading="lazy">
   </div>
 
@@ -130,10 +138,9 @@ $('wl').addEventListener('submit',async ev=>{ ev.preventDefault(); const em=$('e
   catch(e){ $('err').textContent='Something went wrong — please try again.'; $('goBtn').disabled=false; $('goBtn').textContent='Notify me'; } });
 try{ if(localStorage.getItem('c64wl')){ $('wl').style.display='none'; $('done').style.display='block'; } }catch(e){}
 $('subBtn').addEventListener('click',()=>gc('covert64-subscribe-click','Covert 64 page subscribe click'));
-// gallery: tap a screenshot to show it big
-const hero=$('heroImg'); document.querySelectorAll('.gal img').forEach(i=>i.addEventListener('click',()=>{ hero.style.opacity=0; setTimeout(()=>{ hero.src=i.src; hero.style.opacity=1; },250); window.scrollTo({top:hero.getBoundingClientRect().top+scrollY-20,behavior:'smooth'}); }));
-// gentle hero rotation
-const rot=['shot2.jpg','shot1.jpg','shot3.jpg','m6.jpg']; let ri=0; setInterval(()=>{ if(document.hidden) return; ri=(ri+1)%rot.length; hero.style.opacity=0; setTimeout(()=>{ hero.src=rot[ri]; hero.style.opacity=1; },400); },5000);
+// replay button + gallery tap opens the image full size
+const vid=$('heroVid'); $('snd').addEventListener('click',()=>{ vid.currentTime=0; vid.play(); });
+document.querySelectorAll('.gal img').forEach(i=>i.addEventListener('click',()=>window.open(i.src,'_blank')));
 </script>
 </body>
 </html>
