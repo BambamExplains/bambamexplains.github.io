@@ -12,6 +12,8 @@
    ===================================================================== */
 
 const VIDEOS = {
+  "rMPmBRF13v4": "What If Every Club in the World Played in the Champions League?",
+  "5OfVLTI4KKo": "We Simulated the Champions League 20,000 Times. Here's Who Wins",
   "TtiUK9gZ10g": "What If Only Countries That Never Won Played the World Cup?",
   "nCQL97bCn20": "Invincibles vs Today's Arsenal: Who Wins?",
   "8LPKx5SnDMM": "What If Every Country Was in the World Cup?",
@@ -27,6 +29,16 @@ const VIDEOS = {
 
 /* club name -> [videoId, line shown to the viewer]  (newest first) */
 const CLUBS = {
+  "Union Saint-Gilloise": ["rMPmBRF13v4", "See how Union Saint-Gilloise did in the Global Champions League"],
+  "Manchester United": ["rMPmBRF13v4", "See how Manchester United did in the Global Champions League"],
+  "Bayern Munich": ["rMPmBRF13v4", "Bayern won all 8 games and still went out. Watch how"],
+  "Liverpool": ["rMPmBRF13v4", "See how Liverpool did in the Global Champions League"],
+  "Charlotte": ["rMPmBRF13v4", "See how Charlotte did in the Global Champions League"],
+  "Kashiwa Reysol": ["rMPmBRF13v4", "Kashiwa Reysol finished 1st of 4,096. Watch what happened next"],
+  "Hardrock": ["rMPmBRF13v4", "See how Hardrock did in the Global Champions League"],
+  "Real Madrid": ["rMPmBRF13v4", "See how Real Madrid did in the Global Champions League"],
+  "Manchester City": ["rMPmBRF13v4", "See how Manchester City did in the Global Champions League"],
+  "Barcelona": ["rMPmBRF13v4", "See how Barcelona did in the Global Champions League"],
   "Arsenal": ["nCQL97bCn20", "Watch the Invincibles take on today's Arsenal"],
   // "Arsenal": ["VIDEO_ID", "Watch Arsenal take on England"],
 };
@@ -47,7 +59,7 @@ const COUNTRIES = {
 const DEFAULT = ["8LPKx5SnDMM", c => `See how ${c} did when every country entered the World Cup`];
 
 /* extra "more videos" links per page (the page's own video is never shown) */
-const MORE = ["TtiUK9gZ10g", "pkrpRkPZQuQ", "wqo_PasQi2Q", "cASqCc4-UdQ", "BvINHwFqI3I"];
+const MORE = ["rMPmBRF13v4", "TtiUK9gZ10g", "pkrpRkPZQuQ", "wqo_PasQi2Q", "cASqCc4-UdQ", "BvINHwFqI3I"];
 
 /* --------------------------------------------------------------------- */
 (function () {
