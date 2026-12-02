@@ -204,10 +204,11 @@ function exitText(r){
   if(r===1)return "Out in Round 1";
   return `Out in Round ${r} (${rname(r).toLowerCase()})`;
 }
-function shareText(r){
-  if(r===15)return "My club won the whole thing - find yours";
+function shareText(r,name,ko){
+  if(r===15)return `${name} won the whole thing - champions of every club on Earth! Find your club:`;
   const w=r===14?"the Final":r===13?"the Semi-final":r===12?"the Quarter-final":r===1?"Round 1":`the ${rname(r)}`;
-  return `My club went out in ${w} - find yours`;
+  const by=ko?`, knocked out by ${D.clubs[ko[1]][0]} (${ko[2]}-${ko[3]}${ko[4]===1?" aet":""}${ko[4]===2?`, ${ko[5]}-${ko[6]} on pens`:""})`:"";
+  return `${name} went out in ${w}${by}. Find your club:`;
 }
 const QUIPS={
 champ:["b-champ","Bow down. Everyone else is a footnote.","Champions. Frame the bracket and tell your friends."],
@@ -233,11 +234,11 @@ async function showClub(id){
   h+="<table>"+ms.map(m=>{const o=D.clubs[m[1]],w=won(m);
     const sub=m[4]===2?`<small>pens ${m[5]}-${m[6]}</small>`:m[4]===1?`<small>after extra time</small>`:"";
     return `<tr><td class="r">${rname(m[0])}</td><td>${flag(o[1])}<a class="lnk" data-id="${m[1]}">${esc(o[0])}</a><br><span style="color:var(--mut);font-size:12px">${esc(D.countries[o[1]][0])}</span></td><td class="s ${w?"won":"lost"}">${w?"W":"L"} ${m[2]}-${m[3]}${m[4]===1?" aet":""}${m[4]===2?" (pens)":""}${sub}</td></tr>`}).join("")+"</table>";
-  const st=shareText(r);
+  const st=shareText(r,c[0],ko);
   h+=`<div class="share">Share it<q id="stxt">${esc(st)}</q><button id="cp">Copy</button>
 <div class="cta">Then tell us in the comments on <a href="${VIDEO_URL}" target="_blank" rel="noopener">the video</a>: how far did your club get?</div></div></div>`;
   $("res").innerHTML=h;
-  $("cp").onclick=async()=>{const t=st+" "+VIDEO_URL;try{await navigator.clipboard.writeText(t)}catch(_){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}$("cp").textContent="Copied!";setTimeout(()=>$("cp").textContent="Copy",1800)};
+  $("cp").onclick=async()=>{const t=st+" https://bambamexplains.github.io/every-club/ "+(VIDEO_ID==="VIDEO_ID"?"":"| Watch: "+VIDEO_URL);try{await navigator.clipboard.writeText(t)}catch(_){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}$("cp").textContent="Copied!";setTimeout(()=>$("cp").textContent="Copy",1800)};
   window.scrollTo({top:$("res").offsetTop-10,behavior:"smooth"});
 }
 $("res").addEventListener("click",e=>{const a=e.target.closest("[data-id]");if(a)showClub(+a.dataset.id)});
