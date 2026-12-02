@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find Your Club: Every Football Club on Earth in One Knockout | Bambam Explains</title>
+<meta name="description" content="Every football club on Earth in one knockout. Unlock the results and find out how far your club got.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:title" content="Every Football Club on Earth in One Knockout: Find Yours">
+<meta property="og:description" content="Unlock the results and see how far your club got. Bambam Explains.">
+<meta property="og:image" content="https://bambamexplains.github.io/every-club/og.jpg"><meta property="og:type" content="website"><meta property="og:url" content="https://bambamexplains.github.io/every-club/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://bambamexplains.github.io/every-club/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1b3d;--card:#16295a;--card2:#1d3470;--yel:#ffd21f;--txt:#f2f5ff;--mut:#9fb0d9;--red:#ff5a5a;--grn:#35d07f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(900px 500px at 50% 0,#12306b 0,transparent 70%),linear-gradient(#081330,#050b1c);background-color:#050b1c;color:var(--txt);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:26px 16px 60px}
+.hdr{position:relative;text-align:center;padding:6px 0 4px}
+.hdr:before{content:"";position:absolute;left:50%;top:-30px;width:min(900px,170%);height:240px;transform:translateX(-50%);background:url(map.svg) center/contain no-repeat;opacity:.28;filter:drop-shadow(0 0 3px #4f8dff);pointer-events:none}
+.hdr a{position:relative;display:inline-block}
+.logo{position:relative;width:min(300px,78vw);height:auto;display:block}
+.wrap{position:relative}
+.bust{display:block;height:auto}
+.bub{position:relative;background:#fff;color:#111;font-weight:800;border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.3;max-width:210px;text-align:left}
+.bub:after{content:"";position:absolute;left:-9px;bottom:14px;border:9px solid transparent;border-right-color:#fff;border-left:0}
+.lockrow{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:14px 0 6px}
+.lockrow .bust{width:135px}
+.lockrow .side{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-bottom:20px}
+.lockrow .pad{margin:0;width:64px;height:64px}
+.react{display:flex;align-items:flex-end;gap:10px;margin:14px 0 2px}
+.react .bust{width:104px;flex:none}
+.react .bub{font-size:14px;margin-bottom:12px}
+.sub-btn{display:inline-block;background:#ff0000;color:#fff!important;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 20px;font-size:15px;margin-top:6px}
+.more{margin-top:34px}
+.more h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:20px;letter-spacing:.5px;margin:0 0 10px}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:640px){.mv{grid-template-columns:repeat(4,1fr)}}
+.mv a{color:#fff;text-decoration:none;background:var(--card);border-radius:10px;overflow:hidden;font-size:12.5px;font-weight:700;line-height:1.3;display:block}
+.mv img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#222}
+.mv span{display:block;padding:7px 8px 9px}
+.soc a{margin-right:14px}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(32px,8vw,56px);line-height:1.04;margin:10px 0 8px;color:#fff;text-transform:uppercase}
+h1 span{color:var(--yel)}
+.sub{color:var(--mut);font-size:16px;margin:0 0 18px;line-height:1.45}
+a{color:var(--yel)}
+/* lock */
+#lock{text-align:center;padding-top:10px}
+.pad{width:84px;height:84px;margin:12px auto 4px;display:block}
+.hint{font-size:17px;margin:6px 0 20px;color:#fff;font-weight:600}
+.watch{display:inline-block;background:#ff2a2a;color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:12px 20px;margin-bottom:22px;font-size:16px}
+.lockbox{display:flex;gap:8px;max-width:440px;margin:0 auto}
+input{width:100%;font-size:19px;padding:15px 16px;border-radius:12px;border:3px solid var(--yel);background:#fff;color:#111;outline:none;font-family:inherit}
+button{font-family:inherit;font-weight:800;font-size:17px;border:0;border-radius:12px;background:var(--yel);color:#111;padding:0 20px;cursor:pointer;white-space:nowrap}
+button:disabled{opacity:.6}
+.err{color:#ffb3b3;margin-top:14px;min-height:22px;font-size:15px}
+/* app */
+.search{position:relative}
+.sug{position:absolute;left:0;right:0;top:100%;background:#fff;color:#111;border-radius:0 0 12px 12px;box-shadow:0 12px 30px rgba(0,0,0,.4);z-index:5;max-height:55vh;overflow:auto}
+.sug div{padding:10px 14px;cursor:pointer;border-top:1px solid #eee;font-size:16px;display:flex;gap:10px;align-items:center}
+.sug div:hover,.sug div.on{background:#fff4c2}
+.sug small{color:#666;display:block;font-size:12.5px}
+.tabs{display:flex;gap:8px;margin:16px 0 4px}
+.tabs button{background:var(--card2);color:var(--txt);padding:9px 16px;font-size:14px}
+.tabs button.on{background:var(--yel);color:#111}
+.fl{width:24px;height:18px;object-fit:cover;border-radius:2px;vertical-align:-3px;margin-right:6px;background:#2c4380;flex:none}
+.fl.big{width:44px;height:32px;margin:0 10px 0 0;vertical-align:middle}
+.res{margin-top:18px}
+.card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.club{font-family:Anton,Impact,sans-serif;font-size:clamp(26px,7vw,34px);text-transform:uppercase;line-height:1.08;display:flex;align-items:center}
+.meta{color:var(--mut);font-size:14px;margin:6px 0 14px}
+.big{font-size:22px;font-weight:800;margin-bottom:4px}
+.big b{color:var(--yel)}
+.champ{color:var(--yel);font-family:Anton,Impact,sans-serif;font-size:34px;letter-spacing:1px}
+.ko{font-size:15px;color:#ffd0d0}
+.bar{display:flex;gap:3px;margin:16px 0 6px}
+.bar i{flex:1;height:10px;border-radius:3px;background:#2c4380}
+.bar i.w{background:var(--grn)}.bar i.l{background:var(--red)}
+.barlab{display:flex;justify-content:space-between;color:var(--mut);font-size:11px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+td{padding:9px 5px;border-top:1px solid #2a4079;vertical-align:top}
+td.r{color:var(--mut);width:84px}
+td.s{font-weight:800;white-space:nowrap;text-align:right}
+td.s small{display:block;color:var(--mut);font-weight:600;font-size:11px}
+td a,.lnk{color:#fff;text-decoration:underline;text-decoration-color:#5b74b8;cursor:pointer}
+.won{color:var(--grn)}.lost{color:var(--red)}
+.share{margin-top:16px;padding:14px;border-radius:12px;background:var(--card2);font-size:14px;color:var(--mut)}
+.share q{display:block;color:#fff;font-weight:600;font-size:16px;margin:4px 0 10px;quotes:none}
+.share button{padding:10px 16px;font-size:14px}
+.cta{margin-top:10px;line-height:1.45}
+.list .row{display:flex;gap:8px;align-items:center;padding:10px 4px;border-top:1px solid #2a4079;font-size:15px;cursor:pointer}
+.list .row:first-child{border-top:0}
+.row .st{margin-left:auto;text-align:right;font-weight:800;font-size:13px;color:var(--yel)}
+.row small{color:var(--mut);display:block;font-size:12px;font-weight:400}
+.empty{color:var(--mut);padding:10px 2px}
+footer{margin-top:40px;color:var(--mut);font-size:13px;line-height:1.7}
+footer a{color:var(--yel)}
+
+/* centre-align page furniture */
+#app>h1,#app>.sub,.more h3,footer{text-align:center}
+.tabs{justify-content:center;flex-wrap:wrap}
+.mv{justify-content:center}
+.card .club,.card .meta,.card .big,.card .champ,.card .ko,.react{text-align:center;justify-content:center}
+.share{text-align:center}
+.soc{display:inline-flex;gap:14px;justify-content:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hdr"><a href="https://www.youtube.com/@bambamexplains" target="_blank" rel="noopener"><img class="logo" src="logo.png" alt="Bambam Explains - Big questions. Clear stories."></a></div>
+
+<section id="lock">
+<div class="lockrow"><img class="bust" src="b-lock.webp" width="400" height="330" alt="Bambam whistling innocently"><div class="side"><div class="bub">No password? Watch the video.</div><svg class="pad" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#ffd21f" stroke-width="5" stroke-linecap="round"/><rect x="12" y="28" width="40" height="30" rx="6" fill="#ffd21f"/><circle cx="32" cy="42" r="4.5" fill="#0d1b3d"/><rect x="30" y="44" width="4" height="8" rx="2" fill="#0d1b3d"/></svg></div></div>
+<h1>Every club on Earth.<br><span>One knockout.</span></h1>
+<p class="hint">The password is hidden in the video, one letter at a time.</p>
+<a class="watch" id="vlink" target="_blank" rel="noopener">&#9654; Watch the video to find it</a>
+<form class="lockbox" id="lf" autocomplete="off">
+<input id="pw" type="text" placeholder="Enter the password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Password">
+<button id="go" type="submit">Unlock</button>
+</form>
+<div class="err" id="err" role="status"></div>
+</section>
+
+<section id="app" hidden>
+<h1 style="margin-top:14px">Find your <span>club</span></h1>
+<p class="sub">Type your club or country to see how far it got, who it beat and who knocked it out.</p>
+<div class="search"><input id="q" placeholder="Search club or country" autocomplete="off" spellcheck="false"><div class="sug" id="sug" hidden></div></div>
+<div class="tabs"><button id="t1" class="on">Clubs</button><button id="t2">How far did your country get?</button></div>
+<div class="res" id="res"></div>
+</section>
+
+<div class="more"><h3>More Bambam simulations</h3><div class="mv" id="mv"></div></div>
+<footer>
+<a class="sub-btn" href="https://www.youtube.com/@bambamexplains?sub_confirmation=1" target="_blank" rel="noopener">&#9654; Subscribe</a><br>
+<span class="soc"><a href="https://www.youtube.com/@bambamexplains" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/BambamExplains" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/bambamexplains" target="_blank" rel="noopener">Instagram</a></span><br>
+Made by Bambam Explains &middot; Ratings: Opta Power Rankings
+</footer>
+</div>
+<script>
+const VIDEO_ID="VIDEO_ID"; // TODO: fill in at upload
+const VIDEO_URL=VIDEO_ID==="VIDEO_ID"?"https://www.youtube.com/@bambamexplains":"https://www.youtube.com/watch?v="+VIDEO_ID;
+const MV=[["rMPmBRF13v4","What If Every Club in the World Played in the Champions League?"],["pkrpRkPZQuQ","4,096 Clubs. One Knockout. Who Wins?"],["TtiUK9gZ10g","What If Only Countries That Never Won Played the World Cup?"],["8LPKx5SnDMM","What If Every Country Was in the World Cup?"]];
+const $=id=>document.getElementById(id);
+$("vlink").href=VIDEO_URL;
+$("mv").innerHTML=MV.map(v=>`<a href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg"><span>${v[1]}</span></a>`).join("");
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const normS=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const b64e=u=>btoa(String.fromCharCode(...u));
+let KEY=null,LOCK=null,D=null,KEYS=[],CKEYS=[];
+const shards={};
+async function gunzip(buf){const s=new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));return new Uint8Array(await new Response(s).arrayBuffer())}
+async function dec(buf){buf=new Uint8Array(buf);return crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},KEY,buf.slice(12))}
+async function fetchBuf(u){const r=await fetch(u);if(!r.ok)throw new Error(u);return r.arrayBuffer()}
+async function tryKey(key){KEY=key;try{const p=await dec(b64(LOCK.check));return new TextDecoder().decode(p)==="bambam-every-club-ok"}catch(e){KEY=null;return false}}
+async function deriveKey(pass){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(norm(pass)),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(LOCK.salt),iterations:LOCK.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},true,[ "encrypt","decrypt"]);
+}
+async function loadLock(){if(!LOCK)LOCK=await (await fetch("lock.json")).json()}
+async function openApp(){
+  const raw=await dec(await fetchBuf("index.bin"));
+  D=JSON.parse(new TextDecoder().decode(await gunzip(raw)));
+  KEYS=D.clubs.map(c=>normS(c[0]));CKEYS=D.countries.map(c=>normS(c[0]));
+  $("lock").hidden=true;$("app").hidden=false;$("t1").onclick();
+}
+$("lf").addEventListener("submit",async e=>{
+  e.preventDefault();const v=$("pw").value;if(!norm(v))return;
+  $("go").disabled=true;$("err").textContent="Checking...";
+  try{await loadLock();const k=await deriveKey(v);
+    if(await tryKey(k)){
+      try{localStorage.setItem("ekm_k",b64e(new Uint8Array(await crypto.subtle.exportKey("raw",k))))}catch(_){}
+      $("err").textContent="";await openApp();
+    }else{$("err").textContent="Not quite. Watch the video closely and collect the letters in order."}
+  }catch(x){$("err").textContent="Something went wrong loading the page. Try again."}
+  $("go").disabled=false;
+});
+(async function auto(){
+  let s=null;try{s=localStorage.getItem("ekm_k")}catch(_){}
+  if(!s)return;
+  try{await loadLock();const k=await crypto.subtle.importKey("raw",b64(s),"AES-GCM",true,["encrypt","decrypt"]);
+    if(await tryKey(k))await openApp();else localStorage.removeItem("ekm_k")}catch(_){}
+})();
+
+/* ---- data ---- */
+async function getShard(id){
+  const n=Math.floor(id/D.meta.shard);
+  if(!shards[n]){shards[n]=(async()=>{const raw=await dec(await fetchBuf("s"+String(n).padStart(3,"0")+".bin"));
+    return JSON.parse(new TextDecoder().decode(await gunzip(raw)))})()}
+  return (await shards[n])[id-n*D.meta.shard];
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const flag=(ci,cls)=>`<img class="fl ${cls||""}" alt="" src="https://flagcdn.com/w80/${D.countries[ci][1]}.png">`;
+const num=n=>n.toLocaleString("en-US");
+const rname=r=>D.meta.rn[r];
+function exitText(r){
+  if(r===15)return "CHAMPIONS";
+  if(r===14)return "Lost the Final";
+  if(r===13)return "Out in the Semi-final";
+  if(r===12)return "Out in the Quarter-final";
+  if(r===1)return "Out in Round 1";
+  return `Out in Round ${r} (${rname(r).toLowerCase()})`;
+}
+function shareText(r){
+  if(r===15)return "My club won the whole thing - find yours";
+  const w=r===14?"the Final":r===13?"the Semi-final":r===12?"the Quarter-final":r===1?"Round 1":`the ${rname(r)}`;
+  return `My club went out in ${w} - find yours`;
+}
+const QUIPS={
+champ:["b-champ","Bow down. Everyone else is a footnote.","Champions. Frame the bracket and tell your friends."],
+deep:["b-deep","That is a proper run. Someone is getting a very smug group chat.","Deep run. Absolutely unreal."],
+mid:["b-mid","Not bad, not great. Mostly bracket filler.","Respectable. Nobody will remember it, but respectable."],
+early:["b-early","Out early. We do not speak of this.","Straight back to the dressing room. Brutal."]};
+function tier(r){return r===15?"champ":r>=11?"deep":r>=5?"mid":"early"}
+function quip(r,id){const q=QUIPS[tier(r)];return [q[0],q[1+(id%(q.length-1))]]}
+function sc(m){const [,,f,a,how,pf,pa]=m;let s=f+"-"+a;if(how===1)s+=" aet";return s}
+function won(m){const [,,f,a,how,pf,pa]=m;return f!==a?f>a:pf>pa}
+async function showClub(id){
+  hideSug();$("q").value="";$("t1").classList.add("on");$("t2").classList.remove("on");const c=D.clubs[id];
+  $("res").innerHTML='<div class="empty">Loading...</div>';
+  const [r,ms]=await getShard(id);
+  const ko=r<15?ms[ms.length-1]:null;const qp=quip(r,id);
+  let h=`<div class="card"><div class="club">${flag(c[1],"big")}<span>${esc(c[0])}</span></div>
+<div class="meta">${esc(D.countries[c[1]][0])} &middot; ${esc(D.leagues[c[2]])}</div>
+<div class="react"><img class="bust" src="${qp[0]}.webp" width="400" height="330" alt=""><div class="bub">${esc(qp[1])}</div></div>
+<div class="${r===15?"champ":"big"}">${r===15?"&#127942; CHAMPIONS":`<b>${exitText(r)}</b>`}</div>`;
+  if(r===15)h+=`<div class="ko">Won all ${ms.length} matches. Every other club on Earth lost.</div>`;
+  else if(ko)h+=`<div class="ko">Knocked out by <a class="lnk" data-id="${ko[1]}">${esc(D.clubs[ko[1]][0])}</a> (${esc(D.countries[D.clubs[ko[1]][1]][0])})</div>`;
+  h+=`<div class="bar">${ms.map(m=>`<i class="${won(m)?"w":"l"}"></i>`).join("")}</div><div class="barlab"><span>${rname(ms[0][0])}</span><span>${ms.length} match${ms.length>1?"es":""}</span></div>`;
+  h+="<table>"+ms.map(m=>{const o=D.clubs[m[1]],w=won(m);
+    const sub=m[4]===2?`<small>pens ${m[5]}-${m[6]}</small>`:m[4]===1?`<small>after extra time</small>`:"";
+    return `<tr><td class="r">${rname(m[0])}</td><td>${flag(o[1])}<a class="lnk" data-id="${m[1]}">${esc(o[0])}</a><br><span style="color:var(--mut);font-size:12px">${esc(D.countries[o[1]][0])}</span></td><td class="s ${w?"won":"lost"}">${w?"W":"L"} ${m[2]}-${m[3]}${m[4]===1?" aet":""}${m[4]===2?" (pens)":""}${sub}</td></tr>`}).join("")+"</table>";
+  const st=shareText(r);
+  h+=`<div class="share">Share it<q id="stxt">${esc(st)}</q><button id="cp">Copy</button>
+<div class="cta">Then tell us in the comments on <a href="${VIDEO_URL}" target="_blank" rel="noopener">the video</a>: how far did your club get?</div></div></div>`;
+  $("res").innerHTML=h;
+  $("cp").onclick=async()=>{const t=st+" "+VIDEO_URL;try{await navigator.clipboard.writeText(t)}catch(_){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}$("cp").textContent="Copied!";setTimeout(()=>$("cp").textContent="Copy",1800)};
+  window.scrollTo({top:$("res").offsetTop-10,behavior:"smooth"});
+}
+$("res").addEventListener("click",e=>{const a=e.target.closest("[data-id]");if(a)showClub(+a.dataset.id)});
+
+/* ---- search ---- */
+function find(v){
+  v=normS(v);if(!v)return[];
+  const out=[];
+  for(let i=0;i<KEYS.length;i++){
+    const k=KEYS[i],ck=CKEYS[D.clubs[i][1]];let s=-1;
+    if(k===v)s=0;else if(k.startsWith(v))s=1;else if(k.includes(" "+v))s=2;else if(k.includes(v))s=3;
+    else if(ck===v||ck.startsWith(v))s=4;
+    else if(v.includes(" ")&&(k+" "+ck).includes(v))s=5; // "club country"
+    if(s>=0)out.push([s,i]);
+  }
+  out.sort((a,b)=>a[0]-b[0]||KEYS[a[1]].length-KEYS[b[1]].length);
+  return out.slice(0,40).map(x=>x[1]);
+}
+let hits=[],sel=-1;
+function hideSug(){$("sug").hidden=true;sel=-1}
+$("q").addEventListener("input",()=>{
+  hits=find($("q").value);sel=-1;
+  if(!$("q").value.trim()){hideSug();return}
+  $("sug").hidden=false;
+  $("sug").innerHTML=hits.length?hits.map((i,n)=>{const c=D.clubs[i];return `<div data-n="${n}">${flag(c[1])}<span>${esc(c[0])}<small>${esc(D.countries[c[1]][0])} &middot; ${esc(D.leagues[c[2]])}</small></span></div>`}).join(""):'<div>No club found. Try fewer letters.</div>';
+});
+$("sug").addEventListener("mousedown",e=>{const d=e.target.closest("[data-n]");if(d){e.preventDefault();showClub(hits[+d.dataset.n])}});
+$("q").addEventListener("keydown",e=>{
+  const ds=[...$("sug").querySelectorAll("[data-n]")];
+  if(e.key==="ArrowDown"){sel=Math.min(sel+1,ds.length-1)}else if(e.key==="ArrowUp"){sel=Math.max(sel-1,0)}
+  else if(e.key==="Enter"){const i=hits[sel<0?0:sel];if(i!==undefined)showClub(i);return}
+  else if(e.key==="Escape"){hideSug();return}else return;
+  e.preventDefault();ds.forEach((d,n)=>d.classList.toggle("on",n===sel));ds[sel]&&ds[sel].scrollIntoView({block:"nearest"});
+});
+$("q").addEventListener("blur",()=>setTimeout(hideSug,150));
+
+/* ---- countries view ---- */
+function showCountries(scroll){
+  $("t1").classList.remove("on");$("t2").classList.add("on");
+  const f=normS($("q").value);
+  let rows=D.cbest.map(([ci,r,ids])=>({ci,r,ids})).sort((a,b)=>b.r-a.r||D.countries[a.ci][0].localeCompare(D.countries[b.ci][0]));
+  const stage=r=>r===15?"CHAMPIONS":r===14?"Lost the Final":r===13?"Semi-finalist":r===12?"Quarter-finalist":r===1?"Round 1":rname(r);
+  $("res").innerHTML=`<div class="card list"><div class="big">How far did your country get?</div><div class="meta">Each country's last club standing.</div>`+
+   rows.map(x=>{const id=x.ids[0],more=x.ids.length>1?` +${x.ids.length-1} more`:"";
+     return `<div class="row" data-id="${id}">${flag(x.ci)}<span>${esc(D.countries[x.ci][0])}<small>${esc(D.clubs[id][0])}${more}</small></span><span class="st">${stage(x.r)}</span></div>`}).join("")+"</div>";
+}
+$("t2").onclick=()=>showCountries();
+$("t1").onclick=()=>{$("t1").classList.add("on");$("t2").classList.remove("on");$("res").innerHTML='<div class="empty">Search for a club above to see its whole path.</div>'};
+</script>
+</body>
+</html>
