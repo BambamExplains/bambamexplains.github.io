@@ -111,7 +111,7 @@ function draw(){sug.innerHTML=hits.map((i,n)=>`<div data-i="${i}" class="${n===s
 q.addEventListener("input",()=>{hits=find(q.value);sel=0;draw()});
 q.addEventListener("keydown",e=>{if(e.key==="ArrowDown"){sel=Math.min(sel+1,hits.length-1);draw();e.preventDefault()}else if(e.key==="ArrowUp"){sel=Math.max(sel-1,0);draw();e.preventDefault()}else if(e.key==="Enter"&&hits.length){show(hits[sel])}});
 sug.addEventListener("click",e=>{const d=e.target.closest("div[data-i]");if(d)show(+d.dataset.i)});
-function adSlot(key,main,more){
+function adSlot(key,main,more){return "";
  const l=(q,k)=>`href="${amzA(q)}" target="_blank" rel="sponsored nofollow noopener" data-k="${k}"`;
  return `<div class="ad" data-key="${esc(key)}"><div class="ad-h"><span><b>Sponsored</b> · Ad</span><span>amazon.co.uk</span></div>
 <a class="ad-card" ${l(main.q,main.k)}><div class="ad-ico">${ICO[main.i]||ICO.gift}</div><div class="ad-b"><div class="ad-t">${esc(main.t)}</div><div class="ad-s">${esc(main.s)}</div><div class="ad-u">amazon.co.uk</div></div><div class="ad-btn">Shop now</div></a>
