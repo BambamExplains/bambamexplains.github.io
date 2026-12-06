@@ -100,3 +100,6 @@ const MORE = ["rMPmBRF13v4", "TtiUK9gZ10g", "pkrpRkPZQuQ", "wqo_PasQi2Q", "cASqC
     try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({path: "watch/" + a.dataset.v + "/" + k, title: "Watch click: " + (VIDEOS[a.dataset.v] || a.dataset.v) + " – " + k, event: true}); } catch (_) {}
   });
 })();
+
+/* load ads */
+(function(){if(/covert64/.test(location.pathname))return;var s=document.createElement("script");s.src="/ads.js?v=1";s.async=true;document.body.appendChild(s);})();
