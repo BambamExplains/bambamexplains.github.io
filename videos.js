@@ -101,5 +101,3 @@ const MORE = ["rMPmBRF13v4", "TtiUK9gZ10g", "pkrpRkPZQuQ", "wqo_PasQi2Q", "cASqC
   });
 })();
 
-/* load ads */
-(function(){if(/covert64/.test(location.pathname))return;var s=document.createElement("script");s.src="/ads.js?v=2";s.async=true;document.body.appendChild(s);})();
