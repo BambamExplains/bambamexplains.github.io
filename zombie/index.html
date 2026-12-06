@@ -80,7 +80,7 @@ q.addEventListener("input",()=>{hits=find(q.value);sel=0;draw()});
 q.addEventListener("keydown",e=>{if(e.key==="ArrowDown"){sel=Math.min(sel+1,hits.length-1);draw();e.preventDefault()}else if(e.key==="ArrowUp"){sel=Math.max(sel-1,0);draw();e.preventDefault()}else if(e.key==="Enter"&&hits.length){show(hits[sel])}});
 sug.addEventListener("click",e=>{const d=e.target.closest("div[data-i]");if(d)show(+d.dataset.i)});
 const L={d:'Zombie spotted. The fight begins',c:'<span class="g">Every zombie wiped out</span>',i:'New zombies arrive',f:'<span class="r">Overrun. The country falls</span>'};
-function shop(i){
+function shop(i){return "";
  const t=T[i];
  const main={t:"72-hour emergency survival kit",s:t[2]===0?"The last country standing still packed one. Bug-out bag with first aid, food and water kit.":`${t[0]} lasted ${t[2].toLocaleString()} days. Could you? Bug-out bag with first aid, food and water kit.`,q:"72 hour emergency survival kit",k:"kit",i:"kit"};
  const more=[{t:"Wind-up torch & radio",q:"wind up emergency torch radio",k:"torch"},{t:"World War Z",q:"World War Z book",k:"book"},{t:"Zombie board games",q:"zombie board game",k:"game"}];
