@@ -1,4 +1,4 @@
-/* Bambam Explains – Adsterra ads (banner under results + native above footer) */
+/* Bambam Explains – Adsterra ads (one banner under results) */
 (function () {
   var HOST = "https://bauval.org";
   var BANNERS = {
@@ -6,7 +6,6 @@
     box:  { key: "4d2f4be4a3ecf30a7250fd4e57011a7f", w: 300, h: 250 },
     thin: { key: "300c9b993c2cf73b98b89530a8af9d3f", w: 320, h: 50 }
   };
-  var NATIVE = "a1b6cde11de1d6cbc394ad6fde4eeccd";
 
   var css = document.createElement("style");
   css.textContent =
@@ -56,15 +55,4 @@
     }).observe(res, { childList: true });
   }
 
-  // Native banner: just above the footer / subscribe button
-  var foot = document.querySelector(".foot") || document.querySelector("footer");
-  if (foot && foot.parentNode) {
-    var n = slot();
-    n.innerHTML += '<div id="container-' + NATIVE + '"></div>';
-    foot.parentNode.insertBefore(n, foot);
-    var sc = document.createElement("script");
-    sc.async = true; sc.setAttribute("data-cfasync", "false");
-    sc.src = HOST + "/21/" + NATIVE;
-    n.appendChild(sc);
-  }
 })();
