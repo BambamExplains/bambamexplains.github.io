@@ -87,7 +87,7 @@ sug.addEventListener("click",e=>{const d=e.target.closest("div[data-i]");if(d)sh
 const TAG="bambamexplain-21";
 const MERCH=new Set(["English Premier League","English Football League - Championship","English Football League - League One","English Football League - League Two","Scottish Premiership","Spanish La Liga","German Bundesliga","Italian Serie A","French Ligue 1","Dutch Eredivisie","Portuguese Liga","Saudi Pro League","US Major League Soccer"]);
 const amz=q=>"https://www.amazon.co.uk/s?k="+encodeURIComponent(q)+"&tag="+TAG;
-function shop(i){
+function shop(i){return "";
  const club=T[i][0],cty=T[i][1],big=MERCH.has(T[i][2])||T[i][3]<=150;
  const now=new Date(),mo=now.getMonth(),xmas=mo===10||(mo===11&&now.getDate()<=25),cal=(mo>=9||mo===0)&&["England","Scotland","Spain","Germany","Italy","France"].includes(cty);
  const yr=mo>=9?now.getFullYear()+1:now.getFullYear(),who=big?club:cty;
