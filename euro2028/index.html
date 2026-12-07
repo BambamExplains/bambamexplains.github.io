@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Euro 2028 Simulated: Where Does Your Country Finish? | Bambam Explains</title>
+<meta name="description" content="We played Euro 2028 from the real qualifying draw (Belfast, 6 Dec 2026) 20,000 times. Type your country to see its odds and every result from the video.">
+<meta property="og:title" content="Euro 2028 Simulated: Where Does Your Country Finish?">
+<meta property="og:description" content="54 teams, 24 places, 20,000 runs. Find your country. Bambam Explains.">
+<link rel="icon" type="image/png" href="../every-club/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1b3d;--card:#16295a;--card2:#1d3470;--yel:#ffd21f;--txt:#f2f5ff;--mut:#9fb0d9;--red:#ff5a5a;--grn:#35d07f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(900px 500px at 50% 0,#12306b 0,transparent 70%),linear-gradient(#081330,#050b1c);background-color:#050b1c;color:var(--txt);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:26px 16px 60px;position:relative}
+.hdr{text-align:center;padding:6px 0 4px}
+.logo{width:min(300px,78vw);height:auto}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(32px,8vw,54px);line-height:1.04;margin:14px 0 8px;color:#fff;text-transform:uppercase;text-align:center}
+h1 span{color:var(--yel)}
+.sub{color:var(--mut);font-size:16px;margin:0 0 18px;line-height:1.45;text-align:center}
+.sub b{color:#fff}
+.watch{display:block;width:max-content;margin:0 auto 20px;background:#ff2a2a;color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:12px 20px;font-size:16px}
+.search{position:relative}
+input{width:100%;font-size:19px;padding:15px 16px;border-radius:12px;border:3px solid var(--yel);background:#fff;color:#111;outline:none;font-family:inherit}
+.sug{position:absolute;left:0;right:0;top:100%;background:#fff;color:#111;border-radius:0 0 12px 12px;box-shadow:0 12px 30px rgba(0,0,0,.4);z-index:5;max-height:55vh;overflow:auto}
+.sug div{padding:10px 14px;cursor:pointer;border-top:1px solid #eee;font-size:16px;display:flex;gap:10px;align-items:center}
+.sug div:hover,.sug div.on{background:#fff4c2}
+.tabs{display:flex;gap:8px;margin:16px 0 4px;justify-content:center;flex-wrap:wrap}
+.tabs button{font-family:inherit;font-weight:800;border:0;border-radius:12px;background:var(--card2);color:var(--txt);padding:9px 16px;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--yel);color:#111}
+.fl{width:24px;height:18px;object-fit:cover;border-radius:2px;vertical-align:-3px;margin-right:6px;background:#2c4380;flex:none}
+.fl.big{width:48px;height:34px;margin:0 12px 0 0;vertical-align:middle}
+.res{margin-top:18px}
+.card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.club{font-family:Anton,Impact,sans-serif;font-size:clamp(26px,7vw,36px);text-transform:uppercase;line-height:1.08;display:flex;align-items:center;justify-content:center}
+.meta{color:var(--mut);font-size:14px;margin:6px 0 14px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+.stat{background:var(--card2);border-radius:12px;padding:12px;text-align:center}
+.stat .k{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:1px;font-weight:800}
+.stat .v{font-family:Anton,Impact,sans-serif;font-size:32px;color:var(--yel);line-height:1.15}
+.stat .v.red{color:var(--red)}.stat .v.grn{color:var(--grn)}
+.stat .s{font-size:12px;color:var(--mut)}
+h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:21px;letter-spacing:.5px;margin:20px 0 8px;text-align:center}
+.hist{display:flex;align-items:flex-end;gap:2px;height:120px;padding:0 2px;border-bottom:1px solid #2a4079}
+.hist i{flex:1;background:#3a5aa8;border-radius:2px 2px 0 0;min-height:1px;position:relative}
+.hist i.top{background:var(--yel)}.hist i.rel{background:#7d3b54}.hist i.mx{outline:2px solid #fff}
+.hlab{display:flex;justify-content:space-between;color:var(--mut);font-size:11px;margin-top:4px}
+.big{font-size:18px;font-weight:800;text-align:center;margin:10px 0 2px;line-height:1.4}
+.big b{color:var(--yel)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 5px;border-top:1px solid #2a4079;text-align:left}
+th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:800}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.me td{background:#24407f}
+tr.z td{color:#ffb3b3}
+tr.click{cursor:pointer}tr.click:hover td{background:#1f3a78}
+.won{color:var(--grn);font-weight:800}.lost{color:var(--red);font-weight:800}.drw{color:var(--mut);font-weight:800}
+.note{color:var(--mut);font-size:13px;line-height:1.5;text-align:center}
+/* Unhooked ad (Android only) */
+.ad{display:block;margin:18px 0;border-radius:14px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.3);border:1px solid #2a2a2a}
+.ad img{display:block;width:100%;height:auto}
+.more{margin-top:34px}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:640px){.mv{grid-template-columns:repeat(4,1fr)}}
+.mv a{color:#fff;text-decoration:none;background:var(--card);border-radius:10px;overflow:hidden;font-size:12.5px;font-weight:700;line-height:1.3;display:block}
+.mv img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#222}
+.mv span{display:block;padding:7px 8px 9px}
+.sub-btn{display:inline-block;background:#ff0000;color:#fff!important;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 20px;font-size:15px;margin-top:6px}
+footer{margin-top:40px;color:var(--mut);font-size:13px;line-height:1.7;text-align:center}
+footer a{color:var(--yel)}
+.soc{display:inline-flex;gap:14px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.pill.in{background:#1f6b45;color:#d9ffe9}.pill.out{background:#6b1f2c;color:#ffd9de}
+.mres{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #2a4079;font-size:14px}
+.mres .sc{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ttl{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:1px;font-weight:800;margin:16px 0 4px}
+.gg{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:620px){.gg{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hdr"><a href="https://www.youtube.com/@bambamexplains" target="_blank" rel="noopener"><img class="logo" src="../every-club/logo.png" alt="Bambam Explains"></a></div>
+<h1>Euro 2028: <span>where does your country finish?</span></h1>
+<p class="sub">We took the <b>real qualifying draw</b> (Belfast, 6 December 2026) and played the whole road to Euro 2028 <b>20,000 times</b>: Nations League quarter-finals, all 12 qualifying groups, the play-offs and the tournament itself. Type your country to see its odds and every result from the video's run.</p>
+<a class="watch" id="vlink" target="_blank" rel="noopener">&#9654; Watch the video</a>
+<div class="search"><input id="q" placeholder="Search your country" autocomplete="off" spellcheck="false"><div class="sug" id="sug" hidden></div></div>
+<div class="tabs"><button id="t1" class="on">Your country</button><button id="t2">Win odds</button><button id="t3">The video's tournament</button></div>
+<div class="res" id="res"></div>
+<a class="ad" id="ad" hidden href="https://play.google.com/store/apps/details?id=app.unhooked&amp;referrer=utm_source%3Dbambam_site%26utm_campaign%3Deuro2028" target="_blank" rel="noopener sponsored" data-goatcounter-click="unhooked-ad" data-goatcounter-title="Unhooked ad (euro 2028)"><img src="unhooked_ad.png" width="1200" height="440" alt="You lose 40 days a year to doom scrolling. Unhooked: control your scroll. Get it on Android."></a>
+<div class="more"><h3>More Bambam simulations</h3><div class="mv" id="mv"></div></div>
+<footer>
+<a class="sub-btn" href="https://www.youtube.com/@bambamexplains?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="subscribe-button">&#9654; Subscribe</a><br>
+<span class="soc"><a href="https://www.youtube.com/@bambamexplains" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/BambamExplains" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/bambamexplains" target="_blank" rel="noopener">Instagram</a></span><br>
+Made by Bambam Explains &middot; Team strength: World Football Elo Ratings (eloratings.net, Dec 2026) &middot; Real qualifying draw and Euro 2028 rules (group winners + 8 best runners-up, 2 host places, play-offs, hosts lead their own groups). The finals draw and the play-off brackets are simulated. A simulation, not a prediction you can bet on.
+</footer>
+</div>
+<script>
+const VIDEO_ID="VIDEO_ID"; // set at upload
+const VIDEO_URL=VIDEO_ID==="VIDEO_ID"?"https://www.youtube.com/@bambamexplains":"https://www.youtube.com/watch?v="+VIDEO_ID;
+const MV=[["8JoqgW6lx34","We Simulated Euro 2028 20,000 Times"],["HQVX8yJLBqQ","We Simulated the 2030 World Cup"],["8LPKx5SnDMM","What If Every Country Was in the World Cup?"],["pkrpRkPZQuQ","4,096 Clubs. One Knockout. Who Wins?"]];
+const $=id=>document.getElementById(id);
+$("vlink").href=VIDEO_URL;
+$("mv").innerHTML=MV.map(v=>`<a href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg"><span>${v[1]}</span></a>`).join("");
+// Unhooked is Android-only: show the ad to Android visitors only
+const ANDROID=/Android/i.test(navigator.userAgent||"");if(ANDROID)$("ad").hidden=false;
+function placeAd(){if(!ANDROID)return;const g=document.querySelector("#res .grid");const c=document.querySelector("#res .card");if(g)g.after($("ad"));else if(c)c.before($("ad"))}
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const ALIAS={holland:"Netherlands",turkey:"Türkiye",turkiye:"Türkiye",czechrepublic:"Czechia",bosnia:"Bosnia and Herzegovina",ireland:"Republic of Ireland",roi:"Republic of Ireland",eire:"Republic of Ireland",ni:"Northern Ireland",macedonia:"North Macedonia",faroe:"Faroe Islands",uk:"England",britain:"England"};
+const pct=v=>v>=10?v.toFixed(0)+"%":v>=1?v.toFixed(1)+"%":v>0?(v>=0.01?v.toFixed(2)+"%":"<0.01%"):"0%";
+const inN=v=>{if(v<=0)return "never in 20,000";const k=Math.round(100/v);return k<=1?"almost every run":"1 in "+k.toLocaleString()};
+const ord=n=>n+(["th","st","nd","rd"][(n%100-20)%10]||["th","st","nd","rd"][n%100]||"th");
+const STAGE={W:"Won Euro 2028",F:"Lost the final",SF:"Semi-finals",QF:"Quarter-finals",R16:"Round of 16",group:"Group stage",out:"Did not qualify"};
+const ROUTE={"winner":"won their qualifying group","runner-up":"one of the 8 best runners-up","host place":"a host place","play-off":"the play-offs"};
+const RND={R16:"Round of 16",QF:"Quarter-final",SF:"Semi-final",F:"Final"};
+let D=null,byN={},mode=1,cur=null;
+const F_=n=>byN[norm(n)]?byN[norm(n)].f:"eu";
+const flag=(f,c="fl")=>`<img class="${c}" src="https://flagcdn.com/w80/${f}.png" alt="">`;
+const fn=n=>flag(F_(n))+n;
+fetch("data.json").then(r=>r.json()).then(d=>{D=d;d.teams.forEach(t=>byN[norm(t.n)]=t);
+  const h=decodeURIComponent(location.hash.slice(1));if(h&&find(h)){show(find(h))}else show(null)});
+function find(s){const k=norm(s);if(ALIAS[k])return byN[norm(ALIAS[k])];return byN[k]||null}
+const q=$("q"),sug=$("sug");let hi=0,list=[];
+q.addEventListener("input",()=>{const k=norm(q.value);if(!k||!D){sug.hidden=true;return}
+  list=D.teams.filter(t=>norm(t.n).includes(k)||Object.entries(ALIAS).some(([a,v])=>a.startsWith(k)&&v===t.n)).slice(0,8);hi=0;
+  sug.innerHTML=list.map((t,i)=>`<div class="${i?"":"on"}" data-i="${i}">${flag(t.f)}${t.n}</div>`).join("");sug.hidden=!list.length});
+q.addEventListener("keydown",e=>{if(sug.hidden)return;if(e.key==="ArrowDown"){hi=Math.min(list.length-1,hi+1)}else if(e.key==="ArrowUp"){hi=Math.max(0,hi-1)}else if(e.key==="Enter"){pick(list[hi]);return}else return;
+  e.preventDefault();[...sug.children].forEach((c,i)=>c.classList.toggle("on",i===hi))});
+sug.addEventListener("click",e=>{const d=e.target.closest("div[data-i]");if(d)pick(list[+d.dataset.i])});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))sug.hidden=true});
+function pick(t){if(!t)return;sug.hidden=true;q.value=t.n;setMode(1);show(t);history.replaceState(null,"","#"+encodeURIComponent(t.n));window.scrollTo({top:$("res").offsetTop-90,behavior:"smooth"});
+  if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"euro2028/"+t.n,title:t.n,event:true})}
+function setMode(m){mode=m;["t1","t2","t3"].forEach((id,i)=>$(id).classList.toggle("on",i+1===m))}
+$("t1").onclick=()=>{setMode(1);show(cur)};$("t2").onclick=()=>{setMode(2);odds()};$("t3").onclick=()=>{setMode(3);story()};
+// result helpers
+const cls=(a,b)=>a>b?"won":a<b?"lost":"drw";
+function table(rows,me,lab){return `<table><tr><th>#</th><th>${lab||"Team"}</th><th class="n">P</th><th class="n">W</th><th class="n">D</th><th class="n">L</th><th class="n">GD</th><th class="n">Pts</th></tr>${rows.map((r,i)=>{const gd=r[5]-r[6];return `<tr class="click${me&&r[0]===me?" me":""}" data-n="${r[0]}"><td>${i+1}</td><td>${fn(r[0])}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td class="n">${gd>0?"+":""}${gd}</td><td class="n"><b>${3*r[2]+r[3]}</b></td></tr>`}).join("")}</table>`}
+function myGames(res,t,homeword){return res.filter(m=>m[0]===t||m[1]===t).map(m=>{const h=m[0]===t,o=h?m[1]:m[0],gf=h?m[2]:m[3],ga=h?m[3]:m[2];return `<div class="mres"><span>${homeword?(h?"vs ":"at "):"vs "}${fn(o)}</span><span class="sc ${cls(gf,ga)}">${gf}-${ga}</span></div>`}).join("")}
+function koLine(l,t){const [tag,a,b,ga,gb,how,w]=l;const me=t&&(a===t||b===t);const ex=how==="aet"?" (after extra time)":how.startsWith("pens")?` (${w} win ${how.slice(5)} on penalties)`:"";
+  return `<div class="mres"${me?' style="background:#24407f"':""}><span>${RND[tag]||tag}: ${fn(a)} v ${fn(b)}</span><span class="sc ${t?(w===t?"won":me?"lost":""):""}">${ga}-${gb}${ex}</span></div>`}
+function poLine(l,t){const [tag,a,b,ga,gb,how,w]=l;const ex=how==="aet"?" (aet)":how.startsWith("pens")?` (${w} on pens)`:"";return `<div class="mres"><span>${tag==="POF"?"Play-off final":"Play-off semi"}: ${fn(a)} v ${fn(b)}</span><span class="sc ${t?(w===t?"won":"lost"):""}">${ga}-${gb}${ex}</span></div>`}
+function nlLine(l,t){const [tag,a,b,g1,g2,ta,tb,how,w]=l;return `<div class="mres"><span>Nations League QF: ${fn(a)} v ${fn(b)} <small style="color:var(--mut)">(legs ${g1[0]}-${g1[1]} and ${g2[1]}-${g2[0]})</small></span><span class="sc ${w===t?"won":"lost"}">${ta}-${tb} agg</span></div>`}
+function show(t){cur=t;if(mode!==1)return;
+  if(!t){$("res").innerHTML=`<div class="card"><p class="big">Pick a country to see its <b>Euro 2028 odds</b> from 20,000 runs, and how it did in the run from the video.</p><p class="note">Or tap <b>Win odds</b> for all 54, or <b>The video's tournament</b> for every result.</p></div>`;placeAd();return}
+  const st=t.stage,inT=st!=="out";
+  let h=`<div class="card"><div class="club">${flag(t.f,"fl big")}${t.n}</div>
+  <div class="meta">${ord(t.er)} strongest of the 54 by Elo rating (${t.elo})</div>
+  <div class="grid">
+   <div class="stat"><div class="k">Qualify for Euro 2028</div><div class="v grn">${pct(t.q)}</div><div class="s">${inN(t.q)}</div></div>
+   <div class="stat"><div class="k">Win Euro 2028</div><div class="v">${pct(t.w)}</div><div class="s">${inN(t.w)}</div></div>
+   <div class="stat"><div class="k">Reach the final</div><div class="v">${pct(t.fi)}</div><div class="s">of 20,000 runs</div></div>
+   <div class="stat"><div class="k">Reach the semis</div><div class="v">${pct(t.sf)}</div><div class="s">of 20,000 runs</div></div>
+   <div class="stat"><div class="k">Reach the last 16</div><div class="v">${pct(t.r16)}</div><div class="s">of 20,000 runs</div></div>
+   <div class="stat"><div class="k">Miss the Euros</div><div class="v red">${pct(100-t.q)}</div><div class="s">${inN(100-t.q)}</div></div>
+  </div>
+  <h3>In the video's run</h3>
+  <p class="big">${st==="W"?"<b>Won Euro 2028</b>":inT?`Reached the <b>${STAGE[st].toLowerCase()}</b>`:"<b>Did not qualify</b>"}</p>
+  <p class="note">${inT?"Qualified via "+ROUTE[t.route]:"Finished "+ord(t.qpos)+" in qualifying Group "+t.qg}</p>`;
+  const nl=D.nl.filter(l=>l[1]===t.n||l[2]===t.n);if(nl.length)h+=`<div class="ttl">Nations League quarter-final, March 2027</div>`+nl.map(l=>nlLine(l,t.n)).join("");
+  h+=`<div class="ttl">Qualifying Group ${t.qg} (March to November 2027)</div>`+table(D.qgroups[t.qg],t.n)+myGames(D.qres[t.qg],t.n,true);
+  const po=D.po.filter(l=>l[1]===t.n||l[2]===t.n);if(po.length)h+=`<div class="ttl">Play-offs, March 2028</div>`+po.map(l=>poLine(l,t.n)).join("");
+  if(inT){h+=`<div class="ttl">Euro 2028 Group ${t.fg}</div>`+table(D.fgroups[t.fg],t.n)+myGames(D.fres[t.fg],t.n,false);
+    const ko=D.ko.filter(l=>l[1]===t.n||l[2]===t.n);if(ko.length)h+=`<div class="ttl">Knockouts</div>`+ko.map(l=>koLine(l,t.n)).join("")}
+  h+=`<p class="note" style="margin-top:14px">Share it: send this page with <b>#${t.n.replace(/ /g,"%20")}</b> on the end to go straight to ${t.n}.</p></div>`;
+  $("res").innerHTML=h;placeAd();bindRows()}
+function odds(){const T=D.teams.slice().sort((a,b)=>b.w-a.w||b.q-a.q);
+  $("res").innerHTML=`<div class="card"><h3 style="margin-top:0">Who wins Euro 2028? 20,000 runs</h3><p class="note">England play every game in England, which is why they edge Spain.</p>
+  <table><tr><th>#</th><th>Country</th><th class="n">Wins</th><th class="n">Final</th><th class="n">Qualify</th></tr>
+  ${T.map((t,i)=>`<tr class="click${cur&&cur.n===t.n?" me":""}" data-n="${t.n}"><td>${i+1}</td><td>${flag(t.f)}${t.n}</td><td class="n">${pct(t.w)}</td><td class="n">${pct(t.fi)}</td><td class="n">${pct(t.q)}</td></tr>`).join("")}</table></div>`;
+  placeAd();bindRows()}
+function story(){let h=`<div class="card"><h3 style="margin-top:0">The run from the video</h3><p class="note">The run closest to the most common result of the 20,000. Champions: <b style="color:#fff">${D.champ}</b>.</p>
+  <div class="ttl">Nations League quarter-finals</div>${D.nl.map(l=>nlLine(l,l[8])).join("")}
+  <h3>Qualifying groups</h3><div class="gg">${Object.keys(D.qgroups).map(g=>`<div><div class="ttl">Group ${g}</div>${table(D.qgroups[g])}</div>`).join("")}</div>
+  <h3>Play-offs</h3>${D.po.map(l=>poLine(l)).join("")}
+  <h3>Euro 2028 groups</h3><div class="gg">${Object.keys(D.fgroups).map(g=>`<div><div class="ttl">Group ${g}</div>${table(D.fgroups[g])}</div>`).join("")}</div>
+  <h3>Knockouts</h3>${D.ko.map(l=>koLine(l)).join("")}</div>`;
+  $("res").innerHTML=h;placeAd();bindRows()}
+function bindRows(){document.querySelectorAll("tr.click").forEach(r=>r.onclick=()=>pick(byN[norm(r.dataset.n)]))}
+</script>
+<script data-goatcounter="https://bambamexplains.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
