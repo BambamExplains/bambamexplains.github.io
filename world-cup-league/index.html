@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The World Cup as a League: Where Does Your Country Finish? | Bambam Explains</title>
+<meta name="description" content="All 48 teams of the 2026 World Cup in one Premier League-style table, simulated 20,000 times. Find where your country finishes.">
+<meta property="og:title" content="The World Cup as a League: Where Does Your Country Finish?">
+<meta property="og:description" content="48 teams, 94 games each, 20,000 seasons. Find your country. Bambam Explains.">
+<link rel="icon" type="image/png" href="../every-club/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1b3d;--card:#16295a;--card2:#1d3470;--yel:#ffd21f;--txt:#f2f5ff;--mut:#9fb0d9;--red:#ff5a5a;--grn:#35d07f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(900px 500px at 50% 0,#12306b 0,transparent 70%),linear-gradient(#081330,#050b1c);background-color:#050b1c;color:var(--txt);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:26px 16px 60px;position:relative}
+.hdr{text-align:center;padding:6px 0 4px}
+.logo{width:min(300px,78vw);height:auto}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(32px,8vw,54px);line-height:1.04;margin:14px 0 8px;color:#fff;text-transform:uppercase;text-align:center}
+h1 span{color:var(--yel)}
+.sub{color:var(--mut);font-size:16px;margin:0 0 18px;line-height:1.45;text-align:center}
+.sub b{color:#fff}
+.watch{display:block;width:max-content;margin:0 auto 20px;background:#ff2a2a;color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:12px 20px;font-size:16px}
+.search{position:relative}
+input{width:100%;font-size:19px;padding:15px 16px;border-radius:12px;border:3px solid var(--yel);background:#fff;color:#111;outline:none;font-family:inherit}
+.sug{position:absolute;left:0;right:0;top:100%;background:#fff;color:#111;border-radius:0 0 12px 12px;box-shadow:0 12px 30px rgba(0,0,0,.4);z-index:5;max-height:55vh;overflow:auto}
+.sug div{padding:10px 14px;cursor:pointer;border-top:1px solid #eee;font-size:16px;display:flex;gap:10px;align-items:center}
+.sug div:hover,.sug div.on{background:#fff4c2}
+.tabs{display:flex;gap:8px;margin:16px 0 4px;justify-content:center;flex-wrap:wrap}
+.tabs button{font-family:inherit;font-weight:800;border:0;border-radius:12px;background:var(--card2);color:var(--txt);padding:9px 16px;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--yel);color:#111}
+.fl{width:24px;height:18px;object-fit:cover;border-radius:2px;vertical-align:-3px;margin-right:6px;background:#2c4380;flex:none}
+.fl.big{width:48px;height:34px;margin:0 12px 0 0;vertical-align:middle}
+.res{margin-top:18px}
+.card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.club{font-family:Anton,Impact,sans-serif;font-size:clamp(26px,7vw,36px);text-transform:uppercase;line-height:1.08;display:flex;align-items:center;justify-content:center}
+.meta{color:var(--mut);font-size:14px;margin:6px 0 14px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+.stat{background:var(--card2);border-radius:12px;padding:12px;text-align:center}
+.stat .k{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:1px;font-weight:800}
+.stat .v{font-family:Anton,Impact,sans-serif;font-size:32px;color:var(--yel);line-height:1.15}
+.stat .v.red{color:var(--red)}.stat .v.grn{color:var(--grn)}
+.stat .s{font-size:12px;color:var(--mut)}
+h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:21px;letter-spacing:.5px;margin:20px 0 8px;text-align:center}
+.hist{display:flex;align-items:flex-end;gap:2px;height:120px;padding:0 2px;border-bottom:1px solid #2a4079}
+.hist i{flex:1;background:#3a5aa8;border-radius:2px 2px 0 0;min-height:1px;position:relative}
+.hist i.top{background:var(--yel)}.hist i.rel{background:#7d3b54}.hist i.mx{outline:2px solid #fff}
+.hlab{display:flex;justify-content:space-between;color:var(--mut);font-size:11px;margin-top:4px}
+.big{font-size:18px;font-weight:800;text-align:center;margin:10px 0 2px;line-height:1.4}
+.big b{color:var(--yel)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 5px;border-top:1px solid #2a4079;text-align:left}
+th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:800}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.me td{background:#24407f}
+tr.z td{color:#ffb3b3}
+tr.click{cursor:pointer}tr.click:hover td{background:#1f3a78}
+.won{color:var(--grn);font-weight:800}.lost{color:var(--red);font-weight:800}.drw{color:var(--mut);font-weight:800}
+.note{color:var(--mut);font-size:13px;line-height:1.5;text-align:center}
+/* Unhooked ad (Android only) */
+.ad{display:block;margin:18px 0;border-radius:14px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.3);border:1px solid #2a2a2a}
+.ad img{display:block;width:100%;height:auto}
+.more{margin-top:34px}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:640px){.mv{grid-template-columns:repeat(4,1fr)}}
+.mv a{color:#fff;text-decoration:none;background:var(--card);border-radius:10px;overflow:hidden;font-size:12.5px;font-weight:700;line-height:1.3;display:block}
+.mv img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#222}
+.mv span{display:block;padding:7px 8px 9px}
+.sub-btn{display:inline-block;background:#ff0000;color:#fff!important;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 20px;font-size:15px;margin-top:6px}
+footer{margin-top:40px;color:var(--mut);font-size:13px;line-height:1.7;text-align:center}
+footer a{color:var(--yel)}
+.soc{display:inline-flex;gap:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hdr"><a href="https://www.youtube.com/@bambamexplains" target="_blank" rel="noopener"><img class="logo" src="../every-club/logo.png" alt="Bambam Explains"></a></div>
+<h1>The World Cup as <span>a league</span></h1>
+<p class="sub">All 48 teams from the 2026 World Cup in one Premier League-style table: home and away, <b>94 games each</b>, 3 points for a win, bottom three relegated. Simulated <b>20,000 times</b>. Type your country to see where it finishes.</p>
+<a class="watch" id="vlink" target="_blank" rel="noopener">&#9654; Watch the video</a>
+<div class="search"><input id="q" placeholder="Search your country" autocomplete="off" spellcheck="false"><div class="sug" id="sug" hidden></div></div>
+<div class="tabs"><button id="t1" class="on">Your country</button><button id="t2">Title odds</button><button id="t3">The video's season</button></div>
+<div class="res" id="res"></div>
+<a class="ad" id="ad" hidden href="https://play.google.com/store/apps/details?id=app.unhooked&amp;referrer=utm_source%3Dbambam_site%26utm_campaign%3Dworld_league" target="_blank" rel="noopener sponsored" data-goatcounter-click="unhooked-ad" data-goatcounter-title="Unhooked ad (world league)"><img src="unhooked_ad.png" width="1200" height="440" alt="You lose 40 days a year to doom scrolling. Unhooked: control your scroll. Get it on Android."></a>
+<div class="more"><h3>More Bambam simulations</h3><div class="mv" id="mv"></div></div>
+<footer>
+<a class="sub-btn" href="https://www.youtube.com/@bambamexplains?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="subscribe-button">&#9654; Subscribe</a><br>
+<span class="soc"><a href="https://www.youtube.com/@bambamexplains" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/BambamExplains" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/bambamexplains" target="_blank" rel="noopener">Instagram</a></span><br>
+Made by Bambam Explains &middot; Team strength: World Football Elo Ratings (eloratings.net, Dec 2026) &middot; Knockout odds use the real 2026 format
+</footer>
+</div>
+<script>
+const VIDEO_ID="VIDEO_ID"; // set at upload
+const VIDEO_URL=VIDEO_ID==="VIDEO_ID"?"https://www.youtube.com/@bambamexplains":"https://www.youtube.com/watch?v="+VIDEO_ID;
+const MV=[["8LPKx5SnDMM","What If Every Country Was in the World Cup?"],["TtiUK9gZ10g","What If Only Countries That Never Won Played the World Cup?"],["rMPmBRF13v4","What If Every Club in the World Played in the Champions League?"],["pkrpRkPZQuQ","4,096 Clubs. One Knockout. Who Wins?"]];
+const $=id=>document.getElementById(id);
+$("vlink").href=VIDEO_URL;
+$("mv").innerHTML=MV.map(v=>`<a href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg"><span>${v[1]}</span></a>`).join("");
+// Unhooked is Android-only: show the ad to Android visitors only
+const ANDROID=/Android/i.test(navigator.userAgent||"");if(ANDROID)$("ad").hidden=false;
+function placeAd(){if(!ANDROID)return;const g=document.querySelector("#res .grid");const c=document.querySelector("#res .card");if(g)g.after($("ad"));else if(c)c.before($("ad"))}
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const ALIAS={usa:"United States",us:"United States",america:"United States",korea:"South Korea",holland:"Netherlands",czechrepublic:"Czechia",turkiye:"Turkey",cotedivoire:"Ivory Coast",bosnia:"Bosnia and Herzegovina",congo:"DR Congo",drc:"DR Congo",capeverdeislands:"Cape Verde",caboverde:"Cape Verde",curacao:"Curaçao",ksa:"Saudi Arabia"};
+const pct=v=>v>=10?v.toFixed(0)+"%":v>=1?v.toFixed(1)+"%":v>0?(v>=0.01?v.toFixed(2)+"%":"<0.01%"):"0%";
+const inN=(v,N)=>{if(v<=0)return "never";const k=Math.round(100/v);return k<=1?"almost every season":"1 in "+k.toLocaleString()};
+const ord=n=>n+(["th","st","nd","rd"][(n%100-20)%10]||["th","st","nd","rd"][n%100]||"th");
+const STAGE={champ:"Won it",final:"Lost the final",sf:"Semi-finals",qf:"Quarter-finals",r16:"Round of 16",r32:"Round of 32",group:"Group stage"};
+let D=null,byN={},mode=1,cur=null;
+const flag=(f,c="fl")=>`<img class="${c}" src="https://flagcdn.com/w80/${f}.png" alt="">`;
+fetch("data.json").then(r=>r.json()).then(d=>{D=d;d.teams.forEach(t=>byN[norm(t.n)]=t);
+  const h=decodeURIComponent(location.hash.slice(1));if(h&&find(h)){show(find(h))}else show(null)});
+function find(s){const k=norm(s);if(ALIAS[k])return byN[norm(ALIAS[k])];return byN[k]||null}
+const q=$("q"),sug=$("sug");let hi=0,list=[];
+q.addEventListener("input",()=>{const k=norm(q.value);if(!k||!D){sug.hidden=true;return}
+  list=D.teams.filter(t=>norm(t.n).includes(k)||Object.entries(ALIAS).some(([a,v])=>a.startsWith(k)&&v===t.n)).slice(0,8);hi=0;
+  sug.innerHTML=list.map((t,i)=>`<div class="${i?"":"on"}" data-i="${i}">${flag(t.f)}${t.n}</div>`).join("");sug.hidden=!list.length});
+q.addEventListener("keydown",e=>{if(sug.hidden)return;if(e.key==="ArrowDown"){hi=Math.min(list.length-1,hi+1)}else if(e.key==="ArrowUp"){hi=Math.max(0,hi-1)}else if(e.key==="Enter"){pick(list[hi]);return}else return;
+  e.preventDefault();[...sug.children].forEach((c,i)=>c.classList.toggle("on",i===hi))});
+sug.addEventListener("click",e=>{const d=e.target.closest("div[data-i]");if(d)pick(list[+d.dataset.i])});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))sug.hidden=true});
+function pick(t){if(!t)return;sug.hidden=true;q.value=t.n;setMode(1);show(t);history.replaceState(null,"","#"+encodeURIComponent(t.n));
+  if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"worldleague/"+t.n,title:t.n,event:true})}
+function setMode(m){mode=m;["t1","t2","t3"].forEach((id,i)=>$(id).classList.toggle("on",i+1===m))}
+$("t1").onclick=()=>{setMode(1);show(cur)};$("t2").onclick=()=>{setMode(2);odds()};$("t3").onclick=()=>{setMode(3);story()};
+function show(t){cur=t;if(mode!==1)return;
+  if(!t){$("res").innerHTML=`<div class="card"><p class="big">Pick a country to see its <b>league odds</b>, every finishing position across 20,000 seasons, and how it did in the season from the video.</p><p class="note">Or tap <b>Title odds</b> for all 48.</p></div>`;placeAd();return}
+  const N=D.N,pos=t.pos,mx=Math.max(...pos),mode_=pos.indexOf(mx)+1,best=pos.findIndex(v=>v>0)+1,worst=48-[...pos].reverse().findIndex(v=>v>0);
+  const bars=pos.map((v,i)=>`<i class="${i<4?"top":i>=45?"rel":""}${i+1===mode_?" mx":""}" style="height:${(v/mx*100).toFixed(1)}%" title="${ord(i+1)}: ${(v/N*100).toFixed(2)}%"></i>`).join("");
+  const s=t.st,ko=t.ko_story;
+  const games=t.res.slice().sort((a,b)=>(b[3]-b[4])-(a[3]-a[4]));const bw=games[0],ww=games[games.length-1];
+  const gr=g=>`MD${g[0]} ${g[2]?"vs":"at"} ${g[1]}: <span class="${g[3]>g[4]?"won":g[3]<g[4]?"lost":"drw"}">${g[3]}-${g[4]}</span>`;
+  $("res").innerHTML=`<div class="card"><div class="club">${flag(t.f,"fl big")}${t.n}</div>
+  <div class="meta">${ord(t.er)} strongest of the 48 by Elo rating (${t.elo})</div>
+  <div class="grid">
+   <div class="stat"><div class="k">Wins the league</div><div class="v">${pct(t.champ)}</div><div class="s">${inN(t.champ)}</div></div>
+   <div class="stat"><div class="k">Wins a knockout World Cup</div><div class="v grn">${pct(t.ko)}</div><div class="s">same strengths, real format</div></div>
+   <div class="stat"><div class="k">Finishes top 4</div><div class="v">${pct(t.top4)}</div><div class="s">of 20,000 seasons</div></div>
+   <div class="stat"><div class="k">Average finish</div><div class="v">${ord(Math.round(t.ap))}</div><div class="s">${t.pts} points from 94 games</div></div>
+   <div class="stat"><div class="k">Relegated</div><div class="v red">${pct(t.rel)}</div><div class="s">bottom 3</div></div>
+   <div class="stat"><div class="k">Range</div><div class="v" style="font-size:26px">${ord(best)}&ndash;${ord(worst)}</div><div class="s">best and worst finish</div></div>
+  </div>
+  <h3>Where ${t.n} finish, 20,000 seasons</h3>
+  <div class="hist">${bars}</div><div class="hlab"><span>1st</span><span>Most likely: ${ord(mode_)} (${(mx/N*100).toFixed(1)}%)</span><span>48th</span></div>
+  <h3>In the video's season</h3>
+  <p class="big">Finished <b>${ord(s.pos)}</b> with <b>${s.Pts} points</b></p>
+  <p class="note">Won ${s.W} &middot; Drew ${s.D} &middot; Lost ${s.L} &middot; Goals ${s.GF}-${s.GA}${ko?` &middot; Same season's knockout World Cup: <b style="color:#fff">${STAGE[ko]}</b>`:""}</p>
+  <p class="note">Best result: ${gr(bw)}<br>Worst result: ${gr(ww)}</p>
+  <table><tr><th>MD</th><th>Opponent</th><th class="n">Score</th></tr>${t.res.map(g=>`<tr><td>${g[0]}</td><td>${g[2]?"":"@ "}${g[1]}</td><td class="n ${g[3]>g[4]?"won":g[3]<g[4]?"lost":"drw"}">${g[3]}-${g[4]}</td></tr>`).join("")}</table>
+  </div>`;placeAd();
+}
+function odds(){const T=D.teams.slice().sort((a,b)=>b.champ-a.champ||a.ap-b.ap);
+  $("res").innerHTML=`<div class="card"><h3 style="margin-top:0">Who wins the league? 20,000 seasons</h3><p class="note">Only ${D.facts.distinct_champs} different countries ever won it. In the knockout, 47 of 48 did.</p>
+  <table><tr><th>#</th><th>Country</th><th class="n">League</th><th class="n">Knockout</th><th class="n">Avg pts</th></tr>
+  ${T.map((t,i)=>`<tr class="click${cur&&cur.n===t.n?" me":""}" data-n="${t.n}"><td>${i+1}</td><td>${flag(t.f)}${t.n}</td><td class="n">${pct(t.champ)}</td><td class="n">${pct(t.ko)}</td><td class="n">${t.pts}</td></tr>`).join("")}</table></div>`;
+  placeAd();bindRows()}
+function story(){const S=D.story.table;
+  $("res").innerHTML=`<div class="card"><h3 style="margin-top:0">The season from the video</h3><p class="note">One season picked at random from the 20,000. The same season's knockout World Cup was won by <b style="color:#fff">${D.story.wc_champ}</b>.</p>
+  <table><tr><th>#</th><th>Country</th><th class="n">W</th><th class="n">D</th><th class="n">L</th><th class="n">GD</th><th class="n">Pts</th></tr>
+  ${S.map(r=>{const t=byN[norm(r.team)];return `<tr class="click${r.pos>45?" z":""}${cur&&cur.n===r.team?" me":""}" data-n="${r.team}"><td>${r.pos}</td><td>${flag(t.f)}${r.team}</td><td class="n">${r.W}</td><td class="n">${r.D}</td><td class="n">${r.L}</td><td class="n">${r.GD>0?"+":""}${r.GD}</td><td class="n"><b>${r.Pts}</b></td></tr>`}).join("")}</table></div>`;
+  placeAd();bindRows()}
+function bindRows(){document.querySelectorAll("tr.click").forEach(r=>r.onclick=()=>pick(byN[norm(r.dataset.n)]))}
+</script>
+<script data-goatcounter="https://bambamexplains.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
