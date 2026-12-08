@@ -16,9 +16,9 @@ const PAY = {
   api: 'https://bambam-sim.tgf-fundraising-au.workers.dev', // online save + payment checks (Cloudflare Worker), e.g. https://bambam-credits.<name>.workers.dev
   // Stripe payment link success URL: https://bambamexplains.github.io/simulator/?session_id={CHECKOUT_SESSION_ID}
   packs: [
-    { id: 'p300', credits: 100, price: 'A$2', link: '' },
-    { id: 'p1000', credits: 350, price: 'A$5', link: '', tag: 'MOST POPULAR', mid: true },
-    { id: 'p2200', credits: 750, price: 'A$10', link: '', tag: 'BEST VALUE' }
+    { id: 'p300', credits: 300, price: 'A$2', link: '' },
+    { id: 'p1000', credits: 1000, price: 'A$5', link: '', tag: 'MOST POPULAR', mid: true },
+    { id: 'p2200', credits: 2200, price: 'A$10', link: '', tag: 'BEST VALUE' }
   ]
 };
 
@@ -558,7 +558,7 @@ function tokenInfo() {
   <li>Tokens only come off when you press <b>Simulate</b>.</li>
   <li>Picking players for your club is <b>free</b>, and your squad is saved for next time.</li>
   <li>If your team wins a tournament, you get that sim's tokens back.</li>
-  <li>Need more? <b>350 tokens are A$5</b>, about 17 sims. Tokens never expire.</li></ol>
+  <li>Need more? <b>1,000 tokens are A$5</b>, that's 50 sims. Tokens never expire.</li></ol>
   <button class="btn" id="gt">Get Bambam Tokens</button><div style="height:10px"></div><button class="btn dk sm" id="cl">Got it</button></div>`;
   document.body.appendChild(d); d.querySelector('#cl').onclick = () => d.remove(); d.onclick = e => { if (e.target === d) d.remove(); };
   d.querySelector('#gt').onclick = () => { d.remove(); go('shop'); };
@@ -795,7 +795,7 @@ function bind() {
 function resumeSim() { if (!S.resume) return; S.resume = false; S.step = 'ready'; go('build'); setTimeout(() => { const b = document.querySelector('#sim'); if (b && !b.disabled && S.credits >= totalCost()) b.click(); }, 350); }
 function needCredits(n) {
   const d = document.createElement('div'); d.className = 'modal';
-  d.innerHTML = `<div class="sh"><h3 class="H">Not enough Bambam Tokens</h3><p>This sim costs ${n} tokens and you have ${S.credits}. 350 tokens are just A$5.</p><button class="btn" id="tp">Get Bambam Tokens</button><div style="height:10px"></div><button class="btn dk sm" id="cl">Not now</button></div>`;
+  d.innerHTML = `<div class="sh"><h3 class="H">Not enough Bambam Tokens</h3><p>This sim costs ${n} tokens and you have ${S.credits}. 1,000 tokens are just A$5 (50 sims).</p><button class="btn" id="tp">Get Bambam Tokens</button><div style="height:10px"></div><button class="btn dk sm" id="cl">Not now</button></div>`;
   document.body.appendChild(d);
   d.querySelector('#tp').onclick = () => { d.remove(); S.resume = true; go('shop'); };
   d.querySelector('#cl').onclick = () => d.remove(); d.onclick = e => { if (e.target === d) d.remove(); };
