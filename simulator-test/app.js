@@ -976,8 +976,8 @@ async function watchView(m) {
   <div class="wclk"><span id="wclk">0'</span></div><canvas id="wcv"></canvas><div class="wfd" id="wfd">Kick-off</div>
   <button class="btn" id="wx">Back to the tournament ⏩</button><p class="wnote">Everything else is slowed down while you watch</p></div>`;
   document.body.appendChild(d); WATCHING = true; setSpeed(); setFM(FM); ambient(true);
-  let open = true, raf;
-  const close = () => { if (!open) return; open = false; cancelAnimationFrame(raf); if (m.live) m.live.jump(done ? end : clock); WATCHING = false; setSpeed(); d.remove(); setFM(FM); };
+  let open = true, raf, doneR; const closedP = new Promise(r => doneR = r);
+  const close = () => { if (!open) return; open = false; setTimeout(doneR, 50); cancelAnimationFrame(raf); if (m.live) m.live.jump(done ? end : clock); WATCHING = false; setSpeed(); d.remove(); setFM(FM); };
   d.querySelector('#wx').onclick = close;
   const port = innerWidth < innerHeight && innerWidth < 700, cv = d.querySelector('#wcv'), x = cv.getContext('2d');
   const W = port ? 620 : 1000, H = port ? 960 : 620; cv.width = W; cv.height = H; if (port) cv.classList.add('port');
@@ -1133,6 +1133,7 @@ async function watchView(m) {
     draw(); raf = requestAnimationFrame(frame);
   }
   raf = requestAnimationFrame(frame);
+  return closedP;
 }
 // pick any match in a group / league to watch (no scores shown, so no spoilers)
 function matchPicker(title, list) {
@@ -1146,16 +1147,22 @@ function matchPicker(title, list) {
 
 // pause between rounds so people can take in the results
 let GATE = null;
-function roundGate(next, fin) {
+const vs = m => `${short(m.a.name)} v ${short(m.b.name)}`;
+// one clear choice between every step: watch your team's next match, or play the step
+function stepGate(o) {
+  if (SKIP) return Promise.resolve('play');
   setFM(null);
   return new Promise(res => {
     const g = document.createElement('div'); g.className = 'ngate';
-    g.innerHTML = `<button class="btn" id="gnx">Next: ${esc(next)} ▶</button>${fin ? `<button class="btn dk sm" id="gfn">Skip to ${esc(fin)} ⏭</button>` : ''}`;
-    document.body.appendChild(g); requestAnimationFrame(() => g.classList.add('on')); setTimeout(() => tip('gate', '#gnx', 'Take your time with the results. Tap when you\'re ready for the next round.'), 500);
-    const done = v => { GATE = null; g.remove(); res(v); };
-    GATE = done; g.querySelector('#gnx').onclick = () => done('next'); const f = g.querySelector('#gfn'); if (f) f.onclick = () => done('final');
+    g.innerHTML = `<div class="gtx"><b>${o.title}</b>${o.sub ? `<small>${o.sub}</small>` : ''}</div><div class="gbt">${o.watch ? `<button class="btn alt" id="gwt">👀 Watch ${esc(vs(o.watch))}</button>` : ''}<button class="btn" id="gnx">${o.play}</button></div>${o.fin ? `<button class="gfn" id="gfn">or skip straight to ${esc(o.fin)} ⏭</button>` : ''}`;
+    document.body.appendChild(g); requestAnimationFrame(() => g.classList.add('on'));
+    setTimeout(() => { if (o.watch) tip('gatew', '#gwt', '👀 Watch your team\'s match live on the pitch first, or just play it.'); else tip('gate', '#gnx', 'Take your time. Nothing moves on until you tap.'); }, 500);
+    const done = v => { GATE = null; g.classList.remove('on'); setTimeout(() => g.remove(), 250); res(v); };
+    GATE = done; g.querySelector('#gnx').onclick = () => done('play'); const w = g.querySelector('#gwt'); if (w) w.onclick = () => done('watch'); const f = g.querySelector('#gfn'); if (f) f.onclick = () => done('final');
   });
 }
+async function gateStep(o) { const c = await stepGate(o); if (c === 'watch' && o.watch) { await watchView(o.watch); return 'play'; } return c; }
+const roundGate = () => Promise.resolve('next'); // (old between-round gate, replaced by stepGate)
 async function reveal(res) {
   SKIP = false; BASESPEED = 1; WATCHING = false; setSpeed(); FM = null; clearTips(); hideBam(); window.scrollTo(0, 0); FOL = res.follow;
   const ft = FOL ? TEAMS[FOL] : null;
@@ -1174,18 +1181,22 @@ async function reveal(res) {
     if (pi === fastTo) SKIP = false;
     { const left = kos.length - 1 - kos.indexOf(p); PACE = p.third ? 1.8 : kos.includes(p) ? ([2.2, 1.9, 1.6, 1.35, 1.2, 1.1][left] || 1) : 1; }
     if (S.last !== res || !document.body.contains(stage)) return;
+    if ((p.type === 'ko' || p.type === 'final') && !SKIP && S.last === res) {
+      const ms = p.ms || [p.m], fm = FOL ? ms.find(m => isF(m.a) || isF(m.b)) : null, single = ms.length === 1;
+      const c = await gateStep({ title: pi === 0 ? esc(single ? vs(ms[0]) : p.name) : `Next up: ${esc(p.name)}`, sub: fm ? (single ? 'Your team is in it' : `Your team: ${esc(vs(fm))}`) : single ? esc(vs(ms[0])) : `${ms.length} matches`, play: `▶ Play ${single ? (p.third ? 'the third-place play-off' : 'it') : 'the ' + esc(p.name.toLowerCase())}`, watch: fm || (single ? ms[0] : null), fin: pi < lastI - 1 && PH[lastI] !== p ? PH[lastI].name : null });
+      if (c === 'final') { fastTo = lastI; SKIP = true; }
+    }
     ph.textContent = p.name; ph.classList.remove('slam'); void ph.offsetWidth; ph.classList.add('slam'); phs.textContent = '';
     window.scrollTo({ top: 0, behavior: SKIP ? 'auto' : 'smooth' });
+    if (pi === fastTo) SKIP = false;
     if (p.type === 'groups') await showGroups(p, stage, phs, res);
     else if (p.type === 'table') await showTable(p, stage, phs, res);
     else if (p.type === 'ko') await showKO(p, stage, res);
     else if (p.type === 'final') await showFinal(p, stage, res);
+    if (res._skipFinal) { res._skipFinal = false; fastTo = lastI; }
     await wait(700);
-    if (pi < lastI && !SKIP && S.last === res) {
-      const choice = await roundGate(PH[pi + 1].name, pi + 1 < lastI ? PH[lastI].name : null);
-      if (choice === 'final') { fastTo = lastI; SKIP = true; }
-    }
   }
+  if (S.last === res && !SKIP) await gateStep({ title: '🏆 That\'s the tournament', sub: 'Ready to see who won?', play: '🏆 See the champion' });
   if (S.last !== res || res.no !== token) return;
   PACE = 1; setFM(null); hideBam(); crowd(.9, 3.5); { const am = SND.amb; setTimeout(() => { if (SND.amb === am) ambient(false); }, 6000); } champion(res);
 }
@@ -1214,6 +1225,8 @@ async function showGroups(p, stage, phs, res) {
   setFM(gfm(0));
   for (let d = 0; d < 3; d++) {
     phs.textContent = `MATCHDAY ${d + 1} OF 3`;
+    { const fm = FOL ? gfm(d) : null; const c = await gateStep({ title: `Group stage · Matchday ${d + 1} of 3`, sub: fm ? `Your team: ${esc(vs(fm))}` : 'Every group plays', play: `▶ Play matchday ${d + 1}`, watch: fm, fin: res.phases.length > 2 ? res.phases[res.phases.length - 1].name : null });
+      if (c === 'final') { res._skipFinal = true; SKIP = true; } }
     let shown = false;
     whistle(1); await wait(500); crowd(.3, 1.8, .9);
     p.mds[d].forEach((ms, gi) => {
@@ -1225,7 +1238,7 @@ async function showGroups(p, stage, phs, res) {
       const u = ms.find(m => m.ga !== m.gb && upset({ ...m, w: m.ga > m.gb ? m.a : m.b }));
       if (u && !shown && Math.random() < .6) { shown = true; const w = u.ga > u.gb ? u.a : u.b; bam('deep', pick(BAM_LINES.upset)({ w: w.name, l: (w === u.a ? u.b : u.a).name })); }
     });
-    await wait(2300);
+    await wait(1500);
   }
   phs.textContent = 'WHO GOES THROUGH'; whistle(3);
   p.st.forEach((st, gi) => updRows(stage.querySelector('#g' + gi), st, H, (r, i) => p.adv.has(r.t.id) ? (i < 2 ? 'q' : 'q3') : 'x'));
@@ -1244,6 +1257,7 @@ async function showTable(p, stage, phs, res) {
   stage.querySelector('#lt').onclick = e => { const r = e.target.closest('.tr'); if (!r) return; const id = r.dataset.id, t = TEAMS[id]; matchPicker(short(t.name) + "'s matches", p.mds.flatMap((md, dd) => md.filter(mm => mm.a.id === id || mm.b.id === id).map(mm => [`Matchday ${dd + 1}`, mm]))); };
   const box = stage.querySelector('#lt'), played = [], per = p.lg === 'ucl' ? 1100 : (n > 10 ? 380 : 700);
   setFM(p.mds[0] && p.mds[0].find(m => isF(m.a) || isF(m.b)));
+  { const fm = FOL && p.mds[0] ? p.mds[0].find(m => isF(m.a) || isF(m.b)) : null; const c = await gateStep({ title: `${esc(p.name)} · ${p.mds.length} matchdays`, sub: fm ? `Your opener: ${esc(vs(fm))}` : `${n} teams`, play: '▶ Kick off', watch: fm, fin: res.phases.length > 2 ? res.phases[res.phases.length - 1].name : null }); if (c === 'final') { res._skipFinal = true; SKIP = true; } }
   for (let d = 0; d < p.mds.length; d++) {
     played.push(...p.mds[d]); phs.textContent = `MATCHDAY ${d + 1} OF ${p.mds.length}`; setFM(d + 1 < p.mds.length ? p.mds[d + 1].find(m => isF(m.a) || isF(m.b)) : null);
     updRows(box, tableOf(p.teams, played), H, cls);
