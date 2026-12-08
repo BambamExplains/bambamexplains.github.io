@@ -132,7 +132,7 @@ const S = {
   mode: null, size: null, cfg: { name: '', fmt: 'league', single: false, src: 'pick', key: null }, picked: [], opts: {}, boost: null, follow: null, fieldOpen: false, optsOpen: false, tab: 'nations', q: '', last: null
 };
 let firstVisit = false;
-if (S.credits == null) { S.credits = 20; firstVisit = true; store.set('credits', 20); }
+if (S.credits == null) { S.credits = 0; firstVisit = true; store.set('credits', 0); }
 const firstVisitAtLoad = firstVisit;
 function setCredits(n) { S.credits = n; store.set('credits', n); document.querySelectorAll('.cr').forEach(e => e.textContent = n); }
 const dreamUnpaid = () => 0; // players are free to pick now
@@ -593,26 +593,59 @@ const teamRow = (i, on, extra = '') => { const t = TEAMS[i]; return `<button cla
 const searchList = (pool, exclude, mark, limit = 60) => { const q = NORM(S.q.trim()); return pool.filter(i => !exclude.includes(i) && (!q || TEAMS[i].key.includes(q))).slice(0, limit); };
 /* ---------- first-run hints (each shows once, one at a time) ---------- */
 const TSEEN = new Set(store.get('tips', [])); let TQ = [], TON = null;
-function tip(key, sel, html, first) { if (TSEEN.has(key) || TQ.some(q => q.key === key) || (TON && TON.key === key)) return; TQ[first ? 'unshift' : 'push']({ key, sel, html }); if (!TON) setTimeout(nextTip, 600); }
+function tip(key, sel, html, first, info) { if (TSEEN.has(key) || TQ.some(q => q.key === key) || (TON && TON.key === key)) return; TQ[first ? 'unshift' : 'push']({ key, sel, html, info, force: GUIDE }); if (!TON) setTimeout(nextTip, 600); }
+// first run = guided tour: every hint must be followed (the rest of the screen is blocked)
+let GUIDE = FREE1() && !store.get('guided', false);
+let GB = null;
+function guideOff() { GUIDE = false; store.set('guided', true); }
 function nextTip() {
-  if (TON) return; const q = TQ.shift(); if (!q) return; const el = document.querySelector(q.sel);
-  if (!el || !el.offsetParent && el.getClientRects().length === 0) return nextTip();
+  if (TON) return; const q = TQ.shift(); if (!q) return; const els = [...document.querySelectorAll(q.sel)].filter(e => e.getClientRects().length);
+  if (!els.length) return nextTip();
   TSEEN.add(q.key); store.set('tips', [...TSEEN]);
-  const r = el.getBoundingClientRect(), t = document.createElement('div'); t.className = 'tip'; t.innerHTML = `<span>${q.html}</span><button>Got it</button>`; document.body.appendChild(t);
-  const below = r.top + r.height / 2 < innerHeight * .45, w = Math.min(320, innerWidth - 24), cx = Math.max(12 + w / 2, Math.min(innerWidth - 12 - w / 2, r.left + r.width / 2));
-  t.style.width = w + 'px'; t.style.left = (cx - w / 2) + 'px'; t.style.setProperty('--ax', Math.max(18, Math.min(w - 18, r.left + r.width / 2 - (cx - w / 2))) + 'px');
-  if (below) { t.style.top = Math.min(innerHeight - 140, r.bottom + 12) + 'px'; t.classList.add('dn'); } else t.style.bottom = Math.min(innerHeight - 140, innerHeight - r.top + 12) + 'px';
-  el.classList.add('tipon'); TON = { key: q.key, el: t, tgt: el };
-  const close = () => { if (!TON || TON.el !== t) return; t.remove(); el.classList.remove('tipon'); TON = null; setTimeout(nextTip, 400); };
-  t.querySelector('button').onclick = close; setTimeout(close, 7000);
+  const force = q.force, act = force && !q.info;
+  const t = document.createElement('div'); t.className = 'tip' + (force ? ' gtip' : ''); t.innerHTML = `${force ? '<small>QUICK TOUR</small>' : ''}<span>${q.html}</span>${act ? '<em>👆 Tap the highlighted bit to carry on</em>' : '<button>Got it</button>'}`; document.body.appendChild(t);
+  let blk = [];
+  if (force) { blk = [0, 1, 2, 3, 4].map(i => { const b = document.createElement('div'); b.className = i === 4 ? 'gspot' + (act ? '' : ' gsolid') : 'gblk'; if (i < 4 || !act) b.onclick = e => { e.stopPropagation(); t.classList.remove('nudge'); void t.offsetWidth; t.classList.add('nudge'); }; document.body.appendChild(b); return b; }); }
+  els.forEach(e => e.classList.add('tipon'));
+  const place = () => {
+    const live = [...document.querySelectorAll(q.sel)].filter(e => e.getClientRects().length);
+    if (!live.length) return close();
+    if (!live.length) return;
+    let L = 1e9, T = 1e9, R = -1e9, B = -1e9; live.forEach(e => { const r = e.getBoundingClientRect(); L = Math.min(L, r.left); T = Math.min(T, r.top); R = Math.max(R, r.right); B = Math.max(B, r.bottom); });
+    const pd = 6; L -= pd; T -= pd; R += pd; B += pd;
+    if (force) { const W = innerWidth, H = innerHeight, st = (b, x, y, w, h) => Object.assign(b.style, { left: x + 'px', top: y + 'px', width: Math.max(0, w) + 'px', height: Math.max(0, h) + 'px' });
+      st(blk[0], 0, 0, W, T); st(blk[1], 0, B, W, H - B); st(blk[2], 0, T, L, B - T); st(blk[3], R, T, W - R, B - T); st(blk[4], L, T, R - L, B - T); }
+    const w = Math.min(320, innerWidth - 24), cx = Math.max(12 + w / 2, Math.min(innerWidth - 12 - w / 2, (L + R) / 2)), below = (T + B) / 2 < innerHeight * .45;
+    t.style.width = w + 'px'; t.style.left = (cx - w / 2) + 'px'; t.style.setProperty('--ax', Math.max(18, Math.min(w - 18, (L + R) / 2 - (cx - w / 2))) + 'px');
+    t.style.top = t.style.bottom = '';
+    if (below) { t.style.top = Math.min(innerHeight - 150, B + 12) + 'px'; t.classList.add('dn'); } else { t.style.bottom = Math.min(innerHeight - 150, innerHeight - T + 12) + 'px'; t.classList.remove('dn'); }
+    // tall targets: keep the hint on screen
+    if (B - T > innerHeight * .6) { t.style.top = ''; t.style.bottom = '14px'; t.classList.remove('dn'); t.classList.add('noar'); }
+  };
+  const iv = setInterval(place, 120);
+  const close = () => { if (!TON || TON.el !== t) return; clearInterval(iv); t.remove(); blk.forEach(b => b.remove()); document.querySelectorAll('.tipon').forEach(e => e.classList.remove('tipon')); TON = null; setTimeout(nextTip, 400); };
+  TON = { key: q.key, el: t, tgt: els[0], close };
+  place();
+  const bt = t.querySelector('button'); if (bt) bt.onclick = close;
+  if (!force) setTimeout(close, 7000);
 }
-function clearTips() { TQ = []; if (TON) { TON.el.remove(); TON.tgt.classList.remove('tipon'); TON = null; } }
+function clearTips() { TQ = []; if (TON) TON.close(); TQ = []; }
 function stepTips() {
   const st = S.step;
-  if (st === 'start' && FREE1()) tip('start', '.big2.mos', '👋 New here? Tap <b>Pick a team</b> to follow any country or club. <b>Your first sim is free.</b>');
+  if (GUIDE) {
+    if (st === 'start') tip('g1', '.big2.mos', '👋 Welcome! Let\'s run your <b>free sim</b>. Tap <b>Pick a team</b>.');
+    if (st === 'team') tip('g2', '#q, .tiles, .list', 'Search for <b>any country or club</b>, or tap one below. We\'ll follow them all the way.');
+    if (st === 'mode') tip('g3', '.mlist', 'Now pick a <b>tournament</b>. This one\'s <b>free</b>.');
+    if (st === 'setup') tip('g3b', '.bigopts', 'How many teams should play? Tap one.');
+    if (st === 'opp') tip('g3c', '#q, .tabs, .list', 'Pick who they play.');
+    if (st === 'src' || st === 'srckey' || st === 'style') tip('g3d' + st, '.olist, #q', 'Tap an option to carry on.');
+    if (st === 'csize') tip('g3e', '#nx', 'Happy with that? Tap <b>Next</b>.');
+    if (st === 'field') tip('g3f', '.tools, #done', 'Tap <b>Shuffle in random teams</b>, then <b>Done</b>.');
+    if (st === 'ready') { tip('g4', '.pill', 'These are your <b>Bambam Tokens</b>. Your first sim costs nothing. After that, sims cost tokens. Tap here any time to get more.', false, true); tip('g5', '#sim', 'All set. Tap <b>Simulate</b> to start your free sim! 🎁'); }
+    return;
+  }
   if (st === 'team') tip('team', '#q', 'Search any country or club, or tap one below. We\'ll follow them through the whole tournament.');
-  if (st === 'mode') tip('mode', '.mlist', FREE1() ? 'Pick any tournament. <b>Your first one is free</b>. After that each costs Bambam Tokens.' : 'Pick a tournament. The price in tokens is on the right.');
-  if (st === 'ready') { tip('coins', '.pill', 'These are your <b>Bambam Tokens</b>. They only come off when you press Simulate. Tap here to top up any time.'); tip('extras', '[data-opts]', 'Optional extras: Chaos mode, the real odds, or boost a team.'); }
+  if (st === 'ready') { tip('extras', '[data-opts]', 'Optional extras: Chaos mode, the real odds, or boost a team.'); }
 }
 // redraw by patching the page in place, so nothing flickers or re-animates
 function morphNode(a, b) {
@@ -821,7 +854,7 @@ async function startSim(cost, freeLeft = null) {
   const o = { chaos: !!S.opts.chaos, boost: S.opts.boost ? S.boost : null, cfg: S.mode === 'custom' ? { ...S.cfg } : null };
   const res = runSim(S.mode, S.picked, o);
   res.mode = S.mode; res.cfg = S.mode === 'custom' ? { ...S.cfg } : null; res.title = S.mode === 'custom' ? (S.cfg.name.trim() || autoName(S.cfg) || 'Custom Cup') : TNAME[S.mode]; res.opts = { ...S.opts }; res.boost = o.boost; res.follow = S.follow && S.follow !== 'none' && S.picked.includes(S.follow) ? S.follow : null; ac(); res.ids = [...S.picked]; res.cost = MODES[S.mode].cost(S.size); if (S.picked.includes('d:dream')) { D.slots.forEach(x => { if (x != null && !D.owned.includes(x)) D.owned.push(x); }); saveD(); }
-  res.spendId = spendId; res.freeLeft = resim ? freeLeft : 2; if (resim || first) res.cost = 0; res.first = first;
+  res.spendId = spendId; res.freeLeft = resim ? freeLeft : first ? 0 : 2; if (resim || first) res.cost = 0; res.first = first;
   res.no = 'BX-' + (Math.random() * 1e6 | 0).toString().padStart(6, '0');
   res.date = new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
   S.last = res;
@@ -989,7 +1022,7 @@ addEventListener('resize', () => fitStage(document.getElementById('stage')));
 
 /* ================= WATCH MY TEAM: live mini-match on a pitch ================= */
 let FM = null;
-function setFM(m) { FM = m || null; const b = document.getElementById('wch'); if (b) { b.hidden = !FM || !!document.querySelector('.wv'); if (!b.hidden) tip('watch', '#wch', '👀 Tap to <b>watch your team live</b> on a pitch. Everything else slows down while you watch.', true); } }
+function setFM(m) { FM = m || null; const b = document.getElementById('wch'); if (b) { b.hidden = !FM || !!document.querySelector('.wv'); if (!b.hidden) tip('watch', '#wch', '👀 Tap to <b>watch your team live</b> on a pitch. Everything else slows down while you watch.', true, true); } }
 // team kit colours for the watch view: [main, trim]
 const KITS = {"England": ["#ffffff", "#1c2c5b"], "France": ["#1f3a93", "#ffffff"], "Germany": ["#ffffff", "#111111"], "Spain": ["#c60b1e", "#ffc400"], "Italy": ["#1f5fbf", "#ffffff"], "Portugal": ["#b5121b", "#0b6e3a"], "Netherlands": ["#ff6c00", "#ffffff"], "Belgium": ["#d0021b", "#111111"], "Brazil": ["#ffdc02", "#1a8f3c"], "Argentina": ["#75aadb", "#ffffff"], "Uruguay": ["#5cbfeb", "#111111"], "Croatia": ["#e8e8e8", "#d0021b"], "Denmark": ["#c8102e", "#ffffff"], "Sweden": ["#ffcd00", "#005baa"], "Norway": ["#ba0c2f", "#00205b"], "Switzerland": ["#d52b1e", "#ffffff"], "Austria": ["#ed2939", "#ffffff"], "Poland": ["#ffffff", "#dc143c"], "Scotland": ["#0b1f4f", "#ffffff"], "Wales": ["#c8102e", "#ffffff"], "Northern Ireland": ["#0b8f3a", "#ffffff"], "Rep. of Ireland": ["#169b62", "#ffffff"], "Ukraine": ["#ffd500", "#005bbb"], "Serbia": ["#c6363c", "#ffffff"], "Turkey": ["#e30a17", "#ffffff"], "Greece": ["#0d5eaf", "#ffffff"], "Czechia": ["#d7141a", "#ffffff"], "Hungary": ["#cd2a3e", "#ffffff"], "Slovenia": ["#ffffff", "#0055a4"], "Slovakia": ["#ffffff", "#0b4ea2"], "Romania": ["#fcd116", "#002b7f"], "Albania": ["#e41e20", "#111111"], "Georgia": ["#ffffff", "#e8112d"], "Finland": ["#ffffff", "#003580"], "Iceland": ["#02529c", "#ffffff"], "Bosnia & Herz.": ["#002395", "#fecb00"], "Kosovo": ["#244aa5", "#d0a650"], "USA": ["#ffffff", "#0a3161"], "United States": ["#ffffff", "#0a3161"], "Mexico": ["#006847", "#ffffff"], "Canada": ["#d80621", "#ffffff"], "Colombia": ["#fcd116", "#003893"], "Ecuador": ["#ffdd00", "#034ea2"], "Chile": ["#d52b1e", "#0039a6"], "Peru": ["#ffffff", "#d91023"], "Paraguay": ["#d52b1e", "#ffffff"], "Japan": ["#0a2a6b", "#ffffff"], "South Korea": ["#cd2e3a", "#111111"], "Australia": ["#ffcd00", "#00843d"], "Saudi Arabia": ["#ffffff", "#006c35"], "Iran": ["#ffffff", "#da0000"], "Qatar": ["#8a1538", "#ffffff"], "Morocco": ["#c1272d", "#006233"], "Senegal": ["#ffffff", "#00853f"], "Egypt": ["#ce1126", "#ffffff"], "Nigeria": ["#008751", "#ffffff"], "Ghana": ["#ffffff", "#111111"], "Cameroon": ["#007a5e", "#ce1126"], "Tunisia": ["#ffffff", "#e70013"], "Algeria": ["#ffffff", "#006233"], "Ivory Coast": ["#f77f00", "#ffffff"], "South Africa": ["#ffb612", "#007749"], "New Zealand": ["#ffffff", "#111111"], "Cape Verde": ["#003893", "#ffffff"], "Real Madrid": ["#ffffff", "#febe10"], "Barcelona": ["#a50044", "#004d98"], "Atlético Madrid": ["#cb3524", "#ffffff"], "Bayern München": ["#dc052d", "#ffffff"], "Borussia Dortmund": ["#fde100", "#111111"], "Bayer Leverkusen": ["#e32221", "#111111"], "Manchester City": ["#6cabdd", "#ffffff"], "Manchester United": ["#da291c", "#ffffff"], "Liverpool": ["#c8102e", "#ffffff"], "Arsenal": ["#ef0107", "#ffffff"], "Chelsea": ["#034694", "#ffffff"], "Tottenham Hotspur": ["#ffffff", "#132257"], "Newcastle United": ["#111111", "#ffffff"], "Aston Villa": ["#670e36", "#95bfe5"], "Paris Saint-Germain": ["#004170", "#da291c"], "Internazionale": ["#0068a8", "#111111"], "AC Milan": ["#fb090b", "#111111"], "Juventus": ["#ffffff", "#111111"], "Napoli": ["#12a0d7", "#ffffff"], "AS Roma": ["#8e1f2f", "#f0bc42"], "Benfica": ["#e83030", "#ffffff"], "FC Porto": ["#003c7e", "#ffffff"], "Sporting CP": ["#008057", "#ffffff"], "Ajax": ["#d2122e", "#ffffff"], "PSV Eindhoven": ["#ed1c24", "#ffffff"], "Celtic": ["#018749", "#ffffff"], "Rangers": ["#1b458f", "#ffffff"], "Galatasaray": ["#a90432", "#fdb912"], "Fenerbahçe": ["#163962", "#ffed00"], "Boca Juniors": ["#103f79", "#f3b229"], "River Plate": ["#ffffff", "#e2231a"], "Flamengo": ["#c52613", "#111111"]};
 const kitCache = {};
@@ -1220,7 +1253,7 @@ function stepGate(o) {
     const g = document.createElement('div'); g.className = 'ngate';
     g.innerHTML = `<div class="gtx"><b>${o.title}</b>${o.sub ? `<small>${o.sub}</small>` : ''}</div><div class="gbt">${o.watch ? `<button class="btn alt" id="gwt">👀 Watch ${esc(vs(o.watch))}</button>` : ''}<button class="btn" id="gnx">${o.play}</button></div>${o.fin ? `<button class="gfn" id="gfn">or skip straight to ${esc(o.fin)} ⏭</button>` : ''}`;
     document.body.appendChild(g); requestAnimationFrame(() => g.classList.add('on'));
-    setTimeout(() => { if (o.watch) tip('gatew', '#gwt', '👀 Watch your team\'s match live on the pitch first, or just play it.'); else tip('gate', '#gnx', 'Take your time. Nothing moves on until you tap.'); }, 500);
+    setTimeout(() => { if (o.watch) tip('gatew', '#gwt', GUIDE ? '👀 Your team is up next. Tap <b>Watch</b> to see the match live on the pitch.' : '👀 Watch your team\'s match live on the pitch first, or just play it.'); else tip('gate', '#gnx', GUIDE ? 'Nothing moves on until you tap. Tap here to play the next round.' : 'Take your time. Nothing moves on until you tap.'); }, 500);
     const done = v => { GATE = null; g.classList.remove('on'); setTimeout(() => g.remove(), 250); res(v); };
     GATE = done; g.querySelector('#gnx').onclick = () => done('play'); const w = g.querySelector('#gwt'); if (w) w.onclick = () => done('watch'); const f = g.querySelector('#gfn'); if (f) f.onclick = () => done('final');
   });
@@ -1304,7 +1337,7 @@ const upset = m => m.w && (m.w === m.a ? m.b : m.a).elo - m.w.elo > 140;
 async function showGroups(p, stage, phs, res) {
   const L = 'ABCDEFGHIJKL', H = 21;
   stage.innerHTML = `<div class="gg">${p.groups.map((g, gi) => `<div class="gc ${g.some(isF) ? 'me' : ''}" style="animation-delay:${gi * 40}ms"><h4>Group ${L[gi]}<span id="gm${gi}"></span></h4><div class="tb" id="g${gi}" style="height:${4 * H}px">${rowsHTML(tableOf(g, []), H)}</div></div>`).join('')}</div>`;
-  setTimeout(() => tip('anymatch', '.gc', 'Tip: tap any group to watch any of its matches.'), 3000);
+  setTimeout(() => tip('anymatch', '.gc', 'Tip: tap any group to watch any of its matches.', false, true), 3000);
   stage.querySelectorAll('.gc').forEach((el, gi) => { el.classList.add('wable'); el.onclick = () => matchPicker(`Group ${L[gi]}`, p.mds.flatMap((md, dd) => (md[gi] || []).map(mm => [`Matchday ${dd + 1}`, mm]))); });
   await wait(900);
   const played = p.groups.map(() => []);
@@ -1403,7 +1436,7 @@ async function koMile(m, p) {
 async function showKO(p, stage, res) {
   const n = p.ms.length, one = n <= 4; setFM(p.ms.find(m => isF(m.a) || isF(m.b)));
   stage.innerHTML = `<div class="kg ${one ? 'one' : ''}">${p.ms.map(mcHTML).join('')}</div>`;
-  tip('anymatch2', '.mc', 'Tap any match to watch it on the pitch.');
+  tip('anymatch2', '.mc', 'Tap any match to watch it on the pitch.', false, true);
   stage.querySelectorAll('.mc').forEach((el, i) => { el.classList.add('wable'); el.onclick = () => watchView(p.ms[i]); });
   await wait(500);
   if (one) {
@@ -1584,6 +1617,7 @@ function champion(res) {
   ${res.follow ? (() => { const f = fateOf(res, res.follow), t = TEAMS[res.follow]; return `<div class="yt ${f.good ? 'gd' : ''}">${badge(t, 34)}<div><small>YOUR TEAM</small><b>${esc(t.name)}</b><span>${esc(f.txt)}</span></div></div>`; })() : ''}
   <img class="bmc" src="${IMG.champ}" alt="Bambam lifting the trophy">
   <div id="oddsBox"></div>
+  ${res.first ? `<div class="fsim"><img src="${IMG.dface}" alt=""><div><b>That was your free sim 🎁</b><span>Liked it? 1,000 Bambam Tokens are A$5. That's 50 more sims, any team, any tournament.</span><button class="btn" data-go="shop">Get Bambam Tokens</button></div></div>` : ''}
   <div class="acts">
     <button class="btn" data-go="cert">🏅 Get my certificate</button>
     <button class="btn alt" id="rs">${res.freeLeft > 0 ? `🔁 Re-sim free (${res.freeLeft} left)` : `🔁 Re-simulate · ${priceFor(res.ids)} ${coin}`}</button>
@@ -1591,7 +1625,10 @@ function champion(res) {
   </div>
   <div class="path"><h3 class="H">Road to glory</h3>${pathOf(res).map(([a, b]) => `<div class="p"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
   </div>${footer()}<canvas id="conf"></canvas>`;
-  confetti(); setTimeout(() => { tip('resim', '#rs', '🔁 Run the exact same tournament again, <b>free</b>, twice.'); tip('cert', '[data-go=cert]', '🏅 Get a certificate to share with your mates.'); }, 2500);
+  confetti(); setTimeout(() => {
+    if (res.first) { tip('gfree', '.fsim', '🎁 That was your <b>free sim</b>. Every new sim from here uses Bambam Tokens.', false, true); tip('cert', '[data-go=cert]', '🏅 Grab your certificate to share with your mates.', false, true); setTimeout(guideOff, 500); }
+    else { if (res.freeLeft > 0) tip('resim', '#rs', '🔁 Run the exact same tournament again, <b>free</b>, twice.'); tip('cert', '[data-go=cert]', '🏅 Get a certificate to share with your mates.'); }
+  }, 2500);
   if (res.follow && res.champ.id === res.follow && res.mode !== 'quick' && !res.rewarded && res.cost > 0) { res.rewarded = true; if (ONLINE() && res.spendId) API.call('/refund', { spendId: res.spendId }).then(d => { if (d._status === 200) setCredits(d.tokens); }).catch(() => {}); else setCredits(S.credits + res.cost); const w = document.createElement('div'); w.className = 'won'; w.innerHTML = `🏆 Your team won it! Your ${res.cost} Bambam Tokens are back.`; const k = app.querySelector('.yt'); if (k) k.after(w); }
   app.querySelector('#rs').onclick = () => {
     S.mode = res.mode; S.picked = [...res.ids]; S.size = res.ids.length; S.opts = { ...res.opts }; S.boost = res.boost; S.follow = res.follow || 'none'; if (res.cfg) S.cfg = { ...res.cfg };
@@ -1813,9 +1850,9 @@ async function redeem() {
   } catch (e) { toast('Couldn\'t confirm the payment. Refresh to try again.'); }
 }
 home(); syncAccount();
-if (firstVisit || firstVisitAtLoad) setTimeout(() => toast('🎁 First sim free + 20 Bambam Tokens'), 600);
+if (firstVisit || firstVisitAtLoad) setTimeout(() => toast('🎁 Your first sim is free'), 600);
 function a2Banner() {
-  if (!showA2() || !matchMedia('(max-width: 899px)').matches || sessionStorage.getItem('a2b')) return; try { sessionStorage.setItem('a2b', '1'); } catch (e) {}
+  if (GUIDE || !showA2() || !matchMedia('(max-width: 899px)').matches || sessionStorage.getItem('a2b')) return; try { sessionStorage.setItem('a2b', '1'); } catch (e) {}
   const b = document.createElement('div'); b.className = 'a2b';
   b.innerHTML = `<span>📲</span><button class="t">Add Bambam Sim to your home screen</button><button class="x" aria-label="Dismiss">✕</button>`;
   document.body.appendChild(b); requestAnimationFrame(() => b.classList.add('on'));
