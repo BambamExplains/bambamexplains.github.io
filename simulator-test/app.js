@@ -868,32 +868,37 @@ function whistle(n = 1) {
 const CHB = [];
 async function cheerRec(vol = .5) {
   if (!SND.on) return; const c = ac(); if (!c) return;
-  try { const i = Math.random() * CHEER_URIS.length | 0; if (!CHB[i]) CHB[i] = await c.decodeAudioData(await (await fetch(CHEER_URIS[i])).arrayBuffer());
+  try { const i = Math.random() * CHEER_URIS.length | 0; if (!CHB[i]) CHB[i] = await c.decodeAudioData(u2ab(CHEER_URIS[i]));
     const s = c.createBufferSource(), g = c.createGain(); s.buffer = CHB[i]; s.playbackRate.value = .95 + Math.random() * .1; g.gain.value = vol; s.connect(g); g.connect(c.destination); s.start(); } catch (e) {}
 }
+// data: URI -> ArrayBuffer without fetch (fetch of data: is blocked on some hosts)
+function u2ab(u) { const b = atob(u.slice(u.indexOf(',') + 1)), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; }
 // crowd sigh for bad news (generated once, stored with the app)
 let SIGHB = null;
 async function sighRec(vol = .5) {
   if (!SND.on || typeof SIGH_URI === 'undefined') return; const c = ac(); if (!c) return;
-  try { if (!SIGHB) SIGHB = await c.decodeAudioData(await (await fetch(SIGH_URI)).arrayBuffer()); const s = c.createBufferSource(), g = c.createGain(); s.buffer = SIGHB; g.gain.value = vol; s.connect(g); g.connect(c.destination); s.start(); } catch (e) {}
+  try { if (!SIGHB) SIGHB = await c.decodeAudioData(u2ab(SIGH_URI)); const s = c.createBufferSource(), g = c.createGain(); s.buffer = SIGHB; g.gain.value = vol; s.connect(g); g.connect(c.destination); s.start(); } catch (e) {}
 }
 // faint heartbeat while your team plays: faster and louder as the match goes on
 const HB = { on: false, x: 0, t: null };
 function hbBeat() {
   if (!HB.on) return; const c = ac();
-  if (c && SND.on && !SKIP) { const now = c.currentTime, v = .06 + .26 * HB.x;
-    [0, .16].forEach((o, k) => { const os = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 140;
-      os.type = 'sine'; os.frequency.setValueAtTime(k ? 52 : 60, now + o); os.frequency.exponentialRampToValueAtTime(34, now + o + .13);
-      g.gain.setValueAtTime(.0001, now + o); g.gain.exponentialRampToValueAtTime(v * (k ? .7 : 1), now + o + .012); g.gain.exponentialRampToValueAtTime(.0001, now + o + .17);
-      os.connect(f); f.connect(g); g.connect(c.destination); os.start(now + o); os.stop(now + o + .2); }); }
-  HB.t = setTimeout(hbBeat, 60000 / (60 + 55 * HB.x));
+  if (c && SND.on && !SKIP) { const now = c.currentTime, v = .22 + .4 * HB.x;
+    [0, .17].forEach((o, k) => { const t = now + o, vv = v * (k ? .75 : 1);
+      // body: a pitched thump with harmonics so phone/laptop speakers can play it
+      [[95, 1], [190, .45], [285, .2]].forEach(([fq, gm]) => { const os = c.createOscillator(), g = c.createGain(); os.type = 'sine'; os.frequency.setValueAtTime(fq * (k ? .9 : 1), t); os.frequency.exponentialRampToValueAtTime(fq * .55, t + .14);
+        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vv * gm, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .18); os.connect(g); g.connect(c.destination); os.start(t); os.stop(t + .2); });
+      // soft knock on the attack
+      const ns = c.createBufferSource(), f = c.createBiquadFilter(), g2 = c.createGain(); ns.buffer = nbuf(c); f.type = 'bandpass'; f.frequency.value = 320; f.Q.value = 1.2;
+      g2.gain.setValueAtTime(vv * .5, t); g2.gain.exponentialRampToValueAtTime(.0001, t + .05); ns.connect(f); f.connect(g2); g2.connect(c.destination); ns.start(t, Math.random()); ns.stop(t + .06); }); }
+  HB.t = setTimeout(hbBeat, 60000 / (62 + 60 * HB.x));
 }
 function hbStart(x = 0) { HB.x = x; if (HB.on) return; HB.on = true; hbBeat(); }
 function hbSet(x) { HB.x = Math.max(0, Math.min(1, x)); }
 function hbStop() { HB.on = false; clearTimeout(HB.t); }
 // faint real stadium crowd bed (CC0 recording, FlatHill on freesound) under the whole reveal
 const AMB_LVL = .07;
-async function ambBuf(c) { if (SND.ab) return SND.ab; const r = await fetch(AMB_URI); SND.ab = await c.decodeAudioData(await r.arrayBuffer()); return SND.ab; }
+async function ambBuf(c) { if (SND.ab) return SND.ab; SND.ab = await c.decodeAudioData(u2ab(AMB_URI)); return SND.ab; }
 async function ambient(on) {
   if (!on || !SND.on) {
     const a = SND.amb; SND.amb = null;
@@ -915,7 +920,7 @@ const NEXTR = { 'Round of 64': 'the Round of 32', 'Round of 32': 'the Round of 1
 function milestone(t, title, sub, good) { if (SKIP) return Promise.resolve(); MQ = MQ.then(() => showMile(t, title, sub, good)); return MQ; }
 async function showMile(t, title, sub, good) {
   if (SKIP) return;
-  hbStop(); good ? cheerRec(.6) : sighRec(.65);
+  hbStop(); good ? cheerRec(.9) : sighRec(1);
   const e = document.createElement('div'); e.className = 'mile ' + (good ? 'gd' : 'bd');
   e.innerHTML = `<div class="mc2">${good ? '<canvas></canvas>' : ''}<div class="mb">${badge(t, 84)}</div><div class="mt H">${esc(title)}</div><div class="ms2">${esc(sub || '')}</div></div>`;
   document.body.appendChild(e); requestAnimationFrame(() => e.classList.add('on'));
