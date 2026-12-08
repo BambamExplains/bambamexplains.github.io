@@ -1314,7 +1314,7 @@ async function showGroups(p, stage, phs, res) {
       if (c === 'final') { res._skipFinal = true; SKIP = true; }
       await stageIntro(`Matchday ${d + 1}`, fm ? `${badge(isF(fm.a) ? fm.a : fm.b, 22)} ${esc(vs(fm))}` : `${p.groups.length} groups · ${p.groups[0].length} teams each`, d === 0 ? `Group stage · top ${p.groups[0].length > 3 ? 2 : 1} go through` : 'Group stage'); }
     let shown = false;
-    whistle(1); await wait(500); crowd(.3, 1.8, .9);
+    await wait(500); crowd(.3, 1.8, .9);
     for (const [gi, ms] of p.mds[d].entries()) {
       if (!SKIP) { const gc = stage.querySelectorAll('.gc')[gi]; if (gc) { gc.classList.add('live'); setTimeout(() => gc.classList.remove('live'), 900); } }
       played[gi].push(...ms);
@@ -1341,7 +1341,7 @@ async function showTable(p, stage, phs, res) {
   const cls = (r, i) => (i < z1 ? 'q' : i < z2 ? 'po' : (p.lg === 'ucl' || p.lg === 'po' || p.lg === 'zone' || p.lg === 'po6' ? 'x' : '')) + (i === 0 ? ' hot' : '');
   stage.innerHTML = `<div class="gc big" style="padding:8px"><div class="tb" id="lt" style="height:${n * H}px">${rowsHTML(tableOf(p.teams, []), H, cls)}</div></div>
   ${p.lg === 'ucl' ? '<div class="phs" style="margin-top:8px">Green: straight to last 16 · Blue: play-offs · Grey: out</div>' : p.lg === 'po' ? '<div class="phs" style="margin-top:8px">Top 4 go into the play-offs</div>' : p.lg === 'po6' ? '<div class="phs" style="margin-top:8px">Top 6 make the finals series</div>' : p.lg === 'zone' ? `<div class="phs" style="margin-top:8px">Top ${z1} go through to the knockouts</div>` : ''}`;
-  whistle(1); await wait(700);
+  await wait(700);
   stage.querySelector('#lt').onclick = e => { const r = e.target.closest('.tr'); if (!r) return; const id = r.dataset.id, t = TEAMS[id]; matchPicker(short(t.name) + "'s matches", p.mds.flatMap((md, dd) => md.filter(mm => mm.a.id === id || mm.b.id === id).map(mm => [`Matchday ${dd + 1}`, mm]))); };
   const box = stage.querySelector('#lt'), played = [], per = p.lg === 'ucl' ? 1100 : (n > 10 ? 380 : 700);
   setFM(p.mds[0] && p.mds[0].find(m => isF(m.a) || isF(m.b)));
@@ -1404,9 +1404,8 @@ async function showKO(p, stage, res) {
   tip('anymatch2', '.mc', 'Tap any match to watch it on the pitch.');
   stage.querySelectorAll('.mc').forEach((el, i) => { el.classList.add('wable'); el.onclick = () => watchView(p.ms[i]); });
   await wait(500);
-  if (!one) whistle(1);
   if (one) {
-    for (let i = 0; i < n; i++) { const m = p.ms[i]; const el = stage.querySelector('#m' + i); el.scrollIntoView({ block: 'center', behavior: SKIP ? 'auto' : 'smooth' }); whistle(1); await animMatch(el, m, isF(m.a) || isF(m.b) ? 4200 : 2600, true); whistle(m.pens ? 1 : 3); await koMile(m, p); await wait(700); }
+    for (let i = 0; i < n; i++) { const m = p.ms[i]; const el = stage.querySelector('#m' + i); el.scrollIntoView({ block: 'center', behavior: SKIP ? 'auto' : 'smooth' }); await animMatch(el, m, isF(m.a) || isF(m.b) ? 4200 : 2600, true); whistle(m.pens ? 1 : 3); await koMile(m, p); await wait(700); }
   } else {
     let said = false;
     const per = n >= 16 ? 1500 : n >= 8 ? 2100 : 2600;
@@ -1443,7 +1442,7 @@ async function showFinal(p, stage, res) {
   const say = (t, c = '', mm) => { const d = document.createElement('div'); d.className = c; d.innerHTML = (mm != null ? `<em>${mm}'</em>` : '') + esc(t); feed.prepend(d); while (feed.children.length > 5) feed.lastChild.remove(); };
   if (res.mode !== 'quick') bam('mid', pick(BAM_LINES.final)({ a: m.a.name, b: m.b.name }), 2600);
   if (comm) say(pick(COMM.ko(m.a.name, m.b.name)), '', 0);
-  await wait(1200); whistle(1); say('Kick-off', '', 0);
+  await wait(1200); say('Kick-off', '', 0);
   const end = m.et ? 120 : 90, msPer = 150;
   let a = 0, b = 0, sayHT = comm, sayLate = comm;
   const evs = [...m.goals.map(g => ({ ...g, k: 'g' })), ...(m.ev || []).map(e => ({ ...e, k: e.t }))].sort((x, y) => x.m - y.m);
@@ -1455,7 +1454,7 @@ async function showFinal(p, stage, res) {
     if (SKIP) break;
     clk.textContent = min + "'"; bar.style.width = (min / end * 100) + '%';
     if (min === 91) { clk.classList.add('et'); if (comm) say(COMM.et, 'r'); else say('Extra time', 'r'); await W2(900); }
-    if (min === 45) { whistle(2); say(`Half-time: ${a}-${b}`, '', 45); await W2(1200); whistle(1); }
+    if (min === 45) { whistle(2); say(`Half-time: ${a}-${b}`, '', 45); await W2(1200); }
     if (min === 82 && sayLate) say(pick(COMM.late), '', 82);
     while (ei < evs.length && evs[ei].m === min) {
       const e = evs[ei++]; const t = e.s === 'a' ? m.a : m.b;
