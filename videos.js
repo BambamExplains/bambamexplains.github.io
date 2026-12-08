@@ -12,6 +12,7 @@
    ===================================================================== */
 
 const VIDEOS = {
+  "e_duLwsxrFY": "Who Wins Euro 2028? Updated After the Real Draw",
   "rMPmBRF13v4": "What If Every Club in the World Played in the Champions League?",
   "5OfVLTI4KKo": "We Simulated the Champions League 20,000 Times. Here's Who Wins",
   "TtiUK9gZ10g": "What If Only Countries That Never Won Played the World Cup?",
@@ -50,6 +51,7 @@ const COUNTRIES = {
   "Wales": ["R3HP4xPSYyE", "Would a United Kingdom team win the World Cup?"],
   "Northern Ireland": ["R3HP4xPSYyE", "Would a United Kingdom team win the World Cup?"],
   "United Kingdom": ["R3HP4xPSYyE", "Would a United Kingdom team win the World Cup?"],
+  "Netherlands": ["e_duLwsxrFY", "Why the Netherlands miss Euro 2028 in our simulation"],
   "Morocco": ["L5PImpvRJ1A", "Could Morocco become the first African world champions?"],
   "Israel": ["scUvZ8xiLMI", "How Israel qualified without playing a match"],
   "Vatican City": ["gU_opAsZBww", "Could Vatican City win the World Cup?"]
@@ -59,7 +61,7 @@ const COUNTRIES = {
 const DEFAULT = ["8LPKx5SnDMM", c => `See how ${c} did when every country entered the World Cup`];
 
 /* extra "more videos" links per page (the page's own video is never shown) */
-const MORE = ["rMPmBRF13v4", "TtiUK9gZ10g", "pkrpRkPZQuQ", "wqo_PasQi2Q", "cASqCc4-UdQ", "BvINHwFqI3I"];
+const MORE = ["e_duLwsxrFY", "rMPmBRF13v4", "TtiUK9gZ10g", "pkrpRkPZQuQ", "wqo_PasQi2Q", "cASqCc4-UdQ", "BvINHwFqI3I"];
 
 /* --------------------------------------------------------------------- */
 (function () {
