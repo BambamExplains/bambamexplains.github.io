@@ -103,21 +103,25 @@ const VIDEO_ID="VIDEO_ID"; // set at upload
 const VIDEO_URL=VIDEO_ID==="VIDEO_ID"?"https://www.youtube.com/@bambamexplains":"https://www.youtube.com/watch?v="+VIDEO_ID;
 // Video list: titles are loaded live from YouTube, so they always match the current title (A/B tests change them)
 const MV=[["8JoqgW6lx34","We Simulated Euro 2028 20,000 Times. Here's Who Wins"],["8LPKx5SnDMM","What If Every Country Was in the World Cup? We Simulated It"],["HQVX8yJLBqQ","We Simulated the 2030 World Cup 20,000 Times. Here's Who Wins"],["TtiUK9gZ10g","What If Every World Cup Winner Was Banned From the World Cup?"],["BvINHwFqI3I","Who Wins the World Cup If Everyone Plays for the Country They Were Born In?"],["wqo_PasQi2Q","What If Every Continent Sent ONE Team to the World Cup?"],["dR3kV583VwY","We Simulated Every World Cup Until 2050. Here's Who Wins"],["pkrpRkPZQuQ","4,096 Clubs. One Knockout. Who Wins? (Find Your Club)"]];
-const TEAMVID={"Israel":["scUvZ8xiLMI","Israel Qualified for the World Cup Without Playing a Single Match"]};
+const TEAMVID={"Israel":["scUvZ8xiLMI","Israel Qualified for the World Cup Without Playing a Single Match",c=>"How Israel qualified for the World Cup without playing a match"]};
+// personalised captions once a country is searched (only where that country really is in the video)
+const TPL={"8LPKx5SnDMM":c=>`See how ${c} did when every country entered the World Cup`};
 const WCL={"Austria":1,"Belgium":1,"Bosnia and Herzegovina":1,"Croatia":1,"Czechia":1,"England":1,"France":1,"Germany":1,"Netherlands":1,"Norway":1,"Portugal":1,"Scotland":1,"Spain":1,"Sweden":1,"Switzerland":1,"Türkiye":"Turkey"};
 const $=id=>document.getElementById(id);
 $("vlink").href=VIDEO_URL;
 const TT={};
-function card(v){return `<a href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener" data-goatcounter-click="mv-${v[0]}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg"><span data-vid="${v[0]}">${TT[v[0]]||v[1]}</span></a>`}
+function card(v,t){const per=t&&(v[2]||TPL[v[0]]);const cap=per?per(t.n):(TT[v[0]]||v[1]);
+  return `<a href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener" data-goatcounter-click="watch/${v[0]}/${t?t.n:"none"}"${per?' style="outline:3px solid var(--yel)"':""}><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg"><span${per?"":` data-vid="${v[0]}"`}>${cap}</span></a>`}
 function renderMV(t){
-  const list=(t&&TEAMVID[t.n]?[TEAMVID[t.n]]:[]).concat(MV).slice(0,8);
+  let list=MV.slice();if(t){const pin=list.filter(v=>TPL[v[0]]);list=(TEAMVID[t.n]?[TEAMVID[t.n]]:[]).concat(pin,list.filter(v=>!TPL[v[0]]))}
+  list=list.slice(0,8);
   $("mvh").textContent=t?`Find ${t.n} in our other simulations`:"More Bambam simulations";
   let also="";
   if(t){also=`<div class="card" style="text-align:center"><p class="note" style="margin:0 0 10px">${t.n} in our other interactive results pages:</p>
    <a class="tabbtn" href="../worldcup/#${encodeURIComponent(t.n)}" target="_blank" rel="noopener">211-team World Cup: how far did ${t.n} get?</a>
    ${WCL[t.n]?`<a class="tabbtn" href="../world-cup-league/#${encodeURIComponent(WCL[t.n]===1?t.n:WCL[t.n])}" target="_blank" rel="noopener">World Cup as a league: where do ${t.n} finish?</a>`:""}</div>`}
   $("also").innerHTML=also;
-  $("mv").innerHTML=list.map(card).join("");
+  $("mv").innerHTML=list.map(v=>card(v,t)).join("");
   list.forEach(v=>{if(TT[v[0]])return;fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/watch?v="+v[0])).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.title)return;TT[v[0]]=d.title;document.querySelectorAll(`[data-vid="${v[0]}"]`).forEach(e=>e.textContent=d.title)}).catch(()=>{})})}
 renderMV(null);
 // Unhooked is Android-only: show the ad to Android visitors only
