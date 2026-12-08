@@ -123,7 +123,7 @@ const MODES = {
 const EXTRAS = [
   { k: 'odds', t: 'Show the odds', s: 'Runs it 20,000 more times: every team\'s real win chance, and how rare your result was' },
   { k: 'chaos', t: 'Chaos mode', s: 'Red cards, injuries, freak goals. Way more upsets.' },
-  { k: 'boost', t: 'Boost a team', s: 'Give one team a +150 rating power-up' }
+  { k: 'boost', t: 'Boost a team', s: 'Give one team a +150 rating power-up', c: 100 }
 ];
 
 /* ---------- state ---------- */
@@ -140,7 +140,7 @@ const FREE1 = () => !store.get('free1', false); // first ever sim is free
 const PRICE_TEAM = 20, PRICE_CLUB = 50; // flat: any tournament
 const priceFor = ids => (ids || []).includes('d:dream') ? PRICE_CLUB : PRICE_TEAM;
 const simPrice = () => FREE1() ? 0 : priceFor(S.picked);
-function totalCost() { return simPrice(); }
+function totalCost() { return simPrice() + EXTRAS.reduce((a, x) => a + (S.opts && S.opts[x.k] && x.c ? x.c : 0), 0); }
 
 /* ================= ENGINE ================= */
 function pois(l) { const L = Math.exp(-l); let k = 0, p = 1; do { k++; p *= Math.random(); } while (p > L); return k - 1; }
@@ -553,7 +553,7 @@ function tokenInfo() {
   const d = document.createElement('div'); d.className = 'modal';
   d.innerHTML = `<div class="sh"><h3 class="H">${coin} How Bambam Tokens work</h3><ol class="a2">
   <li>Your <b>first sim is free</b>, and you get <b>20 free tokens</b> on top for another one.</li>
-  <li><b>Pick a team:</b> any tournament is <b>20 tokens</b>. <b>Build your club:</b> any tournament is <b>50 tokens</b>. Extras are included.</li>
+  <li><b>Pick a team:</b> any tournament is <b>20 tokens</b>. <b>Build your club:</b> any tournament is <b>50 tokens</b>. Chaos mode and the odds are included; <b>boosting a team costs 100</b>.</li>
   <li>Every paid sim comes with <b>2 free re-sims</b> of the exact same setup.</li>
   <li>Tokens only come off when you press <b>Simulate</b>.</li>
   <li>Picking players for your club is <b>free</b>, and your squad is saved for next time.</li>
@@ -1199,11 +1199,28 @@ function stepGate(o) {
 }
 async function gateStep(o) { const c = await stepGate(o); if (c === 'watch' && o.watch) { await watchView(o.watch); return 'play'; } return c; }
 const roundGate = () => Promise.resolve('next'); // (old between-round gate, replaced by stepGate)
+// "where am I" helpers: a stage trail under the header + a short intro card before each stage
+const SHORTN = { 'Group stage': 'Groups', 'League phase': 'League', 'Knockout play-offs': 'Play-offs', 'Round of 64': 'R64', 'Round of 32': 'R32', 'Round of 16': 'R16', 'Quarter-finals': 'QF', 'Semi-finals': 'SF', 'Third-place play-off': '3rd', 'The Final': 'Final', 'The season': 'Season', 'The match': 'Match' };
+const shortPh = n => SHORTN[n] || n.split(' ')[0];
+function drawTrail(res, cur) {
+  const el = document.getElementById('trail'); if (!el) return; const PH = res.phases; if (PH.length < 2) { el.innerHTML = ''; return; }
+  el.innerHTML = PH.map((q, i) => `<span class="${i < cur ? 'dn' : i === cur ? 'now' : ''}">${i < cur ? '✓ ' : ''}${esc(shortPh(q.name))}</span>`).join('<i>›</i>');
+}
+function stageIntro(big, sub, small) {
+  if (SKIP) return Promise.resolve();
+  return new Promise(res => {
+    const d = document.createElement('div'); d.className = 'sti';
+    d.innerHTML = `<div class="stb">${small ? `<small>${small}</small>` : ''}<b class="H">${big}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
+    document.body.appendChild(d); whistle(1);
+    let gone = false; const end = () => { if (gone) return; gone = true; d.classList.add('off'); setTimeout(() => { d.remove(); res(); }, 300); };
+    d.onclick = end; setTimeout(end, 1900);
+  });
+}
 async function reveal(res) {
   SKIP = false; BASESPEED = 1; WATCHING = false; setSpeed(); FM = null; clearTips(); hideBam(); window.scrollTo(0, 0); FOL = res.follow;
   const ft = FOL ? TEAMS[FOL] : null;
   app.innerHTML = `<div class="rv"><div class="rvt"><span class="nm H">${ft ? `<span class="fp">${badge(ft, 16)} ${esc(short(ft.name))}</span>` : esc(res.title)}</span><div class="ctl"><button id="wch" class="wch" hidden>👀 <span class="l">Watch my team</span><span class="s">Watch</span></button><button id="snd">${SND.on ? '🔊' : '🔇'}</button><button id="spd">2x</button><button id="skp">Skip ⏭</button></div></div>
-  <div class="ph H out" id="ph"></div><div class="phs" id="phs"></div><div id="stage"></div></div>`;
+  <div class="trail" id="trail"></div><div class="ph H out" id="ph"></div><div class="phs" id="phs"></div><div id="stage"></div></div>`;
   const ph = app.querySelector('#ph'), phs = app.querySelector('#phs'), stage = app.querySelector('#stage');
   new MutationObserver(() => requestAnimationFrame(() => fitStage(stage))).observe(stage, { childList: true });
   app.querySelector('#spd').onclick = e => { BASESPEED = BASESPEED === 1 ? 2.5 : 1; setSpeed(); e.target.textContent = BASESPEED === 1 ? '2x' : '1x'; };
@@ -1222,6 +1239,11 @@ async function reveal(res) {
       const c = await gateStep({ title: pi === 0 ? esc(single ? vs(ms[0]) : p.name) : `Next up: ${esc(p.name)}`, sub: fm ? (single ? 'Your team is in it' : `Your team: ${esc(vs(fm))}`) : single ? esc(vs(ms[0])) : `${ms.length} matches`, play: `▶ Play ${single ? (p.third ? 'the third-place play-off' : 'it') : 'the ' + esc(p.name.toLowerCase())}`, watch: fm || (single ? ms[0] : null), fin: pi < lastI - 1 && PH[lastI] !== p ? PH[lastI].name : null });
       if (c === 'final') { fastTo = lastI; SKIP = true; }
     }
+    drawTrail(res, pi);
+    if (!SKIP && p.type !== 'groups' && p.type !== 'table') {
+      const ms = p.ms || [p.m], fm = FOL ? ms.find(m => isF(m.a) || isF(m.b)) : null, single = ms.length === 1;
+      await stageIntro(esc(p.name), fm ? `${badge(isF(fm.a) ? fm.a : fm.b, 22)} ${esc(vs(fm))}` : single ? esc(vs(ms[0])) : `${ms.length * 2} teams left`, PH.length > 1 ? `Stage ${pi + 1} of ${PH.length}` : '');
+    }
     ph.textContent = p.name; ph.classList.remove('slam'); void ph.offsetWidth; ph.classList.add('slam'); phs.textContent = '';
     window.scrollTo({ top: 0, behavior: SKIP ? 'auto' : 'smooth' });
     if (pi === fastTo) SKIP = false;
@@ -1232,6 +1254,7 @@ async function reveal(res) {
     if (res._skipFinal) { res._skipFinal = false; fastTo = lastI; }
     await wait(700);
   }
+  drawTrail(res, PH.length);
   if (S.last === res && !SKIP) await gateStep({ title: '🏆 That\'s the tournament', sub: 'Ready to see who won?', play: '🏆 See the champion' });
   if (S.last !== res || res.no !== token) return;
   PACE = 1; setFM(null); hideBam(); crowd(.9, 3.5); { const am = SND.amb; setTimeout(() => { if (SND.amb === am) ambient(false); }, 6000); } champion(res);
@@ -1262,10 +1285,12 @@ async function showGroups(p, stage, phs, res) {
   for (let d = 0; d < 3; d++) {
     phs.textContent = `MATCHDAY ${d + 1} OF 3`;
     { const fm = FOL ? gfm(d) : null; const c = await gateStep({ title: `Group stage · Matchday ${d + 1} of 3`, sub: fm ? `Your team: ${esc(vs(fm))}` : 'Every group plays', play: `▶ Play matchday ${d + 1}`, watch: fm, fin: res.phases.length > 2 ? res.phases[res.phases.length - 1].name : null });
-      if (c === 'final') { res._skipFinal = true; SKIP = true; } }
+      if (c === 'final') { res._skipFinal = true; SKIP = true; }
+      await stageIntro(`Matchday ${d + 1}`, fm ? `${badge(isF(fm.a) ? fm.a : fm.b, 22)} ${esc(vs(fm))}` : `${p.groups.length} groups · ${p.groups[0].length} teams each`, d === 0 ? `Group stage · top ${p.groups[0].length > 3 ? 2 : 1} go through` : 'Group stage'); }
     let shown = false;
     whistle(1); await wait(500); crowd(.3, 1.8, .9);
-    p.mds[d].forEach((ms, gi) => {
+    for (const [gi, ms] of p.mds[d].entries()) {
+      if (!SKIP) { const gc = stage.querySelectorAll('.gc')[gi]; if (gc) { gc.classList.add('live'); setTimeout(() => gc.classList.remove('live'), 900); } }
       played[gi].push(...ms);
       const fm = ms.find(m => isF(m.a) || isF(m.b));
       if (fm) { const me = isF(fm.a) ? fm.a : fm.b, op = me === fm.a ? fm.b : fm.a, gs = me === fm.a ? fm.ga : fm.gb, gc = me === fm.a ? fm.gb : fm.ga; setTimeout(() => { folFX(me, `${gs > gc ? 'WIN' : gs < gc ? 'LOSS' : 'DRAW'} ${gs}-${gc} vs ${short(op.name)}`, gs >= gc); gs > gc ? cheer(true) : gs < gc ? groan(.45) : 0; }, 400); }
@@ -1273,8 +1298,9 @@ async function showGroups(p, stage, phs, res) {
       stage.querySelector('#gm' + gi).textContent = ms.map(m => `${m.ga}-${m.gb}`).join(' · ');
       const u = ms.find(m => m.ga !== m.gb && upset({ ...m, w: m.ga > m.gb ? m.a : m.b }));
       if (u && !shown && Math.random() < .6) { shown = true; const w = u.ga > u.gb ? u.a : u.b; bam('deep', pick(BAM_LINES.upset)({ w: w.name, l: (w === u.a ? u.b : u.a).name })); }
-    });
-    await wait(1500);
+      await wait(p.mds[d].length > 8 ? 450 : 650);
+    }
+    await wait(1200);
   }
   phs.textContent = 'WHO GOES THROUGH'; whistle(3);
   p.st.forEach((st, gi) => updRows(stage.querySelector('#g' + gi), st, H, (r, i) => p.adv.has(r.t.id) ? (i < 2 ? 'q' : 'q3') : 'x'));
@@ -1293,7 +1319,7 @@ async function showTable(p, stage, phs, res) {
   stage.querySelector('#lt').onclick = e => { const r = e.target.closest('.tr'); if (!r) return; const id = r.dataset.id, t = TEAMS[id]; matchPicker(short(t.name) + "'s matches", p.mds.flatMap((md, dd) => md.filter(mm => mm.a.id === id || mm.b.id === id).map(mm => [`Matchday ${dd + 1}`, mm]))); };
   const box = stage.querySelector('#lt'), played = [], per = p.lg === 'ucl' ? 1100 : (n > 10 ? 380 : 700);
   setFM(p.mds[0] && p.mds[0].find(m => isF(m.a) || isF(m.b)));
-  { const fm = FOL && p.mds[0] ? p.mds[0].find(m => isF(m.a) || isF(m.b)) : null; const c = await gateStep({ title: `${esc(p.name)} · ${p.mds.length} matchdays`, sub: fm ? `Your opener: ${esc(vs(fm))}` : `${n} teams`, play: '▶ Kick off', watch: fm, fin: res.phases.length > 2 ? res.phases[res.phases.length - 1].name : null }); if (c === 'final') { res._skipFinal = true; SKIP = true; } }
+  { const fm = FOL && p.mds[0] ? p.mds[0].find(m => isF(m.a) || isF(m.b)) : null; const c = await gateStep({ title: `${esc(p.name)} · ${p.mds.length} matchdays`, sub: fm ? `Your opener: ${esc(vs(fm))}` : `${n} teams`, play: '▶ Kick off', watch: fm, fin: res.phases.length > 2 ? res.phases[res.phases.length - 1].name : null }); if (c === 'final') { res._skipFinal = true; SKIP = true; } await stageIntro(esc(p.name), `${n} teams · ${p.mds.length} matchdays`, 'Kick-off'); }
   for (let d = 0; d < p.mds.length; d++) {
     played.push(...p.mds[d]); phs.textContent = `MATCHDAY ${d + 1} OF ${p.mds.length}`; setFM(d + 1 < p.mds.length ? p.mds[d + 1].find(m => isF(m.a) || isF(m.b)) : null);
     updRows(box, tableOf(p.teams, played), H, cls);
@@ -1356,10 +1382,13 @@ async function showKO(p, stage, res) {
     for (let i = 0; i < n; i++) { const m = p.ms[i]; const el = stage.querySelector('#m' + i); el.scrollIntoView({ block: 'center', behavior: SKIP ? 'auto' : 'smooth' }); whistle(1); await animMatch(el, m, isF(m.a) || isF(m.b) ? 4200 : 2600, true); whistle(m.pens ? 1 : 3); await koMile(m, p); await wait(700); }
   } else {
     let said = false;
-    await Promise.all(p.ms.map(async (m, i) => {
-      await wait(i * 160); await animMatch(stage.querySelector('#m' + i), m, 1900, isF(m.a) || isF(m.b)); await koMile(m, p);
-      if (!said && upset(m)) { said = true; bam('deep', pick(BAM_LINES.upset)({ w: m.w.name, l: loser(m).name })); }
-    }));
+    const per = n >= 16 ? 1500 : n >= 8 ? 2100 : 2600;
+    for (const [i, m] of p.ms.entries()) {
+      if (SKIP) break; const el = stage.querySelector('#m' + i), me = isF(m.a) || isF(m.b);
+      el.classList.add('live'); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      await animMatch(el, m, me ? 4000 : per, me); el.classList.remove('live'); await koMile(m, p); await wait(250);
+    }
+    if (SKIP) p.ms.forEach((m, i) => { const el = stage.querySelector('#m' + i); if (el && !el.querySelector('.ln.w')) animMatch(el, m, 1, false); });
     whistle(3);
   }
   await wait(1400);
@@ -1388,7 +1417,7 @@ async function showFinal(p, stage, res) {
   if (res.mode !== 'quick') bam('mid', pick(BAM_LINES.final)({ a: m.a.name, b: m.b.name }), 2600);
   if (comm) say(pick(COMM.ko(m.a.name, m.b.name)), '', 0);
   await wait(1200); whistle(1); say('Kick-off', '', 0);
-  const end = m.et ? 120 : 90, msPer = 95;
+  const end = m.et ? 120 : 90, msPer = 150;
   let a = 0, b = 0, sayHT = comm, sayLate = comm;
   const evs = [...m.goals.map(g => ({ ...g, k: 'g' })), ...(m.ev || []).map(e => ({ ...e, k: e.t }))].sort((x, y) => x.m - y.m);
   let ei = 0, curMin = 0, fastTo = 0;
@@ -1666,7 +1695,7 @@ function shop() {
   <div class="sup"><img src="${IMG.dface}" alt=""><p><b>A lot of time goes into this.</b> Your support keeps it interactive for everyone. Thank you ❤️</p></div>
   ${ONLINE() ? '' : '<p class="note" style="color:var(--yel)">Test mode: payments aren\'t switched on yet, so packs are added free.</p>'}
   <h3 class="h3" style="margin-top:20px">What Bambam Tokens buy</h3>
-  <table class="tbl"><tr><td>Any tournament, with any team</td><td>${PRICE_TEAM} ${coin}</td></tr><tr><td>Any tournament, playing as your own club</td><td>${PRICE_CLUB} ${coin}</td></tr><tr><td>2 re-sims after every sim</td><td>Free</td></tr><tr><td>Picking players for your club</td><td>Free</td></tr>
+  <table class="tbl"><tr><td>Any tournament, with any team</td><td>${PRICE_TEAM} ${coin}</td></tr><tr><td>Any tournament, playing as your own club</td><td>${PRICE_CLUB} ${coin}</td></tr><tr><td>Boost a team (+150 rating)</td><td>100 ${coin}</td></tr><tr><td>2 re-sims after every sim</td><td>Free</td></tr><tr><td>Picking players for your club</td><td>Free</td></tr>
 </table><p class="note">Following your team is free. Every paid sim includes 2 free re-sims. Tokens never expire.</p>
   <p class="note">Tokens are saved on this device. Secure payment by PayPal or card.</p></div>${footer()}`;
   const t2 = app.querySelector('[data-tokinfo2]'); if (t2) t2.onclick = tokenInfo;
