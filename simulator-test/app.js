@@ -1405,7 +1405,8 @@ async function showKO(p, stage, res) {
   stage.querySelectorAll('.mc').forEach((el, i) => { el.classList.add('wable'); el.onclick = () => watchView(p.ms[i]); });
   await wait(500);
   if (one) {
-    for (let i = 0; i < n; i++) { const m = p.ms[i]; const el = stage.querySelector('#m' + i); el.scrollIntoView({ block: 'center', behavior: SKIP ? 'auto' : 'smooth' }); await animMatch(el, m, isF(m.a) || isF(m.b) ? 4200 : 2600, true); whistle(m.pens ? 1 : 3); await koMile(m, p); await wait(700); }
+    for (let i = 0; i < n; i++) { const m = p.ms[i]; const el = stage.querySelector('#m' + i); el.scrollIntoView({ block: 'center', behavior: SKIP ? 'auto' : 'smooth' }); await animMatch(el, m, isF(m.a) || isF(m.b) ? 4200 : 2600, true); await koMile(m, p); await wait(700); }
+    whistle(3);
   } else {
     let said = false;
     const per = n >= 16 ? 1500 : n >= 8 ? 2100 : 2600;
