@@ -16,9 +16,9 @@ const PAY = {
   api: 'https://bambam-sim.tgf-fundraising-au.workers.dev', // online save + payment checks (Cloudflare Worker), e.g. https://bambam-credits.<name>.workers.dev
   // Stripe payment link success URL: https://bambamexplains.github.io/simulator/?session_id={CHECKOUT_SESSION_ID}
   packs: [
-    { id: 'p300', credits: 300, price: 'A$2', link: '' },
-    { id: 'p1000', credits: 1000, price: 'A$5', link: '', tag: 'MOST POPULAR', mid: true },
-    { id: 'p2200', credits: 2200, price: 'A$10', link: '', tag: 'BEST VALUE' }
+    { id: 'p300', credits: 100, price: 'A$2', link: '' },
+    { id: 'p1000', credits: 350, price: 'A$5', link: '', tag: 'MOST POPULAR', mid: true },
+    { id: 'p2200', credits: 750, price: 'A$10', link: '', tag: 'BEST VALUE' }
   ]
 };
 
@@ -112,18 +112,18 @@ const coin = '<span class="coin">B</span>';
 
 /* ---------- modes ---------- */
 const MODES = {
-  wc: { t: 'World Cup', s: '48 nations · 12 groups · 1 champion', sizes: [48], cost: () => 60, pool: 'nations', preset: () => WC26.map(n => 'n:' + n).filter(i => TEAMS[i]), presetName: 'Real 2026 field', big: true },
-  ucl: { t: 'Champions League', s: '36 clubs · league phase · knockouts', sizes: [36], cost: () => 60, pool: 'clubs', preset: () => CLUB_IDS.slice(0, 36), presetName: 'Top 36 clubs' },
-  euro: { t: 'The Euros', s: '24 nations · groups · knockouts', sizes: [24], cost: () => 50, pool: 'nations', preset: () => UEFA.map(n => 'n:' + n).filter(i => TEAMS[i]).sort(byElo).slice(0, 24), presetName: 'Top 24 in Europe' },
-  cup: { t: 'Knockout Cup', s: 'Lose once and you\'re out', sizes: [8, 16, 32], cost: n => ({ 8: 30, 16: 40, 32: 50 })[n], pool: 'any' },
-  league: { t: 'League Season', s: 'Home and away. Most points wins.', sizes: [6, 10, 20], cost: n => ({ 6: 30, 10: 40, 20: 60 })[n], pool: 'any' },
-  custom: { t: 'Custom Tournament', s: 'Any teams, any format, your rules', sizes: [20], cost: () => 100, pool: 'any', big: true },
-  quick: { t: 'Quick Match', s: 'Any two teams. Nations or clubs.', big: true, sizes: [2], cost: () => 20, pool: 'any' }
+  wc: { t: 'World Cup', s: '48 nations · 12 groups · 1 champion', sizes: [48], cost: () => PRICE_TEAM, pool: 'nations', preset: () => WC26.map(n => 'n:' + n).filter(i => TEAMS[i]), presetName: 'Real 2026 field', big: true },
+  ucl: { t: 'Champions League', s: '36 clubs · league phase · knockouts', sizes: [36], cost: () => PRICE_TEAM, pool: 'clubs', preset: () => CLUB_IDS.slice(0, 36), presetName: 'Top 36 clubs' },
+  euro: { t: 'The Euros', s: '24 nations · groups · knockouts', sizes: [24], cost: () => PRICE_TEAM, pool: 'nations', preset: () => UEFA.map(n => 'n:' + n).filter(i => TEAMS[i]).sort(byElo).slice(0, 24), presetName: 'Top 24 in Europe' },
+  cup: { t: 'Knockout Cup', s: 'Lose once and you\'re out', sizes: [8, 16, 32], cost: () => PRICE_TEAM, pool: 'any' },
+  league: { t: 'League Season', s: 'Home and away. Most points wins.', sizes: [6, 10, 20], cost: () => PRICE_TEAM, pool: 'any' },
+  custom: { t: 'Custom Tournament', s: 'Any teams, any format, your rules', sizes: [20], cost: () => PRICE_TEAM, pool: 'any', big: true },
+  quick: { t: 'Quick Match', s: 'Any two teams. Nations or clubs.', big: true, sizes: [2], cost: () => PRICE_TEAM, pool: 'any' }
 };
 const EXTRAS = [
   { k: 'odds', t: 'Show the odds', s: 'Runs it 20,000 more times: every team\'s real win chance, and how rare your result was' },
   { k: 'chaos', t: 'Chaos mode', s: 'Red cards, injuries, freak goals. Way more upsets.' },
-  { k: 'boost', t: 'Boost a team', s: 'Give one team a +150 rating power-up', c: 20 }
+  { k: 'boost', t: 'Boost a team', s: 'Give one team a +150 rating power-up' }
 ];
 
 /* ---------- state ---------- */
@@ -132,13 +132,15 @@ const S = {
   mode: null, size: null, cfg: { name: '', fmt: 'league', single: false, src: 'pick', key: null }, picked: [], opts: {}, boost: null, follow: null, fieldOpen: false, optsOpen: false, tab: 'nations', q: '', last: null
 };
 let firstVisit = false;
-if (S.credits == null) { S.credits = 60; firstVisit = true; store.set('credits', 60); }
+if (S.credits == null) { S.credits = 20; firstVisit = true; store.set('credits', 20); }
 const firstVisitAtLoad = firstVisit;
 function setCredits(n) { S.credits = n; store.set('credits', n); document.querySelectorAll('.cr').forEach(e => e.textContent = n); }
-const dreamUnpaid = () => (typeof D === 'undefined' ? 0 : D.slots.filter(x => x != null && !D.owned.includes(x)).reduce((a, i) => a + PL[i].price, 0));
+const dreamUnpaid = () => 0; // players are free to pick now
 const FREE1 = () => !store.get('free1', false); // first ever sim is free
-const simPrice = (mo, n) => FREE1() ? 0 : MODES[mo].cost(n);
-function totalCost() { return simPrice(S.mode, S.size) + (S.picked.includes('d:dream') ? dreamUnpaid() : 0) + EXTRAS.reduce((a, x) => a + (S.opts && S.opts[x.k] && x.c ? x.c : 0), 0); }
+const PRICE_TEAM = 20, PRICE_CLUB = 50; // flat: any tournament
+const priceFor = ids => (ids || []).includes('d:dream') ? PRICE_CLUB : PRICE_TEAM;
+const simPrice = () => FREE1() ? 0 : priceFor(S.picked);
+function totalCost() { return simPrice(); }
 
 /* ================= ENGINE ================= */
 function pois(l) { const L = Math.exp(-l); let k = 0, p = 1; do { k++; p *= Math.random(); } while (p > L); return k - 1; }
@@ -415,7 +417,7 @@ const POSN = { G: 'Goalkeeper', D: 'Defender', M: 'Midfielder', A: 'Attacker' };
 const FORMS = { '4-3-3': [4, 3, 3], '4-4-2': [4, 4, 2], '4-2-3-1': [4, 2, 3, 1], '3-5-2': [3, 5, 2], '3-4-3': [3, 4, 3], '5-3-2': [5, 3, 2], '4-1-4-1': [4, 1, 4, 1], '4-5-1': [4, 5, 1] };
 function formRows(f) { const r = FORMS[f] || FORMS['4-3-3']; return [1, ...r]; }
 function formPos(f) { const rows = formRows(f), out = []; rows.forEach((n, ri) => { const p = ri === 0 ? 'G' : ri === 1 ? 'D' : ri === rows.length - 1 ? 'A' : 'M'; for (let k = 0; k < n; k++) out.push(p); }); return out; }
-const PL = PLAYERS.map(([n, pos, sub, club, cz, r, price], i) => ({ i, n, pos, sub, club, cz, r, price, key: NORM(n + ' ' + club + ' ' + cz) }));
+const PL = PLAYERS.map(([n, pos, sub, club, cz, r, price], i) => ({ i, n, pos, sub, club, cz, r, price: Math.max(1, Math.round(price / 2)), key: NORM(n + ' ' + club + ' ' + cz) }));
 const PKEY = p => p.n + '|' + p.cz + '|' + p.pos;
 const PIDX = {}; PL.forEach(p => { PIDX[PKEY(p)] = p.i; });
 const D = (() => { const s = store.get('dream2', null) || { name: '', form: '4-3-3', slots: Array(11).fill(null), owned: [] }; const k2i = k => k == null ? null : (PIDX[k] ?? null); return { name: s.name, form: s.form || '4-3-3', slots: s.slots.map(k2i), owned: s.owned.map(k2i).filter(x => x != null), star: !!s.star }; })();
@@ -462,27 +464,27 @@ function benchHTML() {
   return `<div class="bench"><div class="lbl2">Your subs bench · ${b.length} owned · tap to bring on</div><div class="bscroll">${b.map(p => `<button class="bp" data-bench="${p.i}"><b>${p.r}</b><span>${esc(surname(p.n))}</span><em>${p.pos}</em></button>`).join('')}</div></div>`;
 }
 function dream(live) {
-  if (!D.star) return starPick();
+  D.star = true;
   const FORM = formPos(D.form), rowsN = formRows(D.form);
   let k = 0; const rows = rowsN.map(n => { const r = []; for (let x = 0; x < n; x++) r.push(k++); return r; }).reverse();
   const pos = FORM[dSlot], q = NORM(dq.trim());
   const avail = p => p.pos === pos && !D.slots.includes(p.i);
   let listHTML;
-  const prow = p => { const own = D.owned.includes(p.i), inT = D.slots.includes(p.i); return `<button class="row ${inT ? 'on' : ''}" data-pl="${p.i}"><span class="rt">${p.r}</span><span class="n">${esc(p.n)}<small>${esc(p.club)} · ${esc(p.cz)}</small></span><span class="pz2 ${own ? 'own' : ''}">${inT ? 'In team' : own ? 'Owned' : `${coin}${p.price}`}</span></button>`; };
+  const prow = p => { const own = D.owned.includes(p.i), inT = D.slots.includes(p.i); return `<button class="row ${inT ? 'on' : ''}" data-pl="${p.i}"><span class="rt">${p.r}</span><span class="n">${esc(p.n)}<small>${esc(p.club)} · ${esc(p.cz)}</small></span><span class="pz2 ${own ? 'own' : ''}">${inT ? 'In team' : own ? 'In squad' : '+ Add'}</span></button>`; };
   if (q) { const res = PL.filter(p => p.pos === pos && p.key.includes(q)).slice(0, 40); listHTML = `<div class="list">${res.map(prow).join('') || '<div class="ms" style="padding:14px">No players found. Try a surname or club.</div>'}</div>`; }
   else {
     const owned = PL.filter(p => avail(p) && D.owned.includes(p.i));
     const stars = PL.filter(p => avail(p) && !D.owned.includes(p.i)).slice(0, 3);
-    const bargains = PL.filter(p => avail(p) && !D.owned.includes(p.i) && p.price <= 3).slice(0, 3);
-    listHTML = `${owned.length ? `<div class="lbl2">Your players</div><div class="list">${owned.map(prow).join('')}</div>` : ''}<div class="lbl2">Suggested</div><div class="list">${stars.map(prow).join('')}</div><div class="lbl2">Bargains</div><div class="list">${bargains.map(prow).join('')}</div>`;
+    const bargains = PL.filter(p => avail(p) && !D.owned.includes(p.i)).slice(3, 6);
+    listHTML = `${owned.length ? `<div class="lbl2">Your players</div><div class="list">${owned.map(prow).join('')}</div>` : ''}<div class="lbl2">Suggested</div><div class="list">${stars.map(prow).join('')}</div><div class="lbl2">More stars</div><div class="list">${bargains.map(prow).join('')}</div>`;
   }
   const full = D.slots.every(x => x != null), avg = dreamAvg(), n = D.slots.filter(x => x != null).length;
   const html = `<div class="top"><button class="back" data-go="home">‹ Back</button><button class="pill" data-go="shop">${coin}<span class="cr">${S.credits}</span><span class="plus">+</span></button></div>
-  <div class="scr"><div class="sh2"><small>Build your club</small><h1 class="H">Your <span>XI</span></h1><p>Search any of ${PL.length.toLocaleString()} real players. Nothing is charged until you press Simulate.</p></div>
+  <div class="scr"><div class="sh2"><small>Build your club</small><h1 class="H">Your <span>XI</span></h1><p>Search any of ${PL.length.toLocaleString()} real players. Pick anyone, free. Playing as your club costs 50 tokens a sim, any tournament.</p></div>
   <input class="inp" id="dn" maxlength="28" placeholder="Name your club, e.g. Bambam FC" value="${esc(D.name)}">
   <div class="forms">${Object.keys(FORMS).map(f => `<button data-form="${f}" class="${D.form === f ? 'on' : ''}">${f}</button>`).join('')}</div>
   <div class="pitch">${rows.map(r => `<div class="prow">${r.map(s => { const p = D.slots[s] != null ? PL[D.slots[s]] : null; return `<button class="pslot ${s === dSlot ? 'sel' : ''} ${p ? 'f' : ''}" data-slot="${s}">${p ? `<b>${p.r}</b><span>${esc(surname(p.n))}</span>` : `<b>+</b><span>${FORM[s]}</span>`}</button>`; }).join('')}</div>`).join('')}</div>
-  ${benchHTML()}${full ? '' : `<button class="btn alt sm" id="autof" style="margin-top:10px">⚡ Auto-fill the other ${11 - n} (cheap, decent players)</button>`}<div class="dstat"><span>Rating <b>${avg ? avg.toFixed(1) : '–'}</b></span><span>${n}/11</span><span>New signings <b>${dreamUnpaid()}</b> ${coin}</span></div>
+  ${benchHTML()}${full ? '' : `<button class="btn alt sm" id="autof" style="margin-top:10px">⚡ Auto-fill the other ${11 - n} with top players</button>`}<div class="dstat"><span>Rating <b>${avg ? avg.toFixed(1) : '–'}</b></span><span>${n}/11</span><span>Squad <b>${D.owned.length}</b></span></div>
   <div class="card2" style="margin-top:14px"><div class="wh" style="margin-bottom:10px"><span class="num">${pos}</span><b class="H">Pick ${pos === 'A' ? 'an' : 'a'} ${POSN[pos].toLowerCase()}</b></div>
   <input class="search big" id="dq" placeholder="Search a player, club or country" value="${esc(dq)}" autocomplete="off">
   ${listHTML}</div></div>
@@ -514,7 +516,7 @@ function dream(live) {
   });
   const af = app.querySelector('#autof'); if (af) af.onclick = () => {
     D.slots.forEach((x, k) => { if (x != null) return; const ps = FORM[k];
-      const c = PL.find(p => p.pos === ps && !D.slots.includes(p.i) && D.owned.includes(p.i)) || PL.find(p => p.pos === ps && !D.slots.includes(p.i) && p.price <= 2);
+      const c = PL.find(p => p.pos === ps && !D.slots.includes(p.i) && D.owned.includes(p.i)) || PL.find(p => p.pos === ps && !D.slots.includes(p.i));
       if (c) D.slots[k] = c.i; });
     saveD(); dreamReg(); dq = ''; dSlot = 0; window.scrollTo(0, 0); dream(); toast('Squad filled. Tap any shirt to swap.'); };
   const ub = app.querySelector('#usedream'); ub.onclick = () => { if (!dreamReg()) return; S.follow = 'd:dream'; S.mode = null; S.picked = []; S.q = ''; S.hist = ['start']; S.step = 'mode'; go('build'); };
@@ -550,13 +552,13 @@ const showA2 = () => !STANDALONE && !store.get('a2hs_x', false);
 function tokenInfo() {
   const d = document.createElement('div'); d.className = 'modal';
   d.innerHTML = `<div class="sh"><h3 class="H">${coin} How Bambam Tokens work</h3><ol class="a2">
-  <li>New players get <b>60 free tokens</b>, enough for one World Cup.</li>
-  <li>Each simulation has <b>one price</b>, from 20 tokens (a quick match) to 100 (a custom tournament). Following your team is free; boosting a team costs 20.</li>
+  <li>Your <b>first sim is free</b>, and you get <b>20 free tokens</b> on top for another one.</li>
+  <li><b>Pick a team:</b> any tournament is <b>20 tokens</b>. <b>Build your club:</b> any tournament is <b>50 tokens</b>. Extras are included.</li>
   <li>Every paid sim comes with <b>2 free re-sims</b> of the exact same setup.</li>
   <li>Tokens only come off when you press <b>Simulate</b>.</li>
-  <li>In Build your club, better players cost more. You pay <b>once</b> when you first simulate with them, then they're yours for good.</li>
+  <li>Picking players for your club is <b>free</b>, and your squad is saved for next time.</li>
   <li>If your team wins a tournament, you get that sim's tokens back.</li>
-  <li>Need more? <b>1,000 tokens are A$5</b>. Tokens never expire.</li></ol>
+  <li>Need more? <b>350 tokens are A$5</b>, about 17 sims. Tokens never expire.</li></ol>
   <button class="btn" id="gt">Get Bambam Tokens</button><div style="height:10px"></div><button class="btn dk sm" id="cl">Got it</button></div>`;
   document.body.appendChild(d); d.querySelector('#cl').onclick = () => d.remove(); d.onclick = e => { if (e.target === d) d.remove(); };
   d.querySelector('#gt').onclick = () => { d.remove(); go('shop'); };
@@ -667,7 +669,7 @@ function build(live) {
       {});
   } else if (step === 'mode') {
     h = shell('Pick a <span>tournament</span>', ft ? `${badge(ft, 18)} Following <b>${esc(ft.name)}</b>` : 'No team, just watching',
-      `<div class="mlist">${MODE_ORDER.filter(k => modesFor(f).includes(k)).map(k => { const mm = MODES[k]; return `<button class="mrow" data-mode="${k}" style="background:${MODE_ART[k]}"><span class="ic">${modeDeco(k).replace(/position:absolute;top:\d+px;left:\d+px;/, '')}</span><span class="tx"><b class="H">${mm.t}</b><small>${mm.s}</small></span><span class="c">${FREE1() ? '<b class="fr1">FREE</b>' : `${coin}${mm.sizes.length > 1 ? mm.cost(mm.sizes[0]) + '+' : mm.cost(mm.sizes[0])}`}</span></button>`; }).join('')}</div>`);
+      `<div class="mlist">${MODE_ORDER.filter(k => modesFor(f).includes(k)).map(k => { const mm = MODES[k]; return `<button class="mrow" data-mode="${k}" style="background:${MODE_ART[k]}"><span class="ic">${modeDeco(k).replace(/position:absolute;top:\d+px;left:\d+px;/, '')}</span><span class="tx"><b class="H">${mm.t}</b><small>${mm.s}</small></span><span class="c">${FREE1() ? '<b class="fr1">FREE</b>' : `${coin}${f === 'd:dream' ? PRICE_CLUB : PRICE_TEAM}`}</span></button>`; }).join('')}</div>`);
   } else if (step === 'opp') {
     const res = searchList(S.tab === 'clubs' ? CLUB_IDS : NAT_IDS, ft ? [f] : [], null, 80);
     h = shell(ft ? `${esc(short(ft.name))} vs <span>who?</span>` : 'Pick <span>two teams</span>', ft ? 'Pick the opponent.' : `${S.picked.length}/2 picked`,
@@ -675,7 +677,7 @@ function build(live) {
       <div class="tabs"><button data-tab="nations" class="${S.tab === 'nations' ? 'on' : ''}">Countries</button><button data-tab="clubs" class="${S.tab === 'clubs' ? 'on' : ''}">Clubs</button></div>
       <div class="list tall">${res.map(i => teamRow(i, S.picked.includes(i))).join('')}</div>`);
   } else if (step === 'setup') {
-    h = shell('How many <span>teams?</span>', m.t, `<div class="bigopts">${m.sizes.map(n => `<button data-size="${n}"><b class="H">${n}</b><span>teams</span><em>${coin}${m.cost(n)}</em></button>`).join('')}</div>`);
+    h = shell('How many <span>teams?</span>', m.t, `<div class="bigopts">${m.sizes.map(n => `<button data-size="${n}"><b class="H">${n}</b><span>teams</span><em>${coin}${f === "d:dream" ? PRICE_CLUB : PRICE_TEAM}</em></button>`).join('')}</div>`);
   } else if (step === 'src') {
     h = shell('Who\'s <span>playing?</span>', 'Custom tournament · step A', `<div class="olist">${Object.entries(SRC).map(([k, v]) => `<button data-src="${k}"><b>${v.t}</b><small>${v.s}</small><i>›</i></button>`).join('')}</div>`);
   } else if (step === 'srckey') {
@@ -715,7 +717,7 @@ function build(live) {
       </div>
       <button class="optbar" data-opts style="margin-top:12px">Extras <span>${ex.length ? ex.map(x => x.t).join(', ') : 'optional'}</span><b>${S.optsOpen ? '▴' : '▾'}</b></button>
       ${S.optsOpen ? `<div style="margin-top:10px">${EXTRAS.map(x => `<button class="ex ${S.opts[x.k] ? 'on' : ''}" data-ex="${x.k}"><span class="tg"></span><span class="tx"><b>${x.t}${x.c ? ` <span class="yl">+${x.c} ${coin}</span>` : ''}</b><span>${x.s}</span></span></button>${x.k === 'boost' && S.opts.boost ? `<select class="boostsel" id="bs"><option value="">Choose the team to boost…</option>${S.picked.map(i => `<option value="${esc(i)}" ${S.boost === i ? 'selected' : ''}>${esc(TEAMS[i].name)}</option>`).join('')}</select>` : ''}`).join('')}</div>` : ''}`,
-      { foot: `<div class="go"><button class="btn" id="sim" ${ready ? '' : 'disabled'}>${tc === 0 ? 'Simulate · FREE 🎁' : `Simulate · ${tc} ${coin}`}</button><div class="hint">${!ready ? 'Choose a team to boost, or turn Boost off' : S.picked.includes('d:dream') && dreamUnpaid() ? `${simPrice(S.mode, S.size) || 'Free'} for the sim + ${dreamUnpaid()} for new signings · you have ${S.credits}` : FREE1() ? 'Your first sim is free · tokens come off from the next one' : `Tokens come off when you press Simulate · you have ${S.credits}`}</div></div><div style="height:100px"></div>` });
+      { foot: `<div class="go"><button class="btn" id="sim" ${ready ? '' : 'disabled'}>${tc === 0 ? 'Simulate · FREE 🎁' : `Simulate · ${tc} ${coin}`}</button><div class="hint">${!ready ? 'Choose a team to boost, or turn Boost off' : FREE1() ? 'Your first sim is free · tokens come off from the next one' : `Tokens come off when you press Simulate · you have ${S.credits}`}</div></div><div style="height:100px"></div>` });
   }
   if (live) { paint(h, 'b:' + step); bind(); return; }
   paint(h, 'b:' + step);
@@ -793,7 +795,7 @@ function bind() {
 function resumeSim() { if (!S.resume) return; S.resume = false; S.step = 'ready'; go('build'); setTimeout(() => { const b = document.querySelector('#sim'); if (b && !b.disabled && S.credits >= totalCost()) b.click(); }, 350); }
 function needCredits(n) {
   const d = document.createElement('div'); d.className = 'modal';
-  d.innerHTML = `<div class="sh"><h3 class="H">Not enough Bambam Tokens</h3><p>This sim costs ${n} tokens and you have ${S.credits}. 1,000 tokens are just A$5.</p><button class="btn" id="tp">Get Bambam Tokens</button><div style="height:10px"></div><button class="btn dk sm" id="cl">Not now</button></div>`;
+  d.innerHTML = `<div class="sh"><h3 class="H">Not enough Bambam Tokens</h3><p>This sim costs ${n} tokens and you have ${S.credits}. 350 tokens are just A$5.</p><button class="btn" id="tp">Get Bambam Tokens</button><div style="height:10px"></div><button class="btn dk sm" id="cl">Not now</button></div>`;
   document.body.appendChild(d);
   d.querySelector('#tp').onclick = () => { d.remove(); S.resume = true; go('shop'); };
   d.querySelector('#cl').onclick = () => d.remove(); d.onclick = e => { if (e.target === d) d.remove(); };
@@ -808,7 +810,7 @@ async function startSim(cost, freeLeft = null) {
   else if (ONLINE()) {
     if (simBusy) return; simBusy = true;
     const btn = app.querySelector('#sim'); if (btn) btn.textContent = 'Starting…';
-    const d = await API.call('/spend', { cost, simCost: simPrice(S.mode, S.size), squad: S.picked.includes('d:dream') ? (() => { const s = squadOut(); s.owned = [...new Set([...s.owned, ...s.slots.filter(Boolean)])]; return s; })() : undefined }).catch(() => ({ _status: 0 }));
+    const d = await API.call('/spend', { cost, simCost: simPrice(), squad: S.picked.includes('d:dream') ? (() => { const s = squadOut(); s.owned = [...new Set([...s.owned, ...s.slots.filter(Boolean)])]; return s; })() : undefined }).catch(() => ({ _status: 0 }));
     simBusy = false;
     if (d._status === 402) { setCredits(d.tokens); return needCredits(cost); }
     if (d._status !== 200) { toast('Couldn\'t reach the server. Check your connection.'); return build(); }
@@ -1524,7 +1526,7 @@ function champion(res) {
   <div id="oddsBox"></div>
   <div class="acts">
     <button class="btn" data-go="cert">🏅 Get my certificate</button>
-    <button class="btn alt" id="rs">${res.freeLeft > 0 ? `🔁 Re-sim free (${res.freeLeft} left)` : `🔁 Re-simulate · ${MODES[res.mode].cost(res.ids.length)} ${coin}`}</button>
+    <button class="btn alt" id="rs">${res.freeLeft > 0 ? `🔁 Re-sim free (${res.freeLeft} left)` : `🔁 Re-simulate · ${priceFor(res.ids)} ${coin}`}</button>
     <button class="btn dk sm" id="nw">New simulation</button>
   </div>
   <div class="path"><h3 class="H">Road to glory</h3>${pathOf(res).map(([a, b]) => `<div class="p"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
@@ -1534,7 +1536,7 @@ function champion(res) {
   app.querySelector('#rs').onclick = () => {
     S.mode = res.mode; S.picked = [...res.ids]; S.size = res.ids.length; S.opts = { ...res.opts }; S.boost = res.boost; S.follow = res.follow || 'none'; if (res.cfg) S.cfg = { ...res.cfg };
     if (res.freeLeft > 0) return startSim(0, res.freeLeft - 1);
-    const c = totalCost(); if (S.credits < c) return needCredits(c); startSim(c);
+    const c = FREE1() ? 0 : priceFor(res.ids); if (S.credits < c) return needCredits(c); startSim(c);
   };
   app.querySelector('#nw').onclick = () => { S.mode = null; S.picked = []; S.opts = {}; S.boost = null; S.follow = res.follow || 'none'; S.hist = ['start']; S.step = 'mode'; S.size = res.ids.length; S.q = ''; go('build'); };
   if (res.opts.odds) runOdds(res);
@@ -1660,11 +1662,11 @@ async function certScreen() {
 function shop() {
   app.innerHTML = `${topbar('home')}<div class="shop">
   <h2 class="H" style="font-size:32px;margin:0 0 4px;text-align:center">Get <span class="yl">Bambam Tokens</span></h2><button class="howtok" data-tokinfo2 style="margin:0 auto 4px">How do Bambam Tokens work?</button>${ONLINE() ? '<button class="howtok" data-acct style="margin:0 auto 14px">Your save code (use on another phone)</button>' : ''}
-  ${PAY.packs.map(p => `<button class="pk ${p.mid ? 'mid' : ''}" data-pk="${p.id}">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}<span class="cn H">${coin}${p.credits.toLocaleString()}</span><span class="d">About ${Math.floor(p.credits / 60)} World Cups</span><span class="pz">${p.price}</span></button>`).join('')}
+  ${PAY.packs.map(p => `<button class="pk ${p.mid ? 'mid' : ''}" data-pk="${p.id}">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}<span class="cn H">${coin}${p.credits.toLocaleString()}</span><span class="d">About ${Math.floor(p.credits / PRICE_TEAM)} sims</span><span class="pz">${p.price}</span></button>`).join('')}
   <div class="sup"><img src="${IMG.dface}" alt=""><p><b>A lot of time goes into this.</b> Your support keeps it interactive for everyone. Thank you ❤️</p></div>
   ${ONLINE() ? '' : '<p class="note" style="color:var(--yel)">Test mode: payments aren\'t switched on yet, so packs are added free.</p>'}
   <h3 class="h3" style="margin-top:20px">What Bambam Tokens buy</h3>
-  <table class="tbl">${Object.values(MODES).map(m => `<tr><td>${m.t}</td><td>${m.sizes.length > 1 ? m.sizes.map(n => m.cost(n)).join(' / ') : m.cost(m.sizes[0])} ${coin}</td></tr>`).join('')}
+  <table class="tbl"><tr><td>Any tournament, with any team</td><td>${PRICE_TEAM} ${coin}</td></tr><tr><td>Any tournament, playing as your own club</td><td>${PRICE_CLUB} ${coin}</td></tr><tr><td>2 re-sims after every sim</td><td>Free</td></tr><tr><td>Picking players for your club</td><td>Free</td></tr>
 </table><p class="note">Following your team is free. Every paid sim includes 2 free re-sims. Tokens never expire.</p>
   <p class="note">Tokens are saved on this device. Secure payment by PayPal or card.</p></div>${footer()}`;
   const t2 = app.querySelector('[data-tokinfo2]'); if (t2) t2.onclick = tokenInfo;
@@ -1746,7 +1748,7 @@ async function redeem() {
   } catch (e) { toast('Couldn\'t confirm the payment. Refresh to try again.'); }
 }
 home(); syncAccount();
-if (firstVisit || firstVisitAtLoad) setTimeout(() => toast('🎁 60 free Bambam Tokens to start'), 600);
+if (firstVisit || firstVisitAtLoad) setTimeout(() => toast('🎁 First sim free + 20 Bambam Tokens'), 600);
 function a2Banner() {
   if (!showA2() || !matchMedia('(max-width: 899px)').matches || sessionStorage.getItem('a2b')) return; try { sessionStorage.setItem('a2b', '1'); } catch (e) {}
   const b = document.createElement('div'); b.className = 'a2b';
