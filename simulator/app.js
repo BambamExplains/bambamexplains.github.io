@@ -44,7 +44,7 @@ async function syncAccount() {
   } catch (e) {}
 }
 function accountSheet() {
-  const d = document.createElement('div'); d.className = 'modal';
+  const d = document.createElement('div'); d.className = 'modal'; springClose(d);
   d.innerHTML = `<div class="sh"><h3 class="H">Your save code</h3><p>Your tokens and club are saved online. Use this code to get them back on another phone, another browser or the home-screen app.</p>
   <div class="code">${esc(API.code || 'Not set up yet')}</div><button class="btn sm" id="cp">Copy code</button>
   <div class="lbl2">Restore on this device</div><input class="inp" id="rc" placeholder="BAM-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off"><div style="height:8px"></div><button class="btn alt sm" id="rs2">Restore</button><div style="height:10px"></div><button class="btn dk sm" id="cl">Close</button></div>`;
@@ -550,7 +550,7 @@ const IS_IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platf
 const STANDALONE = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 const showA2 = () => !STANDALONE && !store.get('a2hs_x', false);
 function tokenInfo() {
-  const d = document.createElement('div'); d.className = 'modal';
+  const d = document.createElement('div'); d.className = 'modal'; springClose(d);
   d.innerHTML = `<div class="sh"><h3 class="H">${coin} How Bambam Tokens work</h3><ol class="a2">
   <li>Your <b>first sim is free</b>, and you get <b>20 free tokens</b> on top for another one.</li>
   <li><b>Pick a team:</b> any tournament is <b>20 tokens</b>. <b>Build your club:</b> any tournament is <b>50 tokens</b>. Chaos mode and the odds are included; <b>boosting a team costs 100</b>.</li>
@@ -564,7 +564,7 @@ function tokenInfo() {
   d.querySelector('#gt').onclick = () => { d.remove(); go('shop'); };
 }
 function a2hsSheet() {
-  const d = document.createElement('div'); d.className = 'modal';
+  const d = document.createElement('div'); d.className = 'modal'; springClose(d);
   const steps = IS_IOS ? `<ol class="a2"><li>Tap the <b>Share</b> button <span class="ico">⬆︎</span> at the bottom of Safari</li><li>Scroll down and tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b>. Bambam Sim is now on your phone like an app</li></ol>`
     : `<ol class="a2"><li>Tap the <b>⋮</b> menu at the top right of Chrome</li><li>Tap <b>Add to Home screen</b> (or <b>Install app</b>)</li><li>Tap <b>Add</b>. Bambam Sim is now on your phone like an app</li></ol>`;
   d.innerHTML = `<div class="sh"><h3 class="H">📲 Make it an app</h3><p>Put Bambam Sim on your home screen. One tap to open, full screen, no browser bars.</p>${A2HS ? '<button class="btn" id="ins">Add to home screen</button><div style="height:12px"></div><p style="margin:0 0 6px">Or do it yourself:</p>' : ''}${steps}<button class="btn dk sm" id="cl">Got it</button></div>`;
@@ -794,7 +794,7 @@ function bind() {
 // after buying tokens from the 'not enough' prompt, jump straight back and run the sim
 function resumeSim() { if (!S.resume) return; S.resume = false; S.step = 'ready'; go('build'); setTimeout(() => { const b = document.querySelector('#sim'); if (b && !b.disabled && S.credits >= totalCost()) b.click(); }, 350); }
 function needCredits(n) {
-  const d = document.createElement('div'); d.className = 'modal';
+  const d = document.createElement('div'); d.className = 'modal'; springClose(d);
   d.innerHTML = `<div class="sh"><h3 class="H">Not enough Bambam Tokens</h3><p>This sim costs ${n} tokens and you have ${S.credits}. 1,000 tokens are just A$5 (50 sims).</p><button class="btn" id="tp">Get Bambam Tokens</button><div style="height:10px"></div><button class="btn dk sm" id="cl">Not now</button></div>`;
   document.body.appendChild(d);
   d.querySelector('#tp').onclick = () => { d.remove(); S.resume = true; go('shop'); };
@@ -1201,7 +1201,7 @@ async function watchView(m) {
 }
 // pick any match in a group / league to watch (no scores shown, so no spoilers)
 function matchPicker(title, list) {
-  const d = document.createElement('div'); d.className = 'modal';
+  const d = document.createElement('div'); d.className = 'modal'; springClose(d);
   d.innerHTML = `<div class="sh"><h3 class="H">👀 ${esc(title)}</h3><p>Pick a match to watch on the pitch.</p><div class="mpick">${list.map(([lbl, m], i) => `<button data-wm="${i}"><small>${esc(lbl)}</small>${badge(m.a, 18)}<b>${esc(short(m.a.name))}</b><i>v</i><b>${esc(short(m.b.name))}</b>${badge(m.b, 18)}</button>`).join('')}</div><button class="btn dk sm" id="cl">Close</button></div>`;
   document.body.appendChild(d); WATCHING = true; setSpeed(); // tournament slows while you choose
   const shut = () => { d.remove(); if (!document.querySelector('.wv')) { WATCHING = false; setSpeed(); } };
@@ -1719,10 +1719,15 @@ async function certScreen() {
 }
 
 /* ================= SHOP ================= */
+// pop-ups close with a quick springy drop instead of vanishing
+function springClose(d) {
+  d.remove = () => { if (d._c) return; d._c = 1; d.classList.add('out'); setTimeout(() => Element.prototype.remove.call(d), 230); };
+  d.addEventListener('click', e => { if (e.target === d && !d.dataset.lock) d.remove(); });
+}
 function shop() {
   app.innerHTML = `${topbar('home')}<div class="shop">
   <h2 class="H" style="font-size:32px;margin:0 0 4px;text-align:center">Get <span class="yl">Bambam Tokens</span></h2><button class="howtok" data-tokinfo2 style="margin:0 auto 4px">How do Bambam Tokens work?</button>${ONLINE() ? '<button class="howtok" data-acct style="margin:0 auto 14px">Your save code (use on another phone)</button>' : ''}
-  ${PAY.packs.map(p => `<button class="pk ${p.mid ? 'mid' : ''}" data-pk="${p.id}">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}<span class="cn H">${coin}${p.credits.toLocaleString()}</span><span class="d">About ${Math.floor(p.credits / PRICE_TEAM)} sims</span><span class="pz">${p.price}</span></button>`).join('')}
+  ${PAY.packs.map((p, i) => `<button style="--i:${i}" class="pk ${p.mid ? 'mid' : ''}" data-pk="${p.id}">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}<span class="cn H">${coin}${p.credits.toLocaleString()}</span><span class="d">About ${Math.floor(p.credits / PRICE_TEAM)} sims</span><span class="pz">${p.price}</span></button>`).join('')}
   <div class="sup"><img src="${IMG.dface}" alt=""><p><b>A lot of time goes into this.</b> Your support keeps it interactive for everyone. Thank you ❤️</p></div>
   ${ONLINE() ? '' : '<p class="note" style="color:var(--yel)">Test mode: payments aren\'t switched on yet, so packs are added free.</p>'}
   <h3 class="h3" style="margin-top:20px">What Bambam Tokens buy</h3>
@@ -1747,7 +1752,7 @@ function loadPayPal() {
   return ppLoad || (ppLoad = new Promise((ok, no) => { const s = document.createElement('script'); s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(PAY.paypal)}&currency=AUD&intent=capture&components=buttons&enable-funding=card`; s.onload = ok; s.onerror = () => { ppLoad = null; no(); }; document.head.appendChild(s); }));
 }
 function paypalCheckout(p) {
-  const d = document.createElement('div'); d.className = 'modal';
+  const d = document.createElement('div'); d.className = 'modal'; springClose(d); d.dataset.lock = '1';
   d.innerHTML = `<div class="sh"><h3 class="H">${coin} ${p.credits.toLocaleString()} Bambam Tokens</h3><p>${p.price}. Pay by card or PayPal. Tokens are added straight away.</p><div id="ppb" style="background:#fff;border-radius:12px;padding:12px;min-height:60px"><p style="color:#111;margin:0">Loading secure checkout…</p></div><div style="height:10px"></div><button class="btn dk sm" id="cl">Cancel</button></div>`;
   document.body.appendChild(d);
   d.querySelector('#cl').onclick = () => d.remove();
