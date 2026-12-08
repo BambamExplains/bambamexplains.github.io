@@ -121,5 +121,6 @@ document.getElementById("top").onclick=()=>{res.innerHTML=`<div class="club">The
 document.getElementById("ko").onclick=()=>{const seen=new Set();res.innerHTML=`<div class="club">The knockouts</div>`+["PO","R16","QF","SF","F"].map(r=>`<h3>${RD[r]}</h3>`+K.filter(k=>k[0]===r).map(k=>{const w=tieWinner(k),[rd,a,b,legs,how,p]=k;let ga=0,gb=0;legs.forEach(l=>{ga+=l[0];gb+=l[1]});let ex=how==1?" aet":how==2?` (${p[0]}–${p[1]} pens)`:"";return `<div class="row"><div class="vs"><span class="${w===a?'w':''}">${esc(T[a][0])}</span> v <span class="${w===b?'w':''}">${esc(T[b][0])}</span></div><div class="sc">${ga}–${gb}${ex}</div></div>`}).join("")).join("")};
 const h=decodeURIComponent(location.hash.slice(1));if(h){const f=find(h);if(f.length)show(f[0])}
 </script>
+<script src="/sim-cta.js" defer></script>
 </body>
 </html>
