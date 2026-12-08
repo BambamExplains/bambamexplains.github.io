@@ -408,7 +408,7 @@ function modeDeco(k) {
 }
 
 /* ================= SCREENS ================= */
-function go(s) { document.querySelectorAll('.fol').forEach(e => e.remove()); clearTips(); SKIP = true; hideBam(); ambient(false); if (GATE) GATE('next'); window.scrollTo(0, 0); ({ home: () => build(), build, shop, request, dream, cert: certScreen })[s](); }
+function go(s) { hbStop(); document.querySelectorAll('.fol').forEach(e => e.remove()); clearTips(); SKIP = true; hideBam(); ambient(false); if (GATE) GATE('next'); window.scrollTo(0, 0); ({ home: () => build(), build, shop, request, dream, cert: certScreen })[s](); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
 
 
@@ -871,6 +871,26 @@ async function cheerRec(vol = .5) {
   try { const i = Math.random() * CHEER_URIS.length | 0; if (!CHB[i]) CHB[i] = await c.decodeAudioData(await (await fetch(CHEER_URIS[i])).arrayBuffer());
     const s = c.createBufferSource(), g = c.createGain(); s.buffer = CHB[i]; s.playbackRate.value = .95 + Math.random() * .1; g.gain.value = vol; s.connect(g); g.connect(c.destination); s.start(); } catch (e) {}
 }
+// crowd sigh for bad news (generated once, stored with the app)
+let SIGHB = null;
+async function sighRec(vol = .5) {
+  if (!SND.on || typeof SIGH_URI === 'undefined') return; const c = ac(); if (!c) return;
+  try { if (!SIGHB) SIGHB = await c.decodeAudioData(await (await fetch(SIGH_URI)).arrayBuffer()); const s = c.createBufferSource(), g = c.createGain(); s.buffer = SIGHB; g.gain.value = vol; s.connect(g); g.connect(c.destination); s.start(); } catch (e) {}
+}
+// faint heartbeat while your team plays: faster and louder as the match goes on
+const HB = { on: false, x: 0, t: null };
+function hbBeat() {
+  if (!HB.on) return; const c = ac();
+  if (c && SND.on && !SKIP) { const now = c.currentTime, v = .06 + .26 * HB.x;
+    [0, .16].forEach((o, k) => { const os = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 140;
+      os.type = 'sine'; os.frequency.setValueAtTime(k ? 52 : 60, now + o); os.frequency.exponentialRampToValueAtTime(34, now + o + .13);
+      g.gain.setValueAtTime(.0001, now + o); g.gain.exponentialRampToValueAtTime(v * (k ? .7 : 1), now + o + .012); g.gain.exponentialRampToValueAtTime(.0001, now + o + .17);
+      os.connect(f); f.connect(g); g.connect(c.destination); os.start(now + o); os.stop(now + o + .2); }); }
+  HB.t = setTimeout(hbBeat, 60000 / (60 + 55 * HB.x));
+}
+function hbStart(x = 0) { HB.x = x; if (HB.on) return; HB.on = true; hbBeat(); }
+function hbSet(x) { HB.x = Math.max(0, Math.min(1, x)); }
+function hbStop() { HB.on = false; clearTimeout(HB.t); }
 // faint real stadium crowd bed (CC0 recording, FlatHill on freesound) under the whole reveal
 const AMB_LVL = .07;
 async function ambBuf(c) { if (SND.ab) return SND.ab; const r = await fetch(AMB_URI); SND.ab = await c.decodeAudioData(await r.arrayBuffer()); return SND.ab; }
@@ -895,6 +915,7 @@ const NEXTR = { 'Round of 64': 'the Round of 32', 'Round of 32': 'the Round of 1
 function milestone(t, title, sub, good) { if (SKIP) return Promise.resolve(); MQ = MQ.then(() => showMile(t, title, sub, good)); return MQ; }
 async function showMile(t, title, sub, good) {
   if (SKIP) return;
+  hbStop(); good ? cheerRec(.6) : sighRec(.65);
   const e = document.createElement('div'); e.className = 'mile ' + (good ? 'gd' : 'bd');
   e.innerHTML = `<div class="mc2">${good ? '<canvas></canvas>' : ''}<div class="mb">${badge(t, 84)}</div><div class="mt H">${esc(title)}</div><div class="ms2">${esc(sub || '')}</div></div>`;
   document.body.appendChild(e); requestAnimationFrame(() => e.classList.add('on'));
@@ -1011,9 +1032,9 @@ async function watchView(m) {
   d.innerHTML = `<div class="wvb"><div class="wvh"><span class="wt"><span class="wtn"><i class="kit" id="ka"></i>${badge(m.a, 24)}<b>${esc(short(m.a.name))}</b></span><ul class="wev" id="ea"></ul></span><span class="wsc H"><span id="wa">0</span><i>-</i><span id="wb">0</span></span><span class="wt r"><span class="wtn"><b>${esc(short(m.b.name))}</b>${badge(m.b, 24)}<i class="kit" id="kb"></i></span><ul class="wev" id="eb"></ul></span></div>
   <div class="wclk"><span id="wclk">0'</span></div><canvas id="wcv"></canvas><div class="wfd" id="wfd">Kick-off</div>
   <button class="btn" id="wx">Back to the tournament ⏩</button><p class="wnote">Everything else is slowed down while you watch</p></div>`;
-  document.body.appendChild(d); WATCHING = true; setSpeed(); setFM(FM); ambient(true);
+  document.body.appendChild(d); WATCHING = true; setSpeed(); setFM(FM); ambient(true); const mineW = isF(m.a) || isF(m.b); if (mineW) hbStart(0);
   let open = true, raf, doneR; const closedP = new Promise(r => doneR = r);
-  const close = () => { if (!open) return; open = false; setTimeout(doneR, 50); cancelAnimationFrame(raf); if (m.live) m.live.jump(done ? end : clock); WATCHING = false; setSpeed(); d.remove(); setFM(FM); };
+  const close = () => { if (!open) return; open = false; setTimeout(doneR, 50); cancelAnimationFrame(raf); if (m.live) m.live.jump(done ? end : clock); else if (mineW) hbStop(); WATCHING = false; setSpeed(); d.remove(); setFM(FM); };
   d.querySelector('#wx').onclick = close;
   const port = innerWidth < innerHeight && innerWidth < 700, cv = d.querySelector('#wcv'), x = cv.getContext('2d');
   const W = port ? 620 : 1000, H = port ? 960 : 620; cv.width = W; cv.height = H; if (port) cv.classList.add('port');
@@ -1105,7 +1126,7 @@ async function watchView(m) {
     goalSound(t ? 'b' : 'a', m); cheerRec(isF(s) ? .6 : .42); mode = 'goal'; later(1.9, () => { mode = 'play'; kickoff(1 - t); });
   }
   function fullTime() {
-    done = true; whistle(3); d.querySelector('#wa').textContent = m.ga; d.querySelector('#wb').textContent = m.gb; const f = d.querySelector('#wfd'); f.classList.add('ft');
+    done = true; whistle(3); if (mineW) { hbStop(); m.w && isF(m.w) ? cheerRec(.6) : m.w ? sighRec(.6) : 0; } d.querySelector('#wa').textContent = m.ga; d.querySelector('#wb').textContent = m.gb; const f = d.querySelector('#wfd'); f.classList.add('ft');
     const w = m.w, me = FOL ? TEAMS[FOL] : null;
     feed(m.pens ? `${short(w.name)} win ${Math.max(m.pens.sa, m.pens.sb)}-${Math.min(m.pens.sa, m.pens.sb)} on penalties` : !w ? 'Full time: honours even' : me && (m.a === me || m.b === me) ? `Full time: ${w === me ? 'WIN' : 'LOSS'} for ${short(me.name)}` : `Full time: ${short(w.name)} win`);
     if (m.pens) d.querySelector('#wclk').textContent = 'PENS'; crowd(.6, 3);
@@ -1154,7 +1175,7 @@ async function watchView(m) {
   function frame(now) {
     if (!open) return; const rdt = Math.min(.25, (now - last) / 1000), dt = Math.min(.05, rdt); last = now;
     if (!done && mode === 'play') {
-      clock = Math.min(half ? end : 45, clock + rdt * end / secs);
+      clock = Math.min(half ? end : 45, clock + rdt * end / secs); if (mineW) hbSet(clock / end + (Math.abs(sc[0] - sc[1]) <= 1 ? .15 : 0));
       d.querySelector('#wclk').textContent = Math.floor(clock) + "'" + (clock > 90 ? ' ET' : '');
       reds.forEach(r => { if (!r.done && clock >= r.m) { r.done = true; const w = pickPlayer(r.t ? m.b : m.a, 'card') || NM[r.t] + ' player'; logEv(r.t, '🟥', w); feed(`RED CARD! ${w} is sent off`); groan(.5); } });
       if (!half && clock >= 45 && ball.own && !setp) { half = true; mode = 'ht'; tm = []; feed('Half-time'); whistle(2); later(1.6, () => { mode = 'play'; kickoff(1); }); }
@@ -1225,7 +1246,7 @@ async function reveal(res) {
   new MutationObserver(() => requestAnimationFrame(() => fitStage(stage))).observe(stage, { childList: true });
   app.querySelector('#spd').onclick = e => { BASESPEED = BASESPEED === 1 ? 2.5 : 1; setSpeed(); e.target.textContent = BASESPEED === 1 ? '2x' : '1x'; };
   app.querySelector('#wch').onclick = () => FM && watchView(FM);
-  app.querySelector('#skp').onclick = () => { SKIP = true; if (GATE) GATE('next'); };
+  app.querySelector('#skp').onclick = () => { hbStop(); SKIP = true; if (GATE) GATE('next'); };
   app.querySelector('#snd').onclick = e => { SND.on = !SND.on; store.set('snd', SND.on); e.target.textContent = SND.on ? '🔊' : '🔇'; ambient(SND.on); };
   const token = res.no; ambient(true);
   const kos = res.phases.filter(q => (q.type === 'ko' && !q.third) || q.type === 'final');
@@ -1346,10 +1367,11 @@ async function animMatch(el, m, dur, hold) {
   const end = m.et ? 120 : 90; let a = 0, b = 0, t0 = gnow();
   bar.style.transition = 'none';
   m.live = { get min() { return Math.min(end, (gnow() - t0) / (dur * PACE) * end); }, jump(x) { t0 = gnow() - Math.min(end, x) / end * dur * PACE; } };
+  const mine = isF(m.a) || isF(m.b); if (mine) hbStart(0);
   await new Promise(done => {
     const step = now => {
       if (SKIP) return done();
-      const min = Math.min(end, (gnow() - t0) / (dur * PACE) * end);
+      const min = Math.min(end, (gnow() - t0) / (dur * PACE) * end); if (mine) hbSet(min / end + (Math.abs(a - b) <= 1 ? .15 : 0));
       bar.style.width = (min / end * 100) + '%';
       for (const g of m.goals) if (g.m <= min && !g.d) { g.d = 1; goalSound(g.s, m); if (g.s === 'a') { a++; sa.textContent = a; sa.classList.remove('bump'); void sa.offsetWidth; sa.classList.add('bump'); } else { b++; sb.textContent = b; sb.classList.remove('bump'); void sb.offsetWidth; sb.classList.add('bump'); } }
       ft.textContent = min >= end ? '' : min > 90 ? 'EXTRA TIME' : '';
@@ -1357,7 +1379,7 @@ async function animMatch(el, m, dur, hold) {
     };
     requestAnimationFrame(step);
   });
-  m.goals.forEach(g => g.d = 0); m.live = null;
+  m.goals.forEach(g => g.d = 0); m.live = null; if (mine && !(hold && m.pens)) hbStop(); else if (mine) hbSet(1);
   sa.textContent = m.ga; sb.textContent = m.gb; bar.style.width = '100%';
   if (hold && m.pens) { ft.textContent = 'PENALTIES…'; const sh = document.createElement('div'); el.appendChild(sh); await penScene(sh, m, true); }
   ft.textContent = m.pens ? `${m.pens.sa}-${m.pens.sb} ON PENS` : m.et ? 'AFTER EXTRA TIME' : 'FULL TIME';
@@ -1420,11 +1442,11 @@ async function showFinal(p, stage, res) {
   const end = m.et ? 120 : 90, msPer = 150;
   let a = 0, b = 0, sayHT = comm, sayLate = comm;
   const evs = [...m.goals.map(g => ({ ...g, k: 'g' })), ...(m.ev || []).map(e => ({ ...e, k: e.t }))].sort((x, y) => x.m - y.m);
-  let ei = 0, curMin = 0, fastTo = 0;
+  let ei = 0, curMin = 0, fastTo = 0; const mineF = isF(m.a) || isF(m.b); if (mineF) hbStart(0);
   m.live = { get min() { return curMin; }, jump(x) { fastTo = Math.max(fastTo, Math.floor(x)); } };
   const W2 = ms => curMin < fastTo ? null : wait(ms);
   for (let min = 1; min <= end; min++) {
-    curMin = min;
+    curMin = min; if (mineF) hbSet(min / end + (Math.abs(a - b) <= 1 ? .15 : 0));
     if (SKIP) break;
     clk.textContent = min + "'"; bar.style.width = (min / end * 100) + '%';
     if (min === 91) { clk.classList.add('et'); if (comm) say(COMM.et, 'r'); else say('Extra time', 'r'); await W2(900); }
@@ -1447,9 +1469,10 @@ async function showFinal(p, stage, res) {
   fa.textContent = m.ga; fb.textContent = m.gb; clk.textContent = m.et ? "120'" : "90'"; bar.style.width = '100%';
   if (m.et || !m.pens) {} 
   if (!m.pens) whistle(3); else whistle(2);
+  if (mineF && !m.pens) { hbStop(); isF(m.w) ? cheerRec(.7) : sighRec(.7); } else if (mineF) hbSet(1);
   if (m.pens) {
     clk.textContent = 'PENS'; if (res.mode !== 'quick') bam('deep', pick(BAM_LINES.pens)(), 2200); say(comm ? COMM.pens : 'Penalty shootout', 'r');
-    await wait(900); await penScene(stage.querySelector('#pens'), m, false);
+    await wait(900); await penScene(stage.querySelector('#pens'), m, false); if (mineF) isF(m.w) ? cheerRec(.7) : sighRec(.7);
     say(`${m.w.name} win ${Math.max(m.pens.sa, m.pens.sb)}-${Math.min(m.pens.sa, m.pens.sb)} on penalties`, 'g');
   } else { clk.textContent = 'FULL TIME'; }
   crowd(.8, 3.6);
@@ -1465,7 +1488,8 @@ function goalFX() {
 
 
 /* ---------- penalty shootout scene: kick by kick ---------- */
-async function penScene(host, m, compact) {
+async function penScene(host, m, compact) { const r = await penScene0(host, m, compact); if (isF(m.a) || isF(m.b)) hbStop(); return r; }
+async function penScene0(host, m, compact) {
   const taker = (t, i) => t.dream ? (() => { const ids = D.slots.filter(x => x != null).sort((x, y) => PL[y].r - PL[x].r); return surname(PL[ids[i % ids.length]].n); })() : short(t.name);
   host.className = 'so' + (compact ? ' cp' : '');
   host.innerHTML = `<div class="so-h H">Penalty shootout</div>
