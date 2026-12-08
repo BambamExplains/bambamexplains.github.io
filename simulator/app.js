@@ -99,7 +99,7 @@ function dreamBadge() {
 function mosaic() {
   const fl = ['br', 'gb-eng', 'ar', 'fr', 'es', 'de', 'pt', 'it', 'nl', 'jp', 'us', 'mx', 'be', 'hr', 'ma', 'sn', 'kr', 'au', 'co', 'uy'];
   const items = []; let ci = 0, fi = 0;
-  for (let k = 0; k < 40; k++) items.push(k % 2 ? `<img class="mb" src="${IMG.clubs[ci++ % IMG.clubs.length]}" alt="">` : `<img class="mf" src="${FLAG(fl[fi++ % fl.length])}" alt="">`);
+  for (let k = 0; k < 110; k++) items.push(k % 2 ? `<img class="mb" src="${IMG.clubs[ci++ % IMG.clubs.length]}" alt="">` : `<img class="mf" src="${FLAG(fl[fi++ % fl.length])}" alt="">`);
   return `<span class="mosw" aria-hidden="true"><span class="mosg">${items.join('')}${items.join('')}</span></span>`;
 }
 function badge(t, s = 22) {
