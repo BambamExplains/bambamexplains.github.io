@@ -461,7 +461,7 @@ function benchHTML() {
   if (!b.length) return '';
   return `<div class="bench"><div class="lbl2">Your subs bench · ${b.length} owned · tap to bring on</div><div class="bscroll">${b.map(p => `<button class="bp" data-bench="${p.i}"><b>${p.r}</b><span>${esc(surname(p.n))}</span><em>${p.pos}</em></button>`).join('')}</div></div>`;
 }
-function dream() {
+function dream(live) {
   if (!D.star) return starPick();
   const FORM = formPos(D.form), rowsN = formRows(D.form);
   let k = 0; const rows = rowsN.map(n => { const r = []; for (let x = 0; x < n; x++) r.push(k++); return r; }).reverse();
@@ -477,7 +477,7 @@ function dream() {
     listHTML = `${owned.length ? `<div class="lbl2">Your players</div><div class="list">${owned.map(prow).join('')}</div>` : ''}<div class="lbl2">Suggested</div><div class="list">${stars.map(prow).join('')}</div><div class="lbl2">Bargains</div><div class="list">${bargains.map(prow).join('')}</div>`;
   }
   const full = D.slots.every(x => x != null), avg = dreamAvg(), n = D.slots.filter(x => x != null).length;
-  app.innerHTML = `<div class="top"><button class="back" data-go="home">‹ Back</button><button class="pill" data-go="shop">${coin}<span class="cr">${S.credits}</span><span class="plus">+</span></button></div>
+  const html = `<div class="top"><button class="back" data-go="home">‹ Back</button><button class="pill" data-go="shop">${coin}<span class="cr">${S.credits}</span><span class="plus">+</span></button></div>
   <div class="scr"><div class="sh2"><small>Build your club</small><h1 class="H">Your <span>XI</span></h1><p>Search any of ${PL.length.toLocaleString()} real players. Nothing is charged until you press Simulate.</p></div>
   <input class="inp" id="dn" maxlength="28" placeholder="Name your club, e.g. Bambam FC" value="${esc(D.name)}">
   <div class="forms">${Object.keys(FORMS).map(f => `<button data-form="${f}" class="${D.form === f ? 'on' : ''}">${f}</button>`).join('')}</div>
@@ -487,6 +487,7 @@ function dream() {
   <input class="search big" id="dq" placeholder="Search a player, club or country" value="${esc(dq)}" autocomplete="off">
   ${listHTML}</div></div>
   <div class="go"><button class="btn" id="usedream" ${full ? '' : 'disabled'}>${full ? `Play as ${esc((D.name || 'My Dream XI').trim())}` : `Pick ${11 - n} more player${11 - n === 1 ? '' : 's'}`}</button></div><div style="height:90px"></div>`;
+  if (live) swapAfter('#dq', html); else app.innerHTML = html;
   const re = (keep = true) => { const y = window.scrollY; dream(); window.scrollTo(0, y); };
   const dn = app.querySelector('#dn'); dn.oninput = () => { D.name = dn.value; saveD(); const u = app.querySelector('#usedream'); if (u && !u.disabled) u.textContent = `Play as ${(D.name || 'My Dream XI').trim()}`; };
   app.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => { dSlot = +b.dataset.slot; dq = ''; re(false); setTimeout(() => app.querySelector('#dq').scrollIntoView({ behavior: 'smooth', block: 'center' }), 30); });
@@ -496,7 +497,7 @@ function dream() {
     D.form = nf; D.slots = ns; saveD(); dreamReg(); const nx = ns.findIndex(x => x == null); dSlot = nx >= 0 ? nx : 0; re(false);
     if (pool.length) toast(`${pool.length} player${pool.length > 1 ? 's' : ''} moved to your bench`);
   });
-  const qi = app.querySelector('#dq'); qi.oninput = () => { dq = qi.value; const p = qi.selectionStart; re(false); const n2 = app.querySelector('#dq'); n2.focus(); n2.setSelectionRange(p, p); };
+  const qi = app.querySelector('#dq'); qi.oninput = () => { dq = qi.value; dream(true); };
   const place = i => { const k = D.slots.indexOf(i); if (k >= 0) D.slots[k] = null; D.slots[dSlot] = i; saveD(); const nx = D.slots.findIndex(x => x == null); if (nx >= 0) dSlot = nx; dq = ''; dreamReg(); re(false); };
   app.querySelectorAll('[data-bench]').forEach(b => b.onclick = () => {
     const p = PL[+b.dataset.bench];
@@ -611,7 +612,14 @@ function stepTips() {
   if (st === 'mode') tip('mode', '.mlist', FREE1() ? 'Pick any tournament. <b>Your first one is free</b>. After that each costs Bambam Tokens.' : 'Pick a tournament. The price in tokens is on the right.');
   if (st === 'ready') { tip('coins', '.pill', 'These are your <b>Bambam Tokens</b>. They only come off when you press Simulate. Tap here to top up any time.'); tip('extras', '[data-opts]', 'Optional extras: Chaos mode, the real odds, or boost a team.'); }
 }
-function build() {
+// typing in a search box only swaps the results under it (no full-page redraw)
+function swapAfter(sel, html) {
+  const tmp = document.createElement('div'); tmp.innerHTML = html; const nq = tmp.querySelector(sel), oq = app.querySelector(sel);
+  if (!nq || !oq || nq.parentNode.className !== oq.parentNode.className) { app.innerHTML = html; return; }
+  let n = oq.nextSibling; while (n) { const x = n.nextSibling; n.remove(); n = x; }
+  const add = []; let m = nq.nextSibling; while (m) { add.push(m); m = m.nextSibling; } add.forEach(e => oq.parentNode.appendChild(e));
+}
+function build(live) {
   const f = S.follow, ft = f && f !== 'none' ? TEAMS[f] : null, m = S.mode ? MODES[S.mode] : null;
   let h = '';
   const step = S.step;
@@ -684,6 +692,7 @@ function build() {
       ${S.optsOpen ? `<div style="margin-top:10px">${EXTRAS.map(x => `<button class="ex ${S.opts[x.k] ? 'on' : ''}" data-ex="${x.k}"><span class="tg"></span><span class="tx"><b>${x.t}${x.c ? ` <span class="yl">+${x.c} ${coin}</span>` : ''}</b><span>${x.s}</span></span></button>${x.k === 'boost' && S.opts.boost ? `<select class="boostsel" id="bs"><option value="">Choose the team to boost…</option>${S.picked.map(i => `<option value="${esc(i)}" ${S.boost === i ? 'selected' : ''}>${esc(TEAMS[i].name)}</option>`).join('')}</select>` : ''}`).join('')}</div>` : ''}`,
       { foot: `<div class="go"><button class="btn" id="sim" ${ready ? '' : 'disabled'}>${tc === 0 ? 'Simulate · FREE 🎁' : `Simulate · ${tc} ${coin}`}</button><div class="hint">${!ready ? 'Choose a team to boost, or turn Boost off' : S.picked.includes('d:dream') && dreamUnpaid() ? `${simPrice(S.mode, S.size) || 'Free'} for the sim + ${dreamUnpaid()} for new signings · you have ${S.credits}` : FREE1() ? 'Your first sim is free · tokens come off from the next one' : `Tokens come off when you press Simulate · you have ${S.credits}`}</div></div><div style="height:100px"></div>` });
   }
+  if (live) { swapAfter('#q', h); bind(); return; }
   app.innerHTML = h;
   firstVisit = false;
   bind(); clearTips(); stepTips();
@@ -692,7 +701,7 @@ function bind() {
   const $ = s => app.querySelector(s), $$ = s => app.querySelectorAll(s);
   const re = (keep = true) => { const y = window.scrollY, l = $('.list'), ls = l ? l.scrollTop : 0; build(); window.scrollTo(0, y); const n = app.querySelector('.list'); if (n && keep) n.scrollTop = ls; };
   const bk = $('#bk'); if (bk) bk.onclick = back;
-  const qi = $('#q'); if (qi) qi.oninput = () => { S.q = qi.value; const p = qi.selectionStart; re(false); const n = app.querySelector('#q'); if (n) { n.focus(); n.setSelectionRange(p, p); } };
+  const qi = $('#q'); if (qi) qi.oninput = () => { S.q = qi.value; build(true); };
   $$('[data-tab]').forEach(b => b.onclick = () => { S.tab = b.dataset.tab; re(false); });
   const fitField = n => { const keep = S.picked.slice(0, n); const pool = S.picked.length ? (TEAMS[S.picked[0]].kind === 'club' ? CLUB_IDS : NAT_IDS) : KIND(S.follow) === 'club' ? CLUB_IDS : NAT_IDS; for (const i of pool) { if (keep.length >= n) break; if (!keep.includes(i)) keep.push(i); } if (S.follow && S.follow !== 'none' && !keep.includes(S.follow)) keep[n - 1] = S.follow; S.picked = keep; };
   const snap = n => { const ns = CFMT[S.cfg.fmt].ns; const ok = ns.filter(x => x <= n); return ok.length ? ok[ok.length - 1] : ns[0]; };
