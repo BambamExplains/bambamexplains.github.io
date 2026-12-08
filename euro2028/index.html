@@ -78,6 +78,7 @@ footer a{color:var(--yel)}
 .mres .sc{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ttl{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:1px;font-weight:800;margin:16px 0 4px}
 .gg{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:620px){.gg{grid-template-columns:1fr 1fr}}
+.tabbtn{display:block;background:var(--card2);color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:11px 14px;margin:8px 0;font-size:14.5px}.tabbtn:hover{background:#264690}
 </style>
 </head>
 <body>
@@ -90,7 +91,7 @@ footer a{color:var(--yel)}
 <div class="tabs"><button id="t1" class="on">Your country</button><button id="t2">Win odds</button><button id="t3">The video's tournament</button></div>
 <div class="res" id="res"></div>
 <a class="ad" id="ad" hidden href="https://play.google.com/store/apps/details?id=app.unhooked&amp;referrer=utm_source%3Dbambam_site%26utm_campaign%3Deuro2028" target="_blank" rel="noopener sponsored" data-goatcounter-click="unhooked-ad" data-goatcounter-title="Unhooked ad (euro 2028)"><img src="unhooked_ad.png" width="1200" height="440" alt="You lose 40 days a year to doom scrolling. Unhooked: control your scroll. Get it on Android."></a>
-<div class="more"><h3>More Bambam simulations</h3><div class="mv" id="mv"></div></div>
+<div class="more"><h3 id="mvh">More Bambam simulations</h3><div id="also"></div><div class="mv" id="mv"></div></div>
 <footer>
 <a class="sub-btn" href="https://www.youtube.com/@bambamexplains?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="subscribe-button">&#9654; Subscribe</a><br>
 <span class="soc"><a href="https://www.youtube.com/@bambamexplains" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/BambamExplains" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/bambamexplains" target="_blank" rel="noopener">Instagram</a></span><br>
@@ -100,10 +101,25 @@ Made by Bambam Explains &middot; Team strength: World Football Elo Ratings (elor
 <script>
 const VIDEO_ID="VIDEO_ID"; // set at upload
 const VIDEO_URL=VIDEO_ID==="VIDEO_ID"?"https://www.youtube.com/@bambamexplains":"https://www.youtube.com/watch?v="+VIDEO_ID;
-const MV=[["8JoqgW6lx34","We Simulated Euro 2028 20,000 Times"],["HQVX8yJLBqQ","We Simulated the 2030 World Cup"],["8LPKx5SnDMM","What If Every Country Was in the World Cup?"],["pkrpRkPZQuQ","4,096 Clubs. One Knockout. Who Wins?"]];
+// Video list: titles are loaded live from YouTube, so they always match the current title (A/B tests change them)
+const MV=[["8JoqgW6lx34","We Simulated Euro 2028 20,000 Times. Here's Who Wins"],["8LPKx5SnDMM","What If Every Country Was in the World Cup? We Simulated It"],["HQVX8yJLBqQ","We Simulated the 2030 World Cup 20,000 Times. Here's Who Wins"],["TtiUK9gZ10g","What If Every World Cup Winner Was Banned From the World Cup?"],["BvINHwFqI3I","Who Wins the World Cup If Everyone Plays for the Country They Were Born In?"],["wqo_PasQi2Q","What If Every Continent Sent ONE Team to the World Cup?"],["dR3kV583VwY","We Simulated Every World Cup Until 2050. Here's Who Wins"],["pkrpRkPZQuQ","4,096 Clubs. One Knockout. Who Wins? (Find Your Club)"]];
+const TEAMVID={"Israel":["scUvZ8xiLMI","Israel Qualified for the World Cup Without Playing a Single Match"]};
+const WCL={"Austria":1,"Belgium":1,"Bosnia and Herzegovina":1,"Croatia":1,"Czechia":1,"England":1,"France":1,"Germany":1,"Netherlands":1,"Norway":1,"Portugal":1,"Scotland":1,"Spain":1,"Sweden":1,"Switzerland":1,"Türkiye":"Turkey"};
 const $=id=>document.getElementById(id);
 $("vlink").href=VIDEO_URL;
-$("mv").innerHTML=MV.map(v=>`<a href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg"><span>${v[1]}</span></a>`).join("");
+const TT={};
+function card(v){return `<a href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener" data-goatcounter-click="mv-${v[0]}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg"><span data-vid="${v[0]}">${TT[v[0]]||v[1]}</span></a>`}
+function renderMV(t){
+  const list=(t&&TEAMVID[t.n]?[TEAMVID[t.n]]:[]).concat(MV).slice(0,8);
+  $("mvh").textContent=t?`Find ${t.n} in our other simulations`:"More Bambam simulations";
+  let also="";
+  if(t){also=`<div class="card" style="text-align:center"><p class="note" style="margin:0 0 10px">${t.n} in our other interactive results pages:</p>
+   <a class="tabbtn" href="../worldcup/#${encodeURIComponent(t.n)}" target="_blank" rel="noopener">211-team World Cup: how far did ${t.n} get?</a>
+   ${WCL[t.n]?`<a class="tabbtn" href="../world-cup-league/#${encodeURIComponent(WCL[t.n]===1?t.n:WCL[t.n])}" target="_blank" rel="noopener">World Cup as a league: where do ${t.n} finish?</a>`:""}</div>`}
+  $("also").innerHTML=also;
+  $("mv").innerHTML=list.map(card).join("");
+  list.forEach(v=>{if(TT[v[0]])return;fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/watch?v="+v[0])).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.title)return;TT[v[0]]=d.title;document.querySelectorAll(`[data-vid="${v[0]}"]`).forEach(e=>e.textContent=d.title)}).catch(()=>{})})}
+renderMV(null);
 // Unhooked is Android-only: show the ad to Android visitors only
 const ANDROID=/Android/i.test(navigator.userAgent||"");if(ANDROID)$("ad").hidden=false;
 function placeAd(){if(!ANDROID)return;const g=document.querySelector("#res .grid");const c=document.querySelector("#res .card");if(g)g.after($("ad"));else if(c)c.before($("ad"))}
@@ -142,7 +158,7 @@ function koLine(l,t){const [tag,a,b,ga,gb,how,w]=l;const me=t&&(a===t||b===t);co
   return `<div class="mres"${me?' style="background:#24407f"':""}><span>${RND[tag]||tag}: ${fn(a)} v ${fn(b)}</span><span class="sc ${t?(w===t?"won":me?"lost":""):""}">${ga}-${gb}${ex}</span></div>`}
 function poLine(l,t){const [tag,a,b,ga,gb,how,w]=l;const ex=how==="aet"?" (aet)":how.startsWith("pens")?` (${w} on pens)`:"";return `<div class="mres"><span>${tag==="POF"?"Play-off final":"Play-off semi"}: ${fn(a)} v ${fn(b)}</span><span class="sc ${t?(w===t?"won":"lost"):""}">${ga}-${gb}${ex}</span></div>`}
 function nlLine(l,t){const [tag,a,b,g1,g2,ta,tb,how,w]=l;return `<div class="mres"><span>Nations League QF: ${fn(a)} v ${fn(b)} <small style="color:var(--mut)">(legs ${g1[0]}-${g1[1]} and ${g2[1]}-${g2[0]})</small></span><span class="sc ${w===t?"won":"lost"}">${ta}-${tb} agg</span></div>`}
-function show(t){cur=t;if(mode!==1)return;
+function show(t){cur=t;renderMV(t);if(mode!==1)return;
   if(!t){$("res").innerHTML=`<div class="card"><p class="big">Pick a country to see its <b>Euro 2028 odds</b> from 20,000 runs, and how it did in the run from the video.</p><p class="note">Or tap <b>Win odds</b> for all 54, or <b>The video's tournament</b> for every result.</p></div>`;placeAd();return}
   const st=t.stage,inT=st!=="out";
   let h=`<div class="card"><div class="club">${flag(t.f,"fl big")}${t.n}</div>
