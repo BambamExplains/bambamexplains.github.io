@@ -487,7 +487,7 @@ function dream(live) {
   <input class="search big" id="dq" placeholder="Search a player, club or country" value="${esc(dq)}" autocomplete="off">
   ${listHTML}</div></div>
   <div class="go"><button class="btn" id="usedream" ${full ? '' : 'disabled'}>${full ? `Play as ${esc((D.name || 'My Dream XI').trim())}` : `Pick ${11 - n} more player${11 - n === 1 ? '' : 's'}`}</button></div><div style="height:90px"></div>`;
-  if (live) swapAfter('#dq', html); else app.innerHTML = html;
+  paint(html, 'dream');
   const re = (keep = true) => { const y = window.scrollY; dream(); window.scrollTo(0, y); };
   const dn = app.querySelector('#dn'); dn.oninput = () => { D.name = dn.value; saveD(); const u = app.querySelector('#usedream'); if (u && !u.disabled) u.textContent = `Play as ${(D.name || 'My Dream XI').trim()}`; };
   app.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => { dSlot = +b.dataset.slot; dq = ''; re(false); setTimeout(() => app.querySelector('#dq').scrollIntoView({ behavior: 'smooth', block: 'center' }), 30); });
@@ -612,6 +612,31 @@ function stepTips() {
   if (st === 'mode') tip('mode', '.mlist', FREE1() ? 'Pick any tournament. <b>Your first one is free</b>. After that each costs Bambam Tokens.' : 'Pick a tournament. The price in tokens is on the right.');
   if (st === 'ready') { tip('coins', '.pill', 'These are your <b>Bambam Tokens</b>. They only come off when you press Simulate. Tap here to top up any time.'); tip('extras', '[data-opts]', 'Optional extras: Chaos mode, the real odds, or boost a team.'); }
 }
+// redraw by patching the page in place, so nothing flickers or re-animates
+function morphNode(a, b) {
+  if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.replaceWith(b); return; }
+  if (a.nodeType === 3 || a.nodeType === 8) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+  if (a.nodeType !== 1) return;
+  const sig = e => e.id + '|' + [...e.attributes].filter(x => x.name.startsWith('data-')).map(x => x.name + '=' + x.value).join(',');
+  if (sig(a) !== sig(b)) { a.replaceWith(b); return; } // different control: swap it so no old click handler survives
+  for (const at of [...a.attributes]) if (!b.hasAttribute(at.name)) a.removeAttribute(at.name);
+  for (const at of [...b.attributes]) if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value);
+  if ((a.tagName === 'INPUT' || a.tagName === 'TEXTAREA') && a !== document.activeElement && a.value !== (b.getAttribute('value') || '')) a.value = b.getAttribute('value') || '';
+  if (a.tagName === 'SELECT') { morphKids(a, b); const sel = b.querySelector('option[selected]'); a.value = sel ? sel.value : ''; return; }
+  if (a.tagName === 'CANVAS' || a.tagName === 'SVG' || a.namespaceURI === 'http://www.w3.org/2000/svg') { if (a.outerHTML !== b.outerHTML) a.replaceWith(b); return; }
+  morphKids(a, b);
+}
+function morphKids(a, b) {
+  const an = [...a.childNodes], bn = [...b.childNodes];
+  bn.forEach((n, i) => { if (i < an.length) morphNode(an[i], n); else a.appendChild(n); });
+  for (let i = bn.length; i < an.length; i++) an[i].remove();
+}
+function paint(html, key) {
+  const cur = app.firstElementChild;
+  if (!cur || cur.__pk !== key) app.innerHTML = html; // new screen: draw fresh
+  else { const t = document.createElement('div'); t.innerHTML = html; morphKids(app, t); } // same screen: patch in place
+  if (app.firstElementChild) app.firstElementChild.__pk = key;
+}
 // typing in a search box only swaps the results under it (no full-page redraw)
 function swapAfter(sel, html) {
   const tmp = document.createElement('div'); tmp.innerHTML = html; const nq = tmp.querySelector(sel), oq = app.querySelector(sel);
@@ -692,8 +717,8 @@ function build(live) {
       ${S.optsOpen ? `<div style="margin-top:10px">${EXTRAS.map(x => `<button class="ex ${S.opts[x.k] ? 'on' : ''}" data-ex="${x.k}"><span class="tg"></span><span class="tx"><b>${x.t}${x.c ? ` <span class="yl">+${x.c} ${coin}</span>` : ''}</b><span>${x.s}</span></span></button>${x.k === 'boost' && S.opts.boost ? `<select class="boostsel" id="bs"><option value="">Choose the team to boost…</option>${S.picked.map(i => `<option value="${esc(i)}" ${S.boost === i ? 'selected' : ''}>${esc(TEAMS[i].name)}</option>`).join('')}</select>` : ''}`).join('')}</div>` : ''}`,
       { foot: `<div class="go"><button class="btn" id="sim" ${ready ? '' : 'disabled'}>${tc === 0 ? 'Simulate · FREE 🎁' : `Simulate · ${tc} ${coin}`}</button><div class="hint">${!ready ? 'Choose a team to boost, or turn Boost off' : S.picked.includes('d:dream') && dreamUnpaid() ? `${simPrice(S.mode, S.size) || 'Free'} for the sim + ${dreamUnpaid()} for new signings · you have ${S.credits}` : FREE1() ? 'Your first sim is free · tokens come off from the next one' : `Tokens come off when you press Simulate · you have ${S.credits}`}</div></div><div style="height:100px"></div>` });
   }
-  if (live) { swapAfter('#q', h); bind(); return; }
-  app.innerHTML = h;
+  if (live) { paint(h, 'b:' + step); bind(); return; }
+  paint(h, 'b:' + step);
   firstVisit = false;
   bind(); clearTips(); stepTips();
 }
