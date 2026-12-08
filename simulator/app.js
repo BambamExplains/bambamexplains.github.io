@@ -891,11 +891,13 @@ function hbBeat() {
       // soft knock on the attack
       const ns = c.createBufferSource(), f = c.createBiquadFilter(), g2 = c.createGain(); ns.buffer = nbuf(c); f.type = 'bandpass'; f.frequency.value = 320; f.Q.value = 1.2;
       g2.gain.setValueAtTime(vv * .5, t); g2.gain.exponentialRampToValueAtTime(.0001, t + .05); ns.connect(f); f.connect(g2); g2.connect(c.destination); ns.start(t, Math.random()); ns.stop(t + .06); }); }
+  // phone buzz in time with the beat (Android; iPhones ignore it). Longer pulses = stronger as tension rises
+  if (SND.on && !SKIP && !document.hidden && navigator.vibrate) { const a = Math.round(14 + 40 * HB.x); try { navigator.vibrate([a, Math.max(60, 170 - a), Math.round(a * .7)]); } catch (e) {} }
   HB.t = setTimeout(hbBeat, 60000 / (62 + 60 * HB.x));
 }
 function hbStart(x = 0) { HB.x = x; if (HB.on) return; HB.on = true; hbBeat(); }
 function hbSet(x) { HB.x = Math.max(0, Math.min(1, x)); }
-function hbStop() { HB.on = false; clearTimeout(HB.t); }
+function hbStop() { HB.on = false; clearTimeout(HB.t); try { navigator.vibrate && navigator.vibrate(0); } catch (e) {} }
 // faint real stadium crowd bed (CC0 recording, FlatHill on freesound) under the whole reveal
 const AMB_LVL = .07;
 async function ambBuf(c) { if (SND.ab) return SND.ab; SND.ab = await c.decodeAudioData(u2ab(AMB_URI)); return SND.ab; }
