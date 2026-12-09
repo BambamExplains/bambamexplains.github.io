@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Europe in One Pyramid: Every Result | Bambam Explains</title>
+<meta name="description" content="92 European clubs, four divisions, ten seasons of promotion and relegation. Type your club to see where it ended up.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111;font-family:Inter,system-ui,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:36px 20px 60px;text-align:center}
+.logo{width:96px;height:96px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.brand{font-family:Anton,Impact,sans-serif;font-size:20px;letter-spacing:1px;margin:10px 0 26px;text-transform:uppercase}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:38px;line-height:1.05;margin:0 0 22px;text-transform:uppercase}
+h1 em{font-style:normal;color:#d62828}
+.search{position:relative;text-align:left}
+input{width:100%;font-size:20px;padding:16px 20px;border:2px solid #111;border-radius:14px;outline:none;font-family:inherit}
+input:focus{border-color:#d62828;box-shadow:0 0 0 4px #fde2e2}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #e3e3e3;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);z-index:5;overflow:hidden}
+.sug:empty{display:none}
+.sug div{padding:12px 18px;cursor:pointer;font-size:17px}
+.sug div+div{border-top:1px solid #f0f0f0}
+.sug div:hover,.sug div.on{background:#fde9e9}
+.res{margin-top:30px;text-align:left}
+.cty{font-family:Anton,Impact,sans-serif;font-size:36px;text-transform:uppercase;line-height:1.05;text-align:center}
+.big{text-align:center;font-family:Anton,Impact,sans-serif;font-size:64px;color:#d62828;line-height:1;margin:14px 0 4px}
+.big.win{color:#0a8f3c;font-size:44px}
+.sm{text-align:center;color:#666;margin-bottom:22px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #eee}
+.d{width:110px;flex:none;font-size:13px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px}
+.t{flex:1;font-size:16px}
+.g{color:#0a8f3c;font-weight:800}.r{color:#d62828;font-weight:800}
+.more{color:#888;font-size:14px;text-align:center;padding:8px 0;border-top:1px solid #eee}
+.foot{margin-top:40px;font-size:14px;color:#888}
+.sub{display:inline-block;background:#ff0000;color:#fff!important;text-decoration:none;font-weight:800;font-size:18px;padding:14px 34px;border-radius:999px;box-shadow:0 4px 12px rgba(255,0,0,.25)}
+.sub:hover{background:#d90000}
+.ad{margin:34px 0 0;text-align:left;font-family:Arial,Helvetica,sans-serif}
+.ad-h{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#70757a;margin:0 2px 6px}
+.ad-h b{font-weight:700;color:#202124}
+.ad-card{display:flex;align-items:center;gap:14px;border:1px solid #dadce0;border-radius:8px;padding:12px 14px;background:#fff;text-decoration:none;color:#202124}
+.ad-card:hover{box-shadow:0 1px 6px rgba(32,33,36,.18)}
+.ad-ico{flex:none;width:64px;height:64px;border-radius:6px;background:#f1f3f4;display:flex;align-items:center;justify-content:center}
+.ad-ico svg{width:40px;height:40px}
+.ad-b{flex:1;min-width:0}
+.ad-t{font-size:16px;font-weight:700;color:#1a0dab;line-height:1.25}
+.ad-s{font-size:13px;color:#4d5156;margin-top:3px;line-height:1.35}
+.ad-u{font-size:12px;color:#188038;margin-top:3px}
+.ad-btn{flex:none;background:#ffd814;border:1px solid #fcd200;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;color:#0f1111}
+.ad-more{font-size:12px;color:#70757a;margin:8px 2px 0}
+.ad-more a{color:#1a0dab;text-decoration:none;margin-right:10px}
+.ad-more a:hover{text-decoration:underline}
+.ad-d{font-size:10px;color:#9aa0a6;margin:6px 2px 0}
+@media(max-width:420px){.ad-btn{display:none}}
+
+.sec{margin-top:44px;text-align:left}
+.sec h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;text-transform:uppercase;margin:0 0 10px;text-align:center}
+.note{font-size:13px;color:#777;text-align:center;margin:0 0 14px}
+.m{display:flex;align-items:center;padding:9px 4px;border-top:1px solid #eee;font-size:15px}
+.m .a,.m .b{flex:1}.m .b{text-align:right}.m .s{width:84px;text-align:center;font-weight:800}
+.m .w{font-weight:800}.m .x{color:#999}
+.m.hl{background:#fff4d6}
+.pen{display:block;font-size:11px;color:#888;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.gt{border:1px solid #e5e5e5;border-radius:10px;padding:8px 10px}
+.gt b{display:block;font-size:12px;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.gt div{display:flex;justify-content:space-between;font-size:14px;padding:3px 0}
+.gt .q{font-weight:800}.gt .o{color:#999}
+.gt.hl{border-color:#d62828;box-shadow:0 0 0 3px #fde2e2}
+.champ{font-family:Anton,Impact,sans-serif;font-size:30px;color:#0a8f3c;text-transform:uppercase;text-align:center}
+.vlink{display:inline-block;margin:6px 0 0;color:#d62828;font-weight:700;text-decoration:none}
+
+/* ===== Bambam brand theme (navy + yellow) ===== */
+:root{--bb-bg:#0d1b3d;--bb-card:#16295a;--bb-card2:#1d3470;--bb-yel:#ffd21f;--bb-txt:#f2f5ff;--bb-mut:#9fb0d9}
+body{background:radial-gradient(900px 500px at 50% 0,#12306b 0,transparent 70%),linear-gradient(#081330,#050b1c)!important;background-color:#050b1c!important;color:var(--bb-txt)!important;min-height:100vh}
+.hdr{text-align:center;padding:6px 0 4px}
+.hdr .logo{width:min(300px,78vw)!important;height:auto!important;border-radius:0!important;box-shadow:none!important}
+h1{color:#fff}h1 em,h1 span{color:var(--bb-yel)!important}
+.intro,.sm,.cty,.spoil,.note,.more,.foot,.stats,.meta{color:var(--bb-mut)!important}
+.spoil a,.stats b,.vs,.t,.d{color:inherit}
+.stats b{color:#fff!important}
+input{border:3px solid var(--bb-yel)!important;background:#fff!important;color:#111!important}
+input:focus{box-shadow:0 0 0 4px rgba(255,210,31,.3)!important}
+.sug{color:#111}
+.res,.sec{background:transparent}
+.row,.more,table.tb td,.sec .row{border-top-color:#2a4079!important}
+.rd,.d,.pen,table.tb th,.vs span,.sug span{color:var(--bb-mut)}
+.sug span{color:#888!important}
+.w,.g,.verdict.win,.big.win,.verdict.in{color:#35d07f!important}
+.l,.r,.verdict.out{color:#ff6b6b!important}
+.big{color:var(--bb-yel)!important}
+.verdict.champ,.champ{color:var(--bb-yel)!important}
+.tabs button{background:var(--bb-card2)!important;color:var(--bb-txt)!important;border:0!important;border-radius:12px!important}
+.tabs button:hover,.tabs button.on{background:var(--bb-yel)!important;color:#111!important}
+table.tb tr.me td{background:#3a3410!important;color:#fff}
+table.tb tr.cut td{border-top:2px dashed #ff6b6b!important}
+.sec h2,h3{color:#fff}
+a{color:var(--bb-yel)}
+.vlink{color:var(--bb-yel)!important}
+.foot a.sub{color:#fff!important}
+.soc{margin-top:16px;font-size:13px;color:var(--bb-mut);text-align:center}.soc a{color:var(--bb-yel)}
+
+.m{border-top-color:#2a4079!important}.m.hl{background:#3a3410!important}.m .s{color:#fff}.m .x{color:var(--bb-mut)!important}
+a[href^="#g"]{color:var(--bb-yel)!important}
+.wn-h{color:#fff}.wn-more a{color:var(--bb-txt)!important;border-color:#3a5aa8!important}.wn-more a:hover{border-color:var(--bb-yel)!important}
+.grp,.gt,.grid>div{border-color:#2a4079}
+
+.res .cty{color:#fff!important}
+
+.tiers{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.tc{width:44px;border-radius:8px;padding:6px 0;font-size:11px;font-weight:800;text-align:center}
+.tc i{display:block;font-style:normal;font-size:10px;opacity:.8;font-weight:600}
+.t0{background:#ffd21f;color:#111}.t1{background:#4f7bff;color:#fff}.t2{background:#2bb673;color:#fff}.t3{background:#c0582b;color:#fff}.t4{background:#2a3350;color:#9fb0d9}
+.leg{font-size:12px;color:var(--bb-mut);text-align:center}
+.leg span{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 10px;vertical-align:-1px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.tabs button{padding:8px 12px;font-weight:800;cursor:pointer;font-family:inherit}
+table.tb{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 18px}
+table.tb th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:6px 4px}
+table.tb td{padding:6px 4px;border-top:1px solid #eee}
+table.tb td.n{text-align:right;width:44px}
+tr.up td:first-child{box-shadow:inset 3px 0 #35d07f}tr.dn td:first-child{box-shadow:inset 3px 0 #ff6b6b}tr.po td:first-child{box-shadow:inset 3px 0 #ffd21f}
+.lv{font-family:Anton,Impact,sans-serif;font-size:22px;text-transform:uppercase;text-align:center;margin-top:16px;color:#fff}
+.chl div{display:flex;justify-content:space-between;padding:8px 4px;border-top:1px solid #2a4079;font-size:15px}
+.chl b{color:var(--bb-yel)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hdr"><a href="https://www.youtube.com/@bambamexplains" target="_blank" rel="noopener"><img class="logo" src="../every-club/logo.png" alt="Bambam Explains"></a></div>
+<h1>Europe. One pyramid.<br><em>Where did your club end up?</em></h1>
+<p class="intro" style="margin:-8px 0 18px">92 clubs, four divisions, ten seasons. EuroPremier, EuroChampionship, Liga Uno, Liga Dos. Idea by @JelPfish.</p>
+<div class="search"><input id="q" placeholder="Type your club" autocomplete="off"><div class="sug" id="sug"></div></div>
+<div class="res" id="res"></div>
+<div class="leg"><span class="t0"></span>EuroPremier<span class="t1"></span>EuroChampionship<span class="t2"></span>Liga Uno<span class="t3"></span>Liga Dos<span class="t4"></span>Outside</div>
+<div class="sec" id="vidsec" style="display:none"><div class="note"><a class="vlink" id="vlink" href="#" target="_blank" rel="noopener" data-goatcounter-click="pyramid/video">&#9654; Watch the full decade</a></div></div>
+<div class="sec"><h2>Champions of Europe</h2><div class="chl" id="champs"></div></div>
+<div class="sec"><h2>Every table, every season</h2><div class="note">Green: promoted. Yellow: playoff winner. Red: relegated (or through the trapdoor in Liga Dos).</div><div class="tabs" id="tabs"></div><div id="tables"></div></div>
+<div class="sec"><h2>How clubs got in</h2><div class="note">Score = how strong your league is (average strength of its clubs) minus one point for every place below first last season (2025-26). Top 92 scores made the pyramid. Ratings: Opta Power Rankings, 8 Dec 2026. Russian clubs excluded (UEFA ban).</div><div id="start"></div></div>
+<div class="sec"><div class="note">This is one decade picked at random from 20,000 simulated decades, made for fun, not a prediction. Across all 20,000: Arsenal won the most titles 41.5% of the time, Bayern 20.3%, Barcelona 17.2%.</div></div>
+<div class="foot"><a class="sub" data-goatcounter-click="subscribe-button" data-goatcounter-title="Subscribe button clicked" href="https://www.youtube.com/@BambamExplains?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a><div class="soc">Follow Bambam: <a href="https://www.youtube.com/@BambamExplains" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.facebook.com/BambamExplains" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/bambamexplains" target="_blank" rel="noopener">Instagram</a></div></div>
+</div>
+<script src="data.js"></script>
+<script src="/videos.js"></script>
+<script>
+const VIDEO_ID=""; // fill in at upload
+if(VIDEO_ID){document.getElementById('vidsec').style.display='';document.getElementById('vlink').href='https://youtu.be/'+VIDEO_ID}
+const TN=['EuroPremier','EuroChampionship','Liga Uno','Liga Dos','Outside'],TS=['EP','EC','LU','LD','OUT'];
+const S=PD.seasons,X=PD.extra;
+const path={};
+const all=new Set();PD.start.forEach(r=>all.add(r[0]));S.forEach(s=>s.forEach(t=>t.forEach(r=>all.add(r[0]))));
+all.forEach(c=>{path[c]=S.map(s=>{for(let t=0;t<4;t++){const i=s[t].findIndex(r=>r[0]===c);if(i>=0)return[t,i+1]}return[4,0]})});
+function fate(c,y){const p=path[c][y];if(p[0]===4)return'';const n=S[y][p[0]].length;
+ if(p[0]>0&&(p[1]<=2||X[y].po[p[0]-1]===c))return'up';if(p[0]===3&&p[1]===n)return'dn';if(p[0]<3&&p[1]>n-3)return'dn';return''}
+function after(c){const y=9,p=path[c][y],f=fate(c,y);if(p[0]===4)return 4;return f==='up'?p[0]-1:f==='dn'?(p[0]===3?4:p[0]+1):p[0]}
+const esc=s=>s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+function show(c){const r=document.getElementById('res');const st=PD.start.find(x=>x[0]===c);const o=PD.odds[c]||{};
+ let h='<div class="cty">'+esc(c)+'</div><div class="sm">'+(PD.cty[c]||'')+' · started in '+(st?st[3]:'Outside (not qualified)')+'</div><div class="tiers">';
+ path[c].forEach((p,y)=>{h+='<div class="tc t'+p[0]+'">S'+(y+1)+'<i>'+(p[0]<4?TS[p[0]]+' '+p[1]:'out')+'</i></div>'});
+ const e=after(c);h+='<div class="tc t'+e+'">END<i>'+TS[e]+'</i></div></div>';
+ const ti=S.filter(s=>s[0][0][0]===c).length;
+ h+='<div class="big'+(ti?' win':'')+'">'+(ti?ti+(ti>1?' titles':' title'):TN[e])+'</div>';
+ if(o.ep!==undefined)h+='<div class="sm">Across 20,000 decades: reached the EuroPremier '+o.ep+'% of the time · '+o.t+' titles on average</div>';
+ r.innerHTML=h;if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'pyramid-search/'+c,title:c,event:true})}
+const q=document.getElementById('q'),sug=document.getElementById('sug'),names=[...all].sort();
+const nm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+q.oninput=()=>{const v=nm(q.value.trim());sug.innerHTML='';if(!v)return;names.filter(n=>nm(n).includes(v)).slice(0,8).forEach(n=>{const d=document.createElement('div');d.innerHTML=esc(n)+' <span>'+(PD.cty[n]||'')+'</span>';d.onclick=()=>{q.value=n;sug.innerHTML='';show(n)};sug.appendChild(d)})};
+q.onkeydown=e=>{if(e.key==='Enter'){const f=sug.firstChild;if(f)f.click()}};
+document.getElementById('champs').innerHTML=S.map((s,y)=>'<div><span>Season '+(y+1)+'</span><b>'+esc(s[0][0][0])+'</b><span>'+s[0][0][1]+' pts</span></div>').join('');
+const tabs=document.getElementById('tabs'),tw=document.getElementById('tables');
+function season(y){[...tabs.children].forEach((b,i)=>b.classList.toggle('on',i===y));let h='';
+ S[y].forEach((t,ti)=>{h+='<div class="lv">'+TN[ti]+'</div><table class="tb"><tr><th>#</th><th>Club</th><th class="n">GD</th><th class="n">Pts</th></tr>';
+  t.forEach((r,i)=>{const f=fate(r[0],y);const cls=f==='up'?(i>1?'po':'up'):f;h+='<tr class="'+cls+'"><td>'+(i+1)+'</td><td>'+esc(r[0])+'</td><td class="n">'+(r[2]>0?'+':'')+r[2]+'</td><td class="n">'+r[1]+'</td></tr>'});
+  h+='</table>'});
+ h+='<div class="note">Through the trapdoor: '+esc(X[y].out)+'. Climbed in from outside: '+esc(X[y].inn)+'.</div>';tw.innerHTML=h}
+for(let y=0;y<10;y++){const b=document.createElement('button');b.textContent='S'+(y+1);b.onclick=()=>season(y);tabs.appendChild(b)}season(0);
+let sh='';[0,1,2,3].forEach(t=>{sh+='<div class="lv">'+TN[t]+'</div><table class="tb"><tr><th>Club</th><th>Country</th><th class="n">Last season</th></tr>';PD.start.filter(x=>x[3]===TN[t]).forEach(x=>{sh+='<tr><td>'+esc(x[0])+'</td><td>'+esc(x[1])+'</td><td class="n">'+x[2]+(x[2]===1?'st':x[2]===2?'nd':x[2]===3?'rd':'th')+'</td></tr>'});sh+='</table>'});
+document.getElementById('start').innerHTML=sh;
+const h=decodeURIComponent(location.hash.slice(1));if(h&&path[h]){q.value=h;show(h)}
+</script>
+<script src="/sim-cta.js" defer></script>
+</body>
+</html>
