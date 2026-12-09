@@ -1801,7 +1801,7 @@ function paypalCheckout(p) {
       onApprove: async data => {
         const box = d.querySelector('#ppb'); if (box) box.innerHTML = '<p style="color:#111;margin:0">Confirming your payment…</p>';
         const r = ONLINE() ? await API.call('/paypal', { orderID: data.orderID }).catch(() => ({})) : {};
-        if (r._status === 200) { setCredits(r.tokens); toast(`Payment received: +${r.added.toLocaleString()} Bambam Tokens`); setTimeout(resumeSim, 300); }
+        if (r._status === 200) { setCredits(r.tokens); toast(`Payment received: +${r.added.toLocaleString()} Bambam Tokens`); setTimeout(() => { if (!store.get('codeSeen', false)) { store.set('codeSeen', true); accountSheet(); } else resumeSim(); }, 900); }
         else toast('We couldn\'t confirm that payment. Email unhookedapps@gmail.com with your PayPal receipt.');
         d.remove();
       },
