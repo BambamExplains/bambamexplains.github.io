@@ -1600,10 +1600,10 @@ const ord = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) ? 
 function fateOf(res, id) {
   if (res.champ.id === id) return { txt: res.mode === 'quick' ? 'Won it!' : 'CHAMPIONS!', good: true };
   for (const p of res.phases) {
-    if (p.type === 'groups') { const gi = p.groups.findIndex(g => g.some(t => t.id === id)), pos = p.st[gi].findIndex(r => r.t.id === id); if (!p.adv.has(id)) return { txt: `Out in the group stage: ${ord(pos + 1)} in Group ${'ABCDEFGHIJKL'[gi]} with ${p.st[gi][pos].Pts} pts` }; }
-    else if (p.type === 'table') { const pos = p.st.findIndex(r => r.t.id === id); if (pos < 0) continue; if (p.lg === 'league') return { txt: `Finished ${ord(pos + 1)} with ${p.st[pos].Pts} points` }; if ((p.lg === 'po' || p.lg === 'po6' || p.lg === 'zone') && pos >= p.zones[0]) return { txt: `Finished ${ord(pos + 1)}${p.lg === 'zone' ? ' in ' + p.name : ''}, missed the knockouts` }; if (p.lg === 'ucl' && pos >= 24) return { txt: `Out in the league phase: finished ${ord(pos + 1)}` }; }
-    else if (p.third) { const m = p.ms[0]; if (m.a.id === id || m.b.id === id) return m.w.id === id ? { txt: `Third place! Won the third-place play-off against ${loser(m).name}`, good: true } : { txt: `Fourth place: lost the third-place play-off to ${m.w.name}` }; }
-    else { const m = (p.ms || [p.m]).find(m => m.a.id === id || m.b.id === id); if (m && m.w.id !== id && p.name === 'Semi-finals' && res.phases.some(q => q.third)) continue; if (m && m.w.id !== id) { const me = m.a.id === id, gs = me ? m.ga : m.gb, gc = me ? m.gb : m.ga, sc = `${gs}-${gc}${m.pens ? ', lost on pens' : m.et ? ' aet' : ''}`; return { txt: p.type === 'final' ? (res.mode === 'quick' ? `Lost ${sc}` : `Lost the final to ${m.w.name} (${sc})`) : `Knocked out in the ${p.name.replace('The ', '').toLowerCase()} by ${m.w.name} (${sc})` }; } }
+    if (p.type === 'groups') { const gi = p.groups.findIndex(g => g.some(t => t.id === id)), pos = p.st[gi].findIndex(r => r.t.id === id); if (!p.adv.has(id)) return { txt: `Out in the group stage: ${ord(pos + 1)} in Group ${'ABCDEFGHIJKL'[gi]} with ${p.st[gi][pos].Pts} pts`, stage: 'group stage' }; }
+    else if (p.type === 'table') { const pos = p.st.findIndex(r => r.t.id === id); if (pos < 0) continue; if (p.lg === 'league') return { txt: `Finished ${ord(pos + 1)} with ${p.st[pos].Pts} points`, place: pos + 1 }; if ((p.lg === 'po' || p.lg === 'po6' || p.lg === 'zone') && pos >= p.zones[0]) return { txt: `Finished ${ord(pos + 1)}${p.lg === 'zone' ? ' in ' + p.name : ''}, missed the knockouts`, stage: p.lg === 'zone' ? 'group stage' : 'league stage' }; if (p.lg === 'ucl' && pos >= 24) return { txt: `Out in the league phase: finished ${ord(pos + 1)}`, stage: 'league phase' }; }
+    else if (p.third) { const m = p.ms[0]; if (m.a.id === id || m.b.id === id) return m.w.id === id ? { txt: `Third place! Won the third-place play-off against ${loser(m).name}`, good: true, place: 3 } : { txt: `Fourth place: lost the third-place play-off to ${m.w.name}`, place: 4 }; }
+    else { const m = (p.ms || [p.m]).find(m => m.a.id === id || m.b.id === id); if (m && m.w.id !== id && p.name === 'Semi-finals' && res.phases.some(q => q.third)) continue; if (m && m.w.id !== id) { const me = m.a.id === id, gs = me ? m.ga : m.gb, gc = me ? m.gb : m.ga, sc = `${gs}-${gc}${m.pens ? ', lost on pens' : m.et ? ' aet' : ''}`; return { txt: p.type === 'final' ? (res.mode === 'quick' ? `Lost ${sc}` : `Lost the final to ${m.w.name} (${sc})`) : `Knocked out in the ${p.name.replace('The ', '').toLowerCase()} by ${m.w.name} (${sc})`, place: p.type === 'final' ? 2 : null, stage: p.type === 'final' ? null : p.name.replace('The ', '').toLowerCase(), quickLoss: p.type === 'final' && res.mode === 'quick' }; } }
   }
   return { txt: '' };
 }
@@ -1686,16 +1686,26 @@ function confetti() {
 /* ================= CERTIFICATE ================= */
 const loadImg = src => new Promise(r => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
 function svgImg(svg) { return loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))); }
+function certTeam(res) { return res.follow && TEAMS[res.follow] ? (res.champ.id === res.follow ? res.champ : TEAMS[res.follow]) : res.champ; }
+function certLine(res, f, tt) {
+  if (f.quickLoss) return 'gave it everything in the match';
+  if (f.place === 2) return `finished runners-up in the ${tt}`;
+  if (f.place) return `finished ${ord(f.place)} in the ${tt}`;
+  if (f.stage === 'group stage' || f.stage === 'league stage' || f.stage === 'league phase') return `played in the ${f.stage} of the ${tt}`;
+  if (f.stage) return `reached the ${f.stage} of the ${tt}`;
+  return `took part in the ${tt}`;
+}
 async function drawCert(res, cv) {
   const W = 1080, H = 1350, x = cv.getContext('2d'); cv.width = W; cv.height = H;
-  const gold = !!res.opts.gold, c = res.champ;
+  const gold = !!res.opts.gold, c = certTeam(res), won = c.id === res.champ.id, f = won ? null : fateOf(res, c.id);
   try { await document.fonts.load('80px Anton'); } catch (e) {}
   // background
   const bg = x.createLinearGradient(0, 0, 0, H);
   if (gold) { bg.addColorStop(0, '#15130d'); bg.addColorStop(1, '#050505'); } else { bg.addColorStop(0, '#12306b'); bg.addColorStop(.5, '#0d1b3d'); bg.addColorStop(1, '#081330'); }
   x.fillStyle = bg; x.fillRect(0, 0, W, H);
   const map = await loadImg(MAPURI); if (map) { x.globalAlpha = .13; x.drawImage(map, -120, 150, W + 240, (W + 240) * map.height / map.width); x.globalAlpha = 1; }
-  const acc = gold ? (() => { const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#b8860b'); g.addColorStop(.3, '#ffe9a0'); g.addColorStop(.6, '#c9971c'); g.addColorStop(1, '#fff3c4'); return g; })() : '#ffd21f';
+  const medal = !won && !gold && f.place === 2 ? '#dfe5ef' : !won && !gold && f.place === 3 ? '#e3a35c' : null;
+  const acc = medal ? medal : gold ? (() => { const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#b8860b'); g.addColorStop(.3, '#ffe9a0'); g.addColorStop(.6, '#c9971c'); g.addColorStop(1, '#fff3c4'); return g; })() : '#ffd21f';
   x.strokeStyle = acc; x.lineWidth = 10; x.strokeRect(36, 36, W - 72, H - 72); x.lineWidth = 3; x.strokeRect(58, 58, W - 116, H - 116);
   // corner ornaments
   x.fillStyle = acc; [[58, 58], [W - 58, 58], [58, H - 58], [W - 58, H - 58]].forEach(([a, b]) => { x.save(); x.translate(a, b); x.rotate(Math.PI / 4); x.fillRect(-14, -14, 28, 28); x.restore(); });
@@ -1714,10 +1724,13 @@ async function drawCert(res, cv) {
   while (x.measureText(nm).width > W - 200 && fs > 50) { fs -= 4; x.font = `${fs}px Anton, Impact, sans-serif`; }
   x.lineWidth = 14; x.strokeStyle = '#000'; x.lineJoin = 'round'; x.strokeText(nm, W / 2, 780); x.fillStyle = acc; x.fillText(nm, W / 2, 780);
   x.fillStyle = '#fff'; x.font = 'italic 36px Georgia, serif';
-  x.fillText(res.mode === 'quick' ? 'won the match' : !res.final && res.mode === 'league' ? `won the ${res.ids.length}-team league season` : `won the ${res.title}`, W / 2, 845);
-  x.font = '700 32px Inter, sans-serif'; x.fillStyle = gold ? '#ffe9a0' : '#ffd21f'; wrap(x, scoreLine(res), W / 2, 905, W - 220, 40);
-  let y = 990;
-  if (res.odds) { const r = rarity(res); x.fillStyle = acc; rr(x, W / 2 - 330, y - 48, 660, 74, 37); x.fill(); x.fillStyle = '#111'; x.font = '900 34px Inter, sans-serif'; x.fillText(`${r.txt.toUpperCase()} (${r.pct})`, W / 2, y + 2); y += 70; }
+  const tt = !res.final && res.mode === 'league' ? `${res.ids.length}-team league season` : res.title;
+  x.fillText(won ? (res.mode === 'quick' ? 'won the match' : `won the ${tt}`) : certLine(res, f, tt), W / 2, 845);
+  x.font = '700 32px Inter, sans-serif'; x.fillStyle = gold ? '#ffe9a0' : (medal || '#ffd21f'); const wy = wrap(x, won ? scoreLine(res) : f.txt, W / 2, 905, W - 220, 40);
+  let y = Math.max(990, wy + 85);
+  const pl = !won && f.place && res.mode !== 'quick' ? (f.place === 2 ? 'RUNNERS-UP' : ord(f.place).toUpperCase() + ' PLACE') : null;
+  if (pl) { x.fillStyle = acc; rr(x, W / 2 - 230, y - 48, 460, 74, 37); x.fill(); x.fillStyle = '#111'; x.font = '900 36px Inter, sans-serif'; x.fillText((f.place <= 3 ? ['🥇','🥈','🥉'][f.place - 1] + ' ' : '') + pl, W / 2, y + 2); y += 70; }
+  if (won && res.odds) { const r = rarity(res); x.fillStyle = acc; rr(x, W / 2 - 330, y - 48, 660, 74, 37); x.fill(); x.fillStyle = '#111'; x.font = '900 34px Inter, sans-serif'; x.fillText(`${r.txt.toUpperCase()} (${r.pct})`, W / 2, y + 2); y += 70; }
   // bottom: signature + seal
   x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = 'italic 40px Georgia, serif'; x.fillText(S.name || 'A Bambam fan', 120, 1140);
   x.strokeStyle = acc; x.lineWidth = 3; x.beginPath(); x.moveTo(120, 1160); x.lineTo(560, 1160); x.stroke();
@@ -1732,7 +1745,7 @@ async function drawCert(res, cv) {
   x.fillStyle = '#9fb0d9'; x.font = '700 22px Inter, sans-serif'; x.fillText('Run your own sim at bambamexplains.github.io/simulator', W / 2, H - 84);
 }
 function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
-function wrap(x, t, cx, y, mw, lh) { const w = t.split(' '); let l = ''; for (const s of w) { if (x.measureText(l + s).width > mw && l) { x.fillText(l.trim(), cx, y); y += lh; l = ''; } l += s + ' '; } x.fillText(l.trim(), cx, y); }
+function wrap(x, t, cx, y, mw, lh) { const w = t.split(' '); let l = ''; for (const s of w) { if (x.measureText(l + s).width > mw && l) { x.fillText(l.trim(), cx, y); y += lh; l = ''; } l += s + ' '; } x.fillText(l.trim(), cx, y); return y; }
 
 async function certScreen() {
   const res = S.last; if (!res) return go('home');
@@ -1747,8 +1760,9 @@ async function certScreen() {
   let nmT; nm.oninput = () => { clearTimeout(nmT); nmT = setTimeout(async () => { S.name = nm.value.trim(); store.set('name', S.name); await drawCert(res, cv); }, 150); };
   nm.onkeydown = e => { if (e.key === 'Enter') nm.blur(); };
   const blob = () => new Promise(r => cv.toBlob(r, 'image/png'));
-  const fname = `Bambam-certificate-${res.champ.name.replace(/[^A-Za-z0-9]+/g, '-')}.png`;
-  const text = `${res.champ.name} just won my ${res.title} simulation${res.odds ? ' (' + rarity(res).txt.toLowerCase() + ')' : ''}. Can you beat it? bambamexplains.github.io/simulator`;
+  const ct = certTeam(res), cf = ct.id === res.champ.id ? null : fateOf(res, ct.id);
+  const fname = `Bambam-certificate-${ct.name.replace(/[^A-Za-z0-9]+/g, '-')}.png`;
+  const text = cf ? `${ct.name} ${certLine(res, cf, res.title)} in my simulation. Can you do better? bambamexplains.github.io/simulator` : `${res.champ.name} just won my ${res.title} simulation${res.odds ? ' (' + rarity(res).txt.toLowerCase() + ')' : ''}. Can you beat it? bambamexplains.github.io/simulator`;
   app.querySelector('#dl').onclick = async () => { const b = await blob(); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fname; a.click(); };
   app.querySelector('#sh').onclick = async () => {
     try { const f = new File([await blob()], fname, { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text }); return; } } catch (e) { if (e.name === 'AbortError') return; }
