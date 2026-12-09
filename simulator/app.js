@@ -43,7 +43,7 @@ async function syncAccount() {
   try {
     if (!API.code) return;
     const d = await API.call('/me');
-    if (d._status === 200) { setCredits(d.tokens); if (d.squad) { squadIn(d.squad); if (document.querySelector('.pitch,.big2')) build(); } }
+    if (d._status === 200) { setCredits(d.tokens); if (d.squad && !store.get('dream2', null)) { squadIn(d.squad); if (document.querySelector('.pitch,.big2')) build(); } }
   } catch (e) {}
 }
 function accountSheet() {
