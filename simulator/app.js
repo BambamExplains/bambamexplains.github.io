@@ -34,11 +34,14 @@ const ONLINE = () => !!PAY.api && /github\.io$/.test(location.hostname); // the 
 function squadOut() { return { star: D.star, name: D.name, form: D.form, slots: D.slots.map(i => i == null ? null : PKEY(PL[i])), owned: D.owned.map(i => PKEY(PL[i])) }; }
 function squadIn(s) { if (!s) return; const k2i = k => k == null ? null : (PIDX[k] ?? null); D.name = s.name || ''; D.form = s.form || '4-3-3'; D.slots = (s.slots || Array(11).fill(null)).map(k2i); D.owned = (s.owned || []).map(k2i).filter(x => x != null); D.star = !!s.star; store.set('dream2', s); dreamReg(); }
 let sqT;
-function pushSquad() { if (!ONLINE() || !API.code) return; clearTimeout(sqT); sqT = setTimeout(() => API.call('/squad', { squad: squadOut() }).catch(() => {}), 800); }
+// the squad lives on this device and goes up to the server with each paid sim (keeps server writes low)
+function pushSquad() {}
+// online account is only made when it's first needed (a paid sim or a purchase), not for every visitor
+async function ensureAcct() { if (!ONLINE() || API.code) return; const d = await API.call('/init', {}); if (d.code) { API.code = d.code; store.set('acct', d.code); } }
 async function syncAccount() {
   if (!ONLINE()) return;
   try {
-    if (!API.code) { const d = await API.call('/init', {}); if (d.code) { API.code = d.code; store.set('acct', d.code); const local = store.get('dream2', null); if (local) API.call('/squad', { squad: local }); setCredits(d.tokens); } return; }
+    if (!API.code) return;
     const d = await API.call('/me');
     if (d._status === 200) { setCredits(d.tokens); if (d.squad) { squadIn(d.squad); if (document.querySelector('.pitch,.big2')) build(); } }
   } catch (e) {}
@@ -843,7 +846,7 @@ async function startSim(cost, freeLeft = null) {
   else if (ONLINE()) {
     if (simBusy) return; simBusy = true;
     const btn = app.querySelector('#sim'); if (btn) btn.textContent = 'Starting…';
-    const d = await API.call('/spend', { cost, simCost: simPrice(), squad: S.picked.includes('d:dream') ? (() => { const s = squadOut(); s.owned = [...new Set([...s.owned, ...s.slots.filter(Boolean)])]; return s; })() : undefined }).catch(() => ({ _status: 0 }));
+    await ensureAcct(); const d = await API.call('/spend', { cost, simCost: simPrice(), squad: S.picked.includes('d:dream') ? (() => { const s = squadOut(); s.owned = [...new Set([...s.owned, ...s.slots.filter(Boolean)])]; return s; })() : undefined }).catch(() => ({ _status: 0 }));
     simBusy = false;
     if (d._status === 402) { setCredits(d.tokens); return needCredits(cost); }
     if (d._status !== 200) { toast('Couldn\'t reach the server. Check your connection.'); return build(); }
@@ -1789,6 +1792,7 @@ function loadPayPal() {
   return ppLoad || (ppLoad = new Promise((ok, no) => { const s = document.createElement('script'); s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(PAY.paypal)}&currency=AUD&intent=capture&components=buttons&enable-funding=card`; s.onload = ok; s.onerror = () => { ppLoad = null; no(); }; document.head.appendChild(s); }));
 }
 function paypalCheckout(p) {
+  ensureAcct().catch(() => {});
   const d = document.createElement('div'); d.className = 'modal'; springClose(d); d.dataset.lock = '1';
   d.innerHTML = `<div class="sh"><h3 class="H">${coin} ${p.credits.toLocaleString()} Bambam Tokens</h3><p>${p.price}. Pay by card or PayPal. Tokens are added straight away.</p><div id="ppb" style="background:#fff;border-radius:12px;padding:12px;min-height:60px"><p style="color:#111;margin:0">Loading secure checkout…</p></div><div style="height:10px"></div><button class="btn dk sm" id="cl">Cancel</button></div>`;
   document.body.appendChild(d);
@@ -1800,7 +1804,7 @@ function paypalCheckout(p) {
       createOrder: (data, actions) => actions.order.create({ purchase_units: [{ description: `${p.credits} Bambam Tokens (Bambam Simulator)`, custom_id: p.id, amount: { currency_code: 'AUD', value: p.price.replace('A$', '') + '.00' } }], application_context: { shipping_preference: 'NO_SHIPPING', brand_name: 'Bambam Explains' } }),
       onApprove: async data => {
         const box = d.querySelector('#ppb'); if (box) box.innerHTML = '<p style="color:#111;margin:0">Confirming your payment…</p>';
-        const r = ONLINE() ? await API.call('/paypal', { orderID: data.orderID }).catch(() => ({})) : {};
+        const r = ONLINE() ? await ensureAcct().then(() => API.call('/paypal', { orderID: data.orderID })).catch(() => ({})) : {};
         if (r._status === 200) { setCredits(r.tokens); toast(`Payment received: +${r.added.toLocaleString()} Bambam Tokens`); setTimeout(() => { if (!store.get('codeSeen', false)) { store.set('codeSeen', true); accountSheet(); } else resumeSim(); }, 900); }
         else toast('We couldn\'t confirm that payment. Email unhookedapps@gmail.com with your PayPal receipt.');
         d.remove();
