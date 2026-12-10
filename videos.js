@@ -12,6 +12,9 @@
    ===================================================================== */
 
 const VIDEOS = {
+  "IqVljWKsGbY": "What If the World Cup Was Played Like the Premier League?",
+  "CSQSBMaBXYY": "Europe Now Has ONE Premier League. Who Gets Relegated?",
+  "TvPY6E_N5mE": "How Long Until YOUR Country Wins the World Cup?",
   "e_duLwsxrFY": "Who Wins Euro 2028? Updated After the Real Draw",
   "rMPmBRF13v4": "What If Every Club in the World Played in the Champions League?",
   "5OfVLTI4KKo": "We Simulated the Champions League 20,000 Times. Here's Who Wins",
@@ -30,6 +33,18 @@ const VIDEOS = {
 
 /* club name -> [videoId, line shown to the viewer]  (newest first) */
 const CLUBS = {
+  "Hull City": ["CSQSBMaBXYY", "Hull City climbed from outside Europe to the top floor. Watch how"],
+  "Tottenham Hotspur": ["CSQSBMaBXYY", "See how Spurs did in Europe's one giant league"],
+  "Tottenham": ["CSQSBMaBXYY", "See how Spurs did in Europe's one giant league"],
+  "Galatasaray": ["CSQSBMaBXYY", "Galatasaray went from the basement to the top. Watch how"],
+  "Bodø / Glimt": ["CSQSBMaBXYY", "See the Arctic underdogs in Europe's one giant league"],
+  "Bodø/Glimt": ["CSQSBMaBXYY", "See the Arctic underdogs in Europe's one giant league"],
+  "Brighton & Hove Albion": ["CSQSBMaBXYY", "See how Brighton did in Europe's one giant league"],
+  "Internazionale": ["CSQSBMaBXYY", "See how Inter did in Europe's one giant league"],
+  "Inter": ["CSQSBMaBXYY", "See how Inter did in Europe's one giant league"],
+  "Ajax": ["CSQSBMaBXYY", "See how Ajax did in Europe's one giant league"],
+  "Celtic": ["CSQSBMaBXYY", "See how Celtic did in Europe's one giant league"],
+  "Bayern München": ["CSQSBMaBXYY", "Bayern got relegated. Watch Europe's one giant league"],
   "Union Saint-Gilloise": ["rMPmBRF13v4", "See how Union Saint-Gilloise did in the Global Champions League"],
   "Manchester United": ["rMPmBRF13v4", "See how Manchester United did in the Global Champions League"],
   "Bayern Munich": ["rMPmBRF13v4", "Bayern won all 8 games and still went out. Watch how"],
@@ -46,6 +61,52 @@ const CLUBS = {
 
 /* country name -> [videoId, line shown to the viewer] */
 const COUNTRIES = {
+  "San Marino": ["TvPY6E_N5mE", "San Marino's 1.5 trillion trillion year wait to win the World Cup"],
+  "American Samoa": ["TvPY6E_N5mE", "How long until American Samoa win the World Cup?"],
+  "Mexico": ["IqVljWKsGbY", "Where Mexico finish when the World Cup is played as a league"],
+  "South Africa": ["IqVljWKsGbY", "Where South Africa finish when the World Cup is played as a league"],
+  "South Korea": ["IqVljWKsGbY", "Where South Korea finish when the World Cup is played as a league"],
+  "Czechia": ["IqVljWKsGbY", "Where Czechia finish when the World Cup is played as a league"],
+  "Canada": ["IqVljWKsGbY", "Where Canada finish when the World Cup is played as a league"],
+  "Bosnia": ["IqVljWKsGbY", "Where Bosnia finish when the World Cup is played as a league"],
+  "Qatar": ["IqVljWKsGbY", "Where Qatar finish when the World Cup is played as a league"],
+  "Switzerland": ["IqVljWKsGbY", "Where Switzerland finish when the World Cup is played as a league"],
+  "Brazil": ["IqVljWKsGbY", "Where Brazil finish when the World Cup is played as a league"],
+  "Haiti": ["IqVljWKsGbY", "Where Haiti finish when the World Cup is played as a league"],
+  "USA": ["IqVljWKsGbY", "Where USA finish when the World Cup is played as a league"],
+  "Paraguay": ["IqVljWKsGbY", "Where Paraguay finish when the World Cup is played as a league"],
+  "Australia": ["IqVljWKsGbY", "Where Australia finish when the World Cup is played as a league"],
+  "Turkey": ["IqVljWKsGbY", "Where Turkey finish when the World Cup is played as a league"],
+  "Germany": ["IqVljWKsGbY", "Where Germany finish when the World Cup is played as a league"],
+  "Curaçao": ["IqVljWKsGbY", "Where Curaçao finish when the World Cup is played as a league"],
+  "Ivory Coast": ["IqVljWKsGbY", "Where Ivory Coast finish when the World Cup is played as a league"],
+  "Ecuador": ["IqVljWKsGbY", "Where Ecuador finish when the World Cup is played as a league"],
+  "Japan": ["IqVljWKsGbY", "Where Japan finish when the World Cup is played as a league"],
+  "Sweden": ["IqVljWKsGbY", "Where Sweden finish when the World Cup is played as a league"],
+  "Tunisia": ["IqVljWKsGbY", "Where Tunisia finish when the World Cup is played as a league"],
+  "Belgium": ["IqVljWKsGbY", "Where Belgium finish when the World Cup is played as a league"],
+  "Egypt": ["IqVljWKsGbY", "Where Egypt finish when the World Cup is played as a league"],
+  "Iran": ["IqVljWKsGbY", "Where Iran finish when the World Cup is played as a league"],
+  "New Zealand": ["IqVljWKsGbY", "Where New Zealand finish when the World Cup is played as a league"],
+  "Spain": ["IqVljWKsGbY", "Where Spain finish when the World Cup is played as a league"],
+  "Cape Verde": ["IqVljWKsGbY", "Where Cape Verde finish when the World Cup is played as a league"],
+  "Saudi Arabia": ["IqVljWKsGbY", "Where Saudi Arabia finish when the World Cup is played as a league"],
+  "Uruguay": ["IqVljWKsGbY", "Where Uruguay finish when the World Cup is played as a league"],
+  "France": ["IqVljWKsGbY", "Where France finish when the World Cup is played as a league"],
+  "Senegal": ["IqVljWKsGbY", "Where Senegal finish when the World Cup is played as a league"],
+  "Iraq": ["IqVljWKsGbY", "Where Iraq finish when the World Cup is played as a league"],
+  "Norway": ["IqVljWKsGbY", "Where Norway finish when the World Cup is played as a league"],
+  "Argentina": ["IqVljWKsGbY", "Where Argentina finish when the World Cup is played as a league"],
+  "Algeria": ["IqVljWKsGbY", "Where Algeria finish when the World Cup is played as a league"],
+  "Austria": ["IqVljWKsGbY", "Where Austria finish when the World Cup is played as a league"],
+  "Jordan": ["IqVljWKsGbY", "Where Jordan finish when the World Cup is played as a league"],
+  "Portugal": ["IqVljWKsGbY", "Where Portugal finish when the World Cup is played as a league"],
+  "DR Congo": ["IqVljWKsGbY", "Where DR Congo finish when the World Cup is played as a league"],
+  "Uzbekistan": ["IqVljWKsGbY", "Where Uzbekistan finish when the World Cup is played as a league"],
+  "Colombia": ["IqVljWKsGbY", "Where Colombia finish when the World Cup is played as a league"],
+  "Croatia": ["IqVljWKsGbY", "Where Croatia finish when the World Cup is played as a league"],
+  "Ghana": ["IqVljWKsGbY", "Where Ghana finish when the World Cup is played as a league"],
+  "Panama": ["IqVljWKsGbY", "Where Panama finish when the World Cup is played as a league"],
   "England": ["R3HP4xPSYyE", "Would a United Kingdom team win the World Cup?"],
   "Scotland": ["R3HP4xPSYyE", "Would a United Kingdom team win the World Cup?"],
   "Wales": ["R3HP4xPSYyE", "Would a United Kingdom team win the World Cup?"],
@@ -61,7 +122,7 @@ const COUNTRIES = {
 const DEFAULT = ["8LPKx5SnDMM", c => `See how ${c} did when every country entered the World Cup`];
 
 /* extra "more videos" links per page (the page's own video is never shown) */
-const MORE = ["e_duLwsxrFY", "rMPmBRF13v4", "TtiUK9gZ10g", "pkrpRkPZQuQ", "wqo_PasQi2Q", "cASqCc4-UdQ", "BvINHwFqI3I"];
+const MORE = ["TvPY6E_N5mE", "e_duLwsxrFY", "rMPmBRF13v4", "TtiUK9gZ10g", "pkrpRkPZQuQ", "wqo_PasQi2Q", "cASqCc4-UdQ", "BvINHwFqI3I"];
 
 /* --------------------------------------------------------------------- */
 (function () {
