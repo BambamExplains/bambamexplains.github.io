@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Long Until YOUR Country Wins the World Cup? | Bambam Explains</title>
+<meta name="description" content="All 211 FIFA countries in one straight knockout, replayed until every country wins. Type your country to see how many years you would wait.">
+<meta property="og:title" content="How Long Until YOUR Country Wins the World Cup?">
+<meta property="og:description" content="211 countries, one knockout, exact odds. Find your country's wait. Bambam Explains.">
+<link rel="icon" type="image/png" href="../every-club/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1b3d;--card:#16295a;--card2:#1d3470;--yel:#ffd21f;--txt:#f2f5ff;--mut:#9fb0d9;--red:#ff5a5a;--grn:#35d07f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(900px 500px at 50% 0,#12306b 0,transparent 70%),linear-gradient(#081330,#050b1c);background-color:#050b1c;color:var(--txt);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:26px 16px 60px;position:relative}
+.hdr{text-align:center;padding:6px 0 4px}
+.logo{width:min(300px,78vw);height:auto}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(32px,8vw,54px);line-height:1.04;margin:14px 0 8px;color:#fff;text-transform:uppercase;text-align:center}
+h1 span{color:var(--yel)}
+.sub{color:var(--mut);font-size:16px;margin:0 0 18px;line-height:1.45;text-align:center}
+.sub b{color:#fff}
+.watch{display:block;width:max-content;margin:0 auto 20px;background:#ff2a2a;color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:12px 20px;font-size:16px}
+.search{position:relative}
+input{width:100%;font-size:19px;padding:15px 16px;border-radius:12px;border:3px solid var(--yel);background:#fff;color:#111;outline:none;font-family:inherit}
+.sug{position:absolute;left:0;right:0;top:100%;background:#fff;color:#111;border-radius:0 0 12px 12px;box-shadow:0 12px 30px rgba(0,0,0,.4);z-index:5;max-height:55vh;overflow:auto}
+.sug div{padding:10px 14px;cursor:pointer;border-top:1px solid #eee;font-size:16px;display:flex;gap:10px;align-items:center}
+.sug div:hover,.sug div.on{background:#fff4c2}
+.tabs{display:flex;gap:8px;margin:16px 0 4px;justify-content:center;flex-wrap:wrap}
+.tabs button{font-family:inherit;font-weight:800;border:0;border-radius:12px;background:var(--card2);color:var(--txt);padding:9px 16px;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--yel);color:#111}
+.fl{width:24px;height:18px;object-fit:cover;border-radius:2px;vertical-align:-3px;margin-right:6px;background:#2c4380;flex:none}
+.fl.big{width:48px;height:34px;margin:0 12px 0 0;vertical-align:middle}
+.res{margin-top:18px}
+.card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.club{font-family:Anton,Impact,sans-serif;font-size:clamp(26px,7vw,36px);text-transform:uppercase;line-height:1.08;display:flex;align-items:center;justify-content:center}
+.meta{color:var(--mut);font-size:14px;margin:6px 0 14px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+.stat{background:var(--card2);border-radius:12px;padding:12px;text-align:center}
+.stat .k{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:1px;font-weight:800}
+.stat .v{font-family:Anton,Impact,sans-serif;font-size:32px;color:var(--yel);line-height:1.15}
+.stat .v.red{color:var(--red)}.stat .v.grn{color:var(--grn)}
+.stat .s{font-size:12px;color:var(--mut)}
+h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:21px;letter-spacing:.5px;margin:20px 0 8px;text-align:center}
+.hist{display:flex;align-items:flex-end;gap:2px;height:120px;padding:0 2px;border-bottom:1px solid #2a4079}
+.hist i{flex:1;background:#3a5aa8;border-radius:2px 2px 0 0;min-height:1px;position:relative}
+.hist i.top{background:var(--yel)}.hist i.rel{background:#7d3b54}.hist i.mx{outline:2px solid #fff}
+.hlab{display:flex;justify-content:space-between;color:var(--mut);font-size:11px;margin-top:4px}
+.big{font-size:18px;font-weight:800;text-align:center;margin:10px 0 2px;line-height:1.4}
+.big b{color:var(--yel)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 5px;border-top:1px solid #2a4079;text-align:left}
+th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:800}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.me td{background:#24407f}
+tr.z td{color:#ffb3b3}
+tr.click{cursor:pointer}tr.click:hover td{background:#1f3a78}
+.won{color:var(--grn);font-weight:800}.lost{color:var(--red);font-weight:800}.drw{color:var(--mut);font-weight:800}
+.note{color:var(--mut);font-size:13px;line-height:1.5;text-align:center}
+/* Unhooked ad (Android only) */
+.ad{display:block;margin:18px 0;border-radius:14px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.3);border:1px solid #2a2a2a}
+.ad img{display:block;width:100%;height:auto}
+.more{margin-top:34px}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:640px){.mv{grid-template-columns:repeat(4,1fr)}}
+.mv a{color:#fff;text-decoration:none;background:var(--card);border-radius:10px;overflow:hidden;font-size:12.5px;font-weight:700;line-height:1.3;display:block}
+.mv img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#222}
+.mv span{display:block;padding:7px 8px 9px}
+.sub-btn{display:inline-block;background:#ff0000;color:#fff!important;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 20px;font-size:15px;margin-top:6px}
+footer{margin-top:40px;color:var(--mut);font-size:13px;line-height:1.7;text-align:center}
+footer a{color:var(--yel)}
+.soc{display:inline-flex;gap:14px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.pill.in{background:#1f6b45;color:#d9ffe9}.pill.out{background:#6b1f2c;color:#ffd9de}
+.mres{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #2a4079;font-size:14px}
+.mres .sc{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ttl{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:1px;font-weight:800;margin:16px 0 4px}
+.gg{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:620px){.gg{grid-template-columns:1fr 1fr}}
+.tabbtn{display:block;background:var(--card2);color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:11px 14px;margin:8px 0;font-size:14.5px}.tabbtn:hover{background:#264690}
+.rk td.w{color:var(--yel);font-weight:800}.cmp{font-family:Anton,Impact,sans-serif;font-size:22px;text-transform:uppercase;text-align:center;color:#fff;margin:14px 0 4px}.sharebtn{display:block;margin:12px auto 0;font-family:inherit;font-weight:800;border:0;border-radius:10px;background:var(--yel);color:#111;padding:10px 18px;font-size:14px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hdr"><a href="https://www.youtube.com/@bambamexplains" target="_blank" rel="noopener"><img class="logo" src="../every-club/logo.png" alt="Bambam Explains"></a></div>
+<h1>How long until <span>your country</span> wins the World Cup?</h1>
+<p class="sub">We put all <b>211 FIFA countries</b> into one straight knockout, seeded by Elo, and replayed it until every country had won. Type your country to see its exact odds and how many years you would wait, with one World Cup every 4 years.<br>Team strength: World Football Elo ratings (eloratings.net, 10 Dec 2026)</p>
+<a class="watch" id="vlink" target="_blank" rel="noopener">&#9654; Watch the video</a>
+<div class="search"><input id="q" placeholder="Search your country" autocomplete="off" spellcheck="false"><div class="sug" id="sug" hidden></div></div>
+<div class="tabs"><button id="t1" class="on">Your country</button><button id="t2">Full ranking</button><button id="t3">The San Marino run</button></div>
+<div class="res" id="res"></div>
+<a class="ad" id="ad" hidden href="https://play.google.com/store/apps/details?id=app.unhooked&amp;referrer=utm_source%3Dbambam_site%26utm_campaign%3Dwait" target="_blank" rel="noopener sponsored" data-goatcounter-click="unhooked-ad" data-goatcounter-title="Unhooked ad (wait)"><img src="../euro2028/unhooked_ad.png" width="1200" height="440" alt="You lose 40 days a year to doom scrolling. Unhooked: control your scroll. Get it on Android."></a>
+<div class="more"><h3 id="mvh">More Bambam simulations</h3><div id="also"></div><div class="mv" id="mv"></div></div>
+<footer>
+<a class="sub-btn" href="https://www.youtube.com/@bambamexplains?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="subscribe-button">&#9654; Subscribe</a><br>
+<span class="soc"><a href="https://www.youtube.com/@bambamexplains" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/BambamExplains" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/bambamexplains" target="_blank" rel="noopener">Instagram</a></span><br>
+Made by Bambam Explains &middot; Team strength: World Football Elo Ratings (eloratings.net, 10 Dec 2026)<br>A simulation, not a prediction you can bet on. One straight knockout of all 211 FIFA members; wait = average years between wins with one World Cup every 4 years.
+</footer>
+</div>
+<script>
+const VIDEO_ID="TvPY6E_N5mE";
+const VIDEO_URL=VIDEO_ID==="VIDEO_ID"?"https://www.youtube.com/@bambamexplains":"https://www.youtube.com/watch?v="+VIDEO_ID;
+const MV=[["e_duLwsxrFY","Euro 2028 Simulated: Where Does Your Country Finish?"],["8JoqgW6lx34","We Simulated Euro 2028 20,000 Times. Here's Who Wins"],["8LPKx5SnDMM","What If Every Country Was in the World Cup? We Simulated It"],["HQVX8yJLBqQ","We Simulated the 2030 World Cup 20,000 Times. Here's Who Wins"],["TtiUK9gZ10g","What If Every World Cup Winner Was Banned From the World Cup?"],["BvINHwFqI3I","Who Wins the World Cup If Everyone Plays for the Country They Were Born In?"],["wqo_PasQi2Q","What If Every Continent Sent ONE Team to the World Cup?"],["dR3kV583VwY","We Simulated Every World Cup Until 2050. Here's Who Wins"],["pkrpRkPZQuQ","4,096 Clubs. One Knockout. Who Wins? (Find Your Club)"]];
+const $=id=>document.getElementById(id);
+$("vlink").href=VIDEO_URL;
+const TT={};
+function card(v){return `<a href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener" data-goatcounter-click="watch/${v[0]}/${cur?cur.n:"none"}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg"><span data-vid="${v[0]}">${TT[v[0]]||v[1]}</span></a>`}
+function renderMV(){const list=MV.slice(0,8);$("mv").innerHTML=list.map(card).join("");
+  list.forEach(v=>{if(TT[v[0]])return;fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/watch?v="+v[0])).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.title)return;TT[v[0]]=d.title;document.querySelectorAll(`[data-vid="${v[0]}"]`).forEach(e=>e.textContent=d.title)}).catch(()=>{})})}
+const ANDROID=/Android/i.test(navigator.userAgent||"");if(ANDROID)$("ad").hidden=false;
+function placeAd(){if(!ANDROID)return;const g=document.querySelector("#res .grid");const c=document.querySelector("#res .card");if(g)g.after($("ad"));else if(c)c.before($("ad"))}
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const ALIAS={usa:"United States",america:"United States",holland:"Netherlands",uk:"England",britain:"England",ni:"Northern Ireland",roi:"Ireland",eire:"Ireland",bosnia:"Bosnia and Herzegovina",korea:"South Korea",turkey:"Türkiye",turkiye:"Türkiye",czechrepublic:"Czechia",macedonia:"North Macedonia"};
+const UNITS=["","thousand","million","billion","trillion","quadrillion","quintillion","sextillion","septillion","octillion","nonillion","decillion"];
+function fmt(v){if(v<1000){const s=v>=100?Math.round(v):v>=10?+v.toFixed(1):+v.toFixed(2);return String(s)}
+  let e=Math.min(Math.floor(Math.log10(v)/3),11);let m=v/Math.pow(10,3*e);if(+m.toPrecision(3)>=1000&&e<11){e++;m=v/Math.pow(10,3*e)}
+  const s=m>=100?Math.round(m):m>=10?+m.toFixed(1):+m.toFixed(2);return s+" "+UNITS[e]}
+const yrs=v=>{const s=fmt(v);return (s==="1"?"1 year":s+" years")};
+const ord=n=>n+(["th","st","nd","rd"][(n%100-20)%10]||["th","st","nd","rd"][n%100]||"th");
+function cmp(w){if(w<=80)return "You could see it in your lifetime";if(w<=1000)return "Your great-great-great-grandkids might";if(w<=5000)return "As long ago as ancient Egypt";if(w<=300000)return "Longer than all of human civilisation";if(w<=5e6)return "Longer than modern humans have existed";if(w<=6.6e7)return "Longer than humans have existed";if(w<=4.5e9)return "Longer than since the dinosaurs died out";if(w<=1.38e10)return "Before the universe doubles its age";return fmt(w/1.38e10)+" times the age of the universe"}
+let D=null,byN={},mode=1,cur=null;
+const flag=(f,c="fl")=>`<img class="${c}" src="https://flagcdn.com/w80/${f}.png" alt="">`;
+const FM={};
+const find=s=>{const k=norm(s);if(ALIAS[k])return byN[norm(ALIAS[k])];return byN[k]||null};
+renderMV();
+fetch("data.json").then(r=>r.json()).then(d=>{D=d;d.teams.forEach(t=>{byN[norm(t.n)]=t;FM[t.n]=t.f});
+  const h=decodeURIComponent(location.hash.slice(1));if(h&&find(h)){cur=find(h);q.value=cur.n;show(cur)}else show(null)});
+const q=$("q"),sug=$("sug");let hi=0,list=[];
+q.addEventListener("input",()=>{const k=norm(q.value);if(!k||!D){sug.hidden=true;return}
+  list=D.teams.filter(t=>norm(t.n).includes(k)||Object.entries(ALIAS).some(([a,v])=>a.startsWith(k)&&v===t.n)).slice(0,8);hi=0;
+  sug.innerHTML=list.map((t,i)=>`<div class="${i?"":"on"}" data-i="${i}">${flag(t.f)}${t.n}</div>`).join("");sug.hidden=!list.length});
+q.addEventListener("keydown",e=>{if(sug.hidden)return;if(e.key==="ArrowDown"){hi=Math.min(list.length-1,hi+1)}else if(e.key==="ArrowUp"){hi=Math.max(0,hi-1)}else if(e.key==="Enter"){pick(list[hi]);return}else return;
+  e.preventDefault();[...sug.children].forEach((c,i)=>c.classList.toggle("on",i===hi))});
+sug.addEventListener("click",e=>{const d=e.target.closest("div[data-i]");if(d)pick(list[+d.dataset.i])});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))sug.hidden=true});
+function pick(t){if(!t)return;sug.hidden=true;q.value=t.n;setMode(1);show(t);history.replaceState(null,"","#"+encodeURIComponent(t.n));window.scrollTo({top:$("res").offsetTop-90,behavior:"smooth"});
+  if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"wait/"+t.n,title:t.n,event:true})}
+function setMode(m){mode=m;["t1","t2","t3"].forEach((id,i)=>$(id).classList.toggle("on",i+1===m))}
+$("t1").onclick=()=>{setMode(1);show(cur)};$("t2").onclick=()=>{setMode(2);ranking()};$("t3").onclick=()=>{setMode(3);run()};
+function rows(T){return `<table class="rk"><tr><th>#</th><th>Country</th><th class="n">Wait</th></tr>${T.map(t=>`<tr class="click${cur&&cur.n===t.n?" me":""}" data-n="${t.n}"><td>${t.rank}</td><td>${flag(t.f)}${t.n}</td><td class="n w">${yrs(t.wy)}</td></tr>`).join("")}</table>`}
+function show(t){cur=t;if(mode!==1)return;
+  if(!t){const top=D?D.teams.slice().sort((a,b)=>a.rank-b.rank).slice(0,10):[];
+    $("res").innerHTML=`<div class="card"><p class="big">Pick a country to see <b>how long you would wait</b> for it to win the World Cup.</p><p class="note">The 10 shortest waits so far:</p>${rows(top)}</div>`;placeAd();bindRows();return}
+  const w=t.wy;
+  $("res").innerHTML=`<div class="card"><div class="club">${flag(t.f,"fl big")}${t.n}</div>
+  <div class="meta">Elo ${t.elo} &middot; seed #${t.seed} of 211</div>
+  <div class="grid">
+   <div class="stat"><div class="k">Chance per World Cup</div><div class="v">1 in ${fmt(t.wc)}</div></div>
+   <div class="stat"><div class="k">Expected wait</div><div class="v">${yrs(w)}</div></div>
+   <div class="stat"><div class="k">Wait rank</div><div class="v grn">${ord(t.rank)}</div><div class="s">shortest of 211</div></div>
+  </div>
+  <div class="cmp">${cmp(w)}</div>
+  <p class="note">Rank: ${ord(t.rank)} shortest wait of 211</p>
+  <button class="sharebtn" id="share">Share ${t.n}'s wait</button></div>`;
+  $("share").onclick=()=>{const u=location.origin+location.pathname+"#"+encodeURIComponent(t.n);const txt=`${t.n} would wait ${yrs(w)} for a World Cup win. How long is yours?`;
+    if(navigator.share)navigator.share({title:document.title,text:txt,url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>{$("share").textContent="Link copied"}).catch(()=>{});
+    if(window.goatcounter&&goatcounter.count)goatcounter.count({path:"wait/share/"+t.n,title:"share",event:true})};
+  placeAd();renderMV()}
+function ranking(){const T=D.teams.slice().sort((a,b)=>a.rank-b.rank);
+  $("res").innerHTML=`<div class="card"><h3 style="margin-top:0">Shortest to longest wait</h3><p class="note">Average years until each country wins. Tap a row to open it.</p>${rows(T)}</div>`;placeAd();bindRows()}
+function run(){$("res").innerHTML=`<div class="card"><h3 style="margin-top:0">The San Marino run</h3><p class="note">One random World Cup from all the ones San Marino win (the maths, not a prediction).</p>
+  ${D.sm.map(m=>`<div class="mres"><span>${m.round}: vs ${flag(m.f)}${m.opponent}</span><span class="sc won">${m.score}</span></div>`).join("")}</div>`;placeAd()}
+function bindRows(){document.querySelectorAll("tr.click").forEach(r=>r.onclick=()=>pick(byN[norm(r.dataset.n)]))}
+</script>
+<script data-goatcounter="https://bambamexplains.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/sim-cta.js" defer></script>
+</body>
+</html>
