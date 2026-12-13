@@ -24,3 +24,6 @@ background:linear-gradient(135deg,#ffcc00,#ff9f1a);color:#111;border:3px solid #
     if (after) after.after(a); else document.body.prepend(a);
   }
 })();
+
+/* load ads (bottom banner) */
+(function(){if(window.__bbAdsL)return;window.__bbAdsL=1;var s=document.createElement("script");s.src="/ads.js?v=3";s.async=true;document.body.appendChild(s);})();

@@ -164,3 +164,6 @@ const MORE = ["TvPY6E_N5mE", "e_duLwsxrFY", "rMPmBRF13v4", "TtiUK9gZ10g", "pkrpR
   });
 })();
 
+
+/* load ads (bottom banner) */
+(function(){if(window.__bbAdsL)return;window.__bbAdsL=1;var s=document.createElement("script");s.src="/ads.js?v=3";s.async=true;document.body.appendChild(s);})();
