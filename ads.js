@@ -25,11 +25,9 @@
 
   function frame(b) {
     var f = document.createElement("iframe");
-    f.width = b.w; f.height = b.h; f.scrolling = "no"; f.loading = "lazy";
+    f.width = b.w; f.height = b.h; f.scrolling = "no"; 
     f.title = "Advertisement";
-    f.srcdoc = "<!doctype html><html><body style='margin:0'><script>atOptions={'key':'" + b.key +
-      "','format':'iframe','height':" + b.h + ",'width':" + b.w + ",'params':{}};<\/script>" +
-      "<script data-cfasync='false' src='" + HOST + "/22/" + b.key + "'><\/script></body></html>";
+    f.src = "/adframe.html?k=" + b.key + "&w=" + b.w + "&h=" + b.h;
     return f;
   }
 
