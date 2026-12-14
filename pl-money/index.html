@@ -1,1 +1,136 @@
-<!-- placeholder -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Wolves Earn More Than Inter Milan: How We Worked It Out | Bambam Explains</title>
+<meta name="description" content="Premier League TV money explained, and the full method behind our 20,000-decade simulation of today's split vs La Liga's split vs a perfectly equal split.">
+<link rel="icon" type="image/png" href="../every-club/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1b3d;--card:#16295a;--card2:#1d3470;--yel:#ffd21f;--txt:#f2f5ff;--mut:#9fb0d9;--red:#ff5a5a;--grn:#35d07f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(900px 500px at 50% 0,#12306b 0,transparent 70%),linear-gradient(#081330,#050b1c);background-color:#050b1c;color:var(--txt);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:26px 16px 60px;position:relative}
+.hdr{text-align:center;padding:6px 0 4px}
+.logo{width:min(300px,78vw);height:auto}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(32px,8vw,54px);line-height:1.04;margin:14px 0 8px;color:#fff;text-transform:uppercase;text-align:center}
+h1 span{color:var(--yel)}
+.sub{color:var(--mut);font-size:16px;margin:0 0 18px;line-height:1.45;text-align:center}
+.sub b{color:#fff}
+.watch{display:block;width:max-content;margin:0 auto 20px;background:#ff2a2a;color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:12px 20px;font-size:16px}
+.search{position:relative}
+input{width:100%;font-size:19px;padding:15px 16px;border-radius:12px;border:3px solid var(--yel);background:#fff;color:#111;outline:none;font-family:inherit}
+.sug{position:absolute;left:0;right:0;top:100%;background:#fff;color:#111;border-radius:0 0 12px 12px;box-shadow:0 12px 30px rgba(0,0,0,.4);z-index:5;max-height:55vh;overflow:auto}
+.sug div{padding:10px 14px;cursor:pointer;border-top:1px solid #eee;font-size:16px;display:flex;gap:10px;align-items:center}
+.sug div:hover,.sug div.on{background:#fff4c2}
+.tabs{display:flex;gap:8px;margin:16px 0 4px;justify-content:center;flex-wrap:wrap}
+.tabs button{font-family:inherit;font-weight:800;border:0;border-radius:12px;background:var(--card2);color:var(--txt);padding:9px 16px;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--yel);color:#111}
+.fl{width:24px;height:18px;object-fit:cover;border-radius:2px;vertical-align:-3px;margin-right:6px;background:#2c4380;flex:none}
+.fl.big{width:48px;height:34px;margin:0 12px 0 0;vertical-align:middle}
+.res{margin-top:18px}
+.card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.club{font-family:Anton,Impact,sans-serif;font-size:clamp(26px,7vw,36px);text-transform:uppercase;line-height:1.08;display:flex;align-items:center;justify-content:center}
+.meta{color:var(--mut);font-size:14px;margin:6px 0 14px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+.stat{background:var(--card2);border-radius:12px;padding:12px;text-align:center}
+.stat .k{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:1px;font-weight:800}
+.stat .v{font-family:Anton,Impact,sans-serif;font-size:32px;color:var(--yel);line-height:1.15}
+.stat .v.red{color:var(--red)}.stat .v.grn{color:var(--grn)}
+.stat .s{font-size:12px;color:var(--mut)}
+h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:21px;letter-spacing:.5px;margin:20px 0 8px;text-align:center}
+.hist{display:flex;align-items:flex-end;gap:2px;height:120px;padding:0 2px;border-bottom:1px solid #2a4079}
+.hist i{flex:1;background:#3a5aa8;border-radius:2px 2px 0 0;min-height:1px;position:relative}
+.hist i.top{background:var(--yel)}.hist i.rel{background:#7d3b54}.hist i.mx{outline:2px solid #fff}
+.hlab{display:flex;justify-content:space-between;color:var(--mut);font-size:11px;margin-top:4px}
+.big{font-size:18px;font-weight:800;text-align:center;margin:10px 0 2px;line-height:1.4}
+.big b{color:var(--yel)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 5px;border-top:1px solid #2a4079;text-align:left}
+th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:800}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.me td{background:#24407f}
+tr.z td{color:#ffb3b3}
+tr.click{cursor:pointer}tr.click:hover td{background:#1f3a78}
+.won{color:var(--grn);font-weight:800}.lost{color:var(--red);font-weight:800}.drw{color:var(--mut);font-weight:800}
+.note{color:var(--mut);font-size:13px;line-height:1.5;text-align:center}
+/* Unhooked ad (Android only) */
+.ad{display:block;margin:18px 0;border-radius:14px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.3);border:1px solid #2a2a2a}
+.ad img{display:block;width:100%;height:auto}
+.more{margin-top:34px}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:640px){.mv{grid-template-columns:repeat(4,1fr)}}
+.mv a{color:#fff;text-decoration:none;background:var(--card);border-radius:10px;overflow:hidden;font-size:12.5px;font-weight:700;line-height:1.3;display:block}
+.mv img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#222}
+.mv span{display:block;padding:7px 8px 9px}
+.sub-btn{display:inline-block;background:#ff0000;color:#fff!important;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 20px;font-size:15px;margin-top:6px}
+footer{margin-top:40px;color:var(--mut);font-size:13px;line-height:1.7;text-align:center}
+footer a{color:var(--yel)}
+.soc{display:inline-flex;gap:14px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.pill.in{background:#1f6b45;color:#d9ffe9}.pill.out{background:#6b1f2c;color:#ffd9de}
+.mres{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #2a4079;font-size:14px}
+.mres .sc{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ttl{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:1px;font-weight:800;margin:16px 0 4px}
+.gg{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:620px){.gg{grid-template-columns:1fr 1fr}}
+.tabbtn{display:block;background:var(--card2);color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:11px 14px;margin:8px 0;font-size:14.5px}.tabbtn:hover{background:#264690}
+</style>
+<style>.step{display:flex;gap:12px;align-items:flex-start;margin:10px 0}.step b.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--yel);color:#111;font-family:Anton;font-size:20px;display:flex;align-items:center;justify-content:center}.card p,.card li{line-height:1.55;font-size:15px}.card ul{padding-left:20px}a{color:var(--yel)}</style>
+</head><body><div class="wrap">
+<div class="hdr"><a href="https://www.youtube.com/@bambamexplains" target="_blank" rel="noopener"><img class="logo" src="../every-club/logo.png" alt="Bambam Explains"></a></div>
+<h1>Why Wolves earn more than <span>Inter Milan</span></h1>
+<p class="sub">How the Premier League splits its TV money, and <b>exactly how our simulation reached its answer</b>.</p>
+<a class="watch" id="vlink" href="https://www.youtube.com/@bambamexplains" target="_blank" rel="noopener" data-goatcounter-click="watch-video">&#9654; Watch the video</a>
+
+<div class="card"><h3>The money (2025/26)</h3>
+<div class="grid">
+<div class="stat"><div class="k">Paid to 20 clubs</div><div class="v">$4.2bn</div><div class="s">£3.14bn, +11%</div></div>
+<div class="stat"><div class="k">Equal share, every club</div><div class="v">$133m</div><div class="s">£99.6m</div></div>
+<div class="stat"><div class="k">Arsenal (1st)</div><div class="v">$265m</div><div class="s">£198.1m</div></div>
+<div class="stat"><div class="k">Wolves (20th)</div><div class="v">$157m</div><div class="s">£117.2m</div></div>
+<div class="stat"><div class="k">Top : bottom</div><div class="v">1.69</div><div class="s">cap is 1.8</div></div>
+<div class="stat"><div class="k">Inter (Serie A champions)</div><div class="v red">~$96m</div><div class="s">~€82m</div></div>
+</div></div>
+
+<div class="card"><h3>How we worked it out</h3>
+<div class="step"><b class="n">1</b><div><b>Money.</b> We took the same £3.14bn pot and gave it to the 20 clubs in this season's Premier League three ways: today's split (equal share + merit by position + TV picks), a La Liga-style split (50% equal, 25% on results over five seasons, 25% on popularity; tuned to La Liga's real 4:1 spread) and a perfectly equal split.</div></div>
+<div class="step"><b class="n">2</b><div><b>Money becomes strength.</b> Each club's total income = its own income (tickets, commercial, Europe) + its TV cheque. Using today's 20 clubs we measured how much stronger richer clubs are (team rating vs the log of income) and used that line to turn money into a target strength.</div></div>
+<div class="step"><b class="n">3</b><div><b>Strength changes slowly.</b> Each season a club closes about 35% of the gap to its target, plus random luck (and a 5% chance of a big shock like a bad manager). Winning also nudges a club's own income up by up to ~20%.</div></div>
+<div class="step"><b class="n">4</b><div><b>Play it out.</b> Every match of 10 seasons (38 games each, home advantage, goals drawn from each side's expected goals), three down and three up each year. Then the whole decade 20,000 times per rule.</div></div>
+</div>
+
+<div class="card"><h3>The results (20,000 decades each)</h3>
+<table><tr><th></th><th class=n>Today</th><th class=n>La Liga 4:1</th><th class=n>Equal</th></tr>
+<tr><td>Different champions per decade</td><td class=n>4.7</td><td class=n>4.5</td><td class=n>4.7</td></tr>
+<tr><td>A non-big-six club wins the league at least once</td><td class=n>70%</td><td class=n>58%</td><td class=n>71%</td></tr>
+<tr><td>Big-six share of titles</td><td class=n>86%</td><td class=n>90%</td><td class=n>86%</td></tr>
+<tr><td>Decades with a 100-point season</td><td class=n>15%</td><td class=n>19%</td><td class=n>13%</td></tr>
+<tr><td>Year 10 points gap, 1st to 20th</td><td class=n>61</td><td class=n>63</td><td class=n>61</td></tr>
+<tr><td>Year 10 upset rate</td><td class=n>23.5%</td><td class=n>22.7%</td><td class=n>23.9%</td></tr>
+</table>
+<p class="big">The split moves the needle a little. <b>The big clubs' own income</b> is what really separates them.</p></div>
+
+<div class="card"><h3>Every club's TV cheque under each rule</h3>
+<p class="note">Day one of the simulation, in US dollars (£1 = $1.34). Last column: how much of the club's total income is TV money today.</p>
+<table><tr><th>Club</th><th class=n>Today</th><th class=n>La Liga</th><th class=n>Equal</th><th class=n>TV share</th></tr><tr><td>Arsenal</td><td class=n>$267m</td><td class=n>$381m</td><td class=n>$211m</td><td class=n>28%</td></tr><tr><td>Manchester City</td><td class=n>$265m</td><td class=n>$377m</td><td class=n>$211m</td><td class=n>27%</td></tr><tr><td>Liverpool</td><td class=n>$259m</td><td class=n>$370m</td><td class=n>$211m</td><td class=n>27%</td></tr><tr><td>Brighton</td><td class=n>$244m</td><td class=n>$229m</td><td class=n>$211m</td><td class=n>65%</td></tr><tr><td>Leeds United</td><td class=n>$235m</td><td class=n>$149m</td><td class=n>$211m</td><td class=n>56%</td></tr><tr><td>Aston Villa</td><td class=n>$228m</td><td class=n>$240m</td><td class=n>$211m</td><td class=n>44%</td></tr><tr><td>Brentford</td><td class=n>$226m</td><td class=n>$202m</td><td class=n>$211m</td><td class=n>83%</td></tr><tr><td>Tottenham</td><td class=n>$226m</td><td class=n>$303m</td><td class=n>$211m</td><td class=n>28%</td></tr><tr><td>Chelsea</td><td class=n>$219m</td><td class=n>$261m</td><td class=n>$211m</td><td class=n>33%</td></tr><tr><td>Bournemouth</td><td class=n>$219m</td><td class=n>$191m</td><td class=n>$211m</td><td class=n>81%</td></tr><tr><td>Manchester United</td><td class=n>$211m</td><td class=n>$312m</td><td class=n>$211m</td><td class=n>23%</td></tr><tr><td>Newcastle</td><td class=n>$206m</td><td class=n>$207m</td><td class=n>$211m</td><td class=n>47%</td></tr><tr><td>Hull City</td><td class=n>$195m</td><td class=n>$94m</td><td class=n>$211m</td><td class=n>85%</td></tr><tr><td>Nottingham Forest</td><td class=n>$192m</td><td class=n>$161m</td><td class=n>$211m</td><td class=n>68%</td></tr><tr><td>Fulham</td><td class=n>$183m</td><td class=n>$151m</td><td class=n>$211m</td><td class=n>70%</td></tr><tr><td>Everton</td><td class=n>$181m</td><td class=n>$146m</td><td class=n>$211m</td><td class=n>68%</td></tr><tr><td>Coventry City</td><td class=n>$167m</td><td class=n>$97m</td><td class=n>$211m</td><td class=n>79%</td></tr><tr><td>Ipswich Town</td><td class=n>$166m</td><td class=n>$100m</td><td class=n>$211m</td><td class=n>73%</td></tr><tr><td>Sunderland</td><td class=n>$160m</td><td class=n>$106m</td><td class=n>$211m</td><td class=n>75%</td></tr><tr><td>Crystal Palace</td><td class=n>$159m</td><td class=n>$132m</td><td class=n>$211m</td><td class=n>66%</td></tr></table></div>
+
+<div class="card"><h3>What we didn't model</h3><ul>
+<li>Owners pumping in extra cash, spending rules (PSR) and the transfer market.</li>
+<li>Parachute payments; relegated clubs don't come back in the model.</li>
+<li>The TV deals growing over the decade (the pot is held at £3.14bn).</li>
+<li>Team ratings are an in-season Elo snapshot (Foresportia, 13 Dec 2026), blended with each club's income.</li></ul>
+<p class="note">Treat it as a direction, not a prophecy.</p></div>
+
+<a class="ad" id="ad" hidden href="https://play.google.com/store/apps/details?id=app.unhooked&amp;referrer=utm_source%3Dbambam_site%26utm_campaign%3Dplmoney" target="_blank" rel="noopener sponsored" data-goatcounter-click="unhooked-ad" data-goatcounter-title="Unhooked ad (pl money)"><img src="../euro2028/unhooked_ad.png" width="1200" height="440" alt="You lose 40 days a year to doom scrolling. Unhooked: control your scroll. Get it on Android."></a>
+
+<div class="card"><h3>Sources</h3><ul>
+<li>Premier League central payments 2025/26 (published 26 Nov 2026), via <a href="https://theesk.org/2026/11/29/the-analysis-series-premier-league-central-payments-2025-26-merit-facility-fees-efl/">The Esk</a></li>
+<li>Serie A 2025/26 TV money: <a href="https://www.calcioefinanza.it/2026/06/16/serie-a-ricavi-diritti-tv-2025-2026-classifica/">Calcio e Finanza</a></li>
+<li>La Liga 2024/25 TV money: <a href="https://www.laliga.com/en-GB/transparency/economic-management/tv-rights">LaLiga transparency</a></li>
+<li>Club revenues 2024/25: <a href="https://www.sportspro.com/analysis/finance-investment/premier-league-club-finances-2024-25-profit-losses-revenue-chelsea/">SportsPro</a>, Swiss Ramble, <a href="https://www.deloitte.com/uk/en/services/consulting/research/annual-review-of-football-finance-premier-league-clubs.html">Deloitte</a></li>
+</ul></div>
+<p class="note"><a class="sub-btn" href="https://www.youtube.com/@bambamexplains?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="subscribe-button">&#9654; Subscribe</a></p>
+</div>
+<script>const VIDEO_ID="VIDEO_ID";if(VIDEO_ID!=="VIDEO_ID")document.getElementById("vlink").href="https://www.youtube.com/watch?v="+VIDEO_ID;
+if(/Android/i.test(navigator.userAgent||""))document.getElementById("ad").hidden=false;</script>
+<script src="/sim-cta.js" defer></script>
+<script data-goatcounter="https://bambamexplains.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
