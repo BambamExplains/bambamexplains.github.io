@@ -838,8 +838,10 @@ function needCredits(n) {
 }
 
 let simBusy = false;
+function track(ev) { try { const k = 'ev:' + ev; if (ev !== 'purchase' && ev !== 'sim-paid' && sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); const go = () => window.goatcounter && window.goatcounter.count ? window.goatcounter.count({ path: 'sim/' + ev, title: ev, event: true }) : setTimeout(go, 1500); go(); } catch (e) {} }
 async function startSim(cost, freeLeft = null) {
   const resim = freeLeft != null, first = FREE1() && !resim, free = resim || cost === 0;
+  if (first) track('free-sim-start');
   if (!free && S.credits < cost) return needCredits(cost);
   let spendId = null;
   if (free) { /* free re-sim: nothing charged */ }
@@ -850,7 +852,7 @@ async function startSim(cost, freeLeft = null) {
     simBusy = false;
     if (d._status === 402) { setCredits(d.tokens); return needCredits(cost); }
     if (d._status !== 200) { toast('Couldn\'t reach the server. Check your connection.'); return build(); }
-    setCredits(d.tokens); spendId = d.spendId;
+    setCredits(d.tokens); spendId = d.spendId; track('sim-paid');
   } else setCredits(S.credits - cost);
   if (resim) toast(`Free re-sim${freeLeft ? ` · ${freeLeft} left` : ''}`);
   if (first) { store.set('free1', true); toast('🎁 Your first sim is on us'); }
@@ -1629,7 +1631,7 @@ function champion(res) {
   <div class="path"><h3 class="H">Road to glory</h3>${pathOf(res).map(([a, b]) => `<div class="p"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
   </div>${footer()}<canvas id="conf"></canvas>`;
   confetti(); setTimeout(() => {
-    if (res.first) { tip('gfree', '.fsim', '🎁 That was your <b>free sim</b>. Every new sim from here uses Bambam Tokens.', false, true); tip('cert', '[data-go=cert]', '🏅 Grab your certificate to share with your mates.', false, true); setTimeout(guideOff, 500); }
+    if (res.first) { track('free-sim-done'); tip('gfree', '.fsim', '🎁 That was your <b>free sim</b>. Every new sim from here uses Bambam Tokens.', false, true); tip('cert', '[data-go=cert]', '🏅 Grab your certificate to share with your mates.', false, true); setTimeout(guideOff, 500); }
     else { if (res.freeLeft > 0) tip('resim', '#rs', '🔁 Run the exact same tournament again, <b>free</b>, twice.'); tip('cert', '[data-go=cert]', '🏅 Get a certificate to share with your mates.'); }
   }, 2500);
   if (res.follow && res.champ.id === res.follow && res.mode !== 'quick' && !res.rewarded && res.cost > 0) { res.rewarded = true; if (ONLINE() && res.spendId) API.call('/refund', { spendId: res.spendId }).then(d => { if (d._status === 200) setCredits(d.tokens); }).catch(() => {}); else setCredits(S.credits + res.cost); const w = document.createElement('div'); w.className = 'won'; w.innerHTML = `🏆 Your team won it! Your ${res.cost} Bambam Tokens are back.`; const k = app.querySelector('.yt'); if (k) k.after(w); }
@@ -1779,6 +1781,7 @@ function springClose(d) {
   d.addEventListener('click', e => { if (e.target === d && !d.dataset.lock) d.remove(); });
 }
 function shop() {
+  track('shop-open');
   app.innerHTML = `${topbar('home')}<div class="shop">
   <h2 class="H" style="font-size:32px;margin:0 0 4px;text-align:center">Get <span class="yl">Bambam Tokens</span></h2><button class="howtok" data-tokinfo2 style="margin:0 auto 4px">How do Bambam Tokens work?</button>${ONLINE() ? '<button class="howtok" data-acct style="margin:0 auto 14px">Your save code (use on another phone)</button>' : ''}
   ${PAY.packs.map((p, i) => `<button style="--i:${i}" class="pk ${p.mid ? 'mid' : ''}" data-pk="${p.id}">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}<span class="cn H">${coin}${p.credits.toLocaleString()}</span><span class="d">About ${Math.floor(p.credits / PRICE_TEAM)} sims</span><span class="pz">${p.price}</span></button>`).join('')}
@@ -1806,6 +1809,7 @@ function loadPayPal() {
   return ppLoad || (ppLoad = new Promise((ok, no) => { const s = document.createElement('script'); s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(PAY.paypal)}&currency=AUD&intent=capture&components=buttons&enable-funding=card`; s.onload = ok; s.onerror = () => { ppLoad = null; no(); }; document.head.appendChild(s); }));
 }
 function paypalCheckout(p) {
+  track('checkout-open');
   ensureAcct().catch(() => {});
   const d = document.createElement('div'); d.className = 'modal'; springClose(d); d.dataset.lock = '1';
   d.innerHTML = `<div class="sh"><h3 class="H">${coin} ${p.credits.toLocaleString()} Bambam Tokens</h3><p>${p.price}. Pay by card or PayPal. Tokens are added straight away.</p><div id="ppb" style="background:#fff;border-radius:12px;padding:12px;min-height:60px"><p style="color:#111;margin:0">Loading secure checkout…</p></div><div style="height:10px"></div><button class="btn dk sm" id="cl">Cancel</button></div>`;
@@ -1819,7 +1823,7 @@ function paypalCheckout(p) {
       onApprove: async data => {
         const box = d.querySelector('#ppb'); if (box) box.innerHTML = '<p style="color:#111;margin:0">Confirming your payment…</p>';
         const r = ONLINE() ? await ensureAcct().then(() => API.call('/paypal', { orderID: data.orderID })).catch(() => ({})) : {};
-        if (r._status === 200) { setCredits(r.tokens); toast(`Payment received: +${r.added.toLocaleString()} Bambam Tokens`); setTimeout(() => { if (!store.get('codeSeen', false)) { store.set('codeSeen', true); accountSheet(); } else resumeSim(); }, 900); }
+        if (r._status === 200) { track('purchase'); setCredits(r.tokens); toast(`Payment received: +${r.added.toLocaleString()} Bambam Tokens`); setTimeout(() => { if (!store.get('codeSeen', false)) { store.set('codeSeen', true); accountSheet(); } else resumeSim(); }, 900); }
         else toast('We couldn\'t confirm that payment. Email unhookedapps@gmail.com with your PayPal receipt.');
         d.remove();
       },
