@@ -11,6 +11,9 @@
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Penalty IQ: a football trivia penalty shootout from Bambam Explains.">
 <title>Penalty IQ</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <meta name="claude:search" content="Penalty IQ is a pass-the-phone football trivia penalty shootout for two to four players. Each right answer is a goal and each wrong one is a miss, played out in an illustrated night stadium with cartoon kickers and a goalkeeper. Styled like the Bambam Explains channel: navy, yellow and bold condensed lettering.">
 <style>@import url('https://cdn.jsdelivr.net/npm/@fontsource/anton@5/index.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css');
@@ -239,76 +242,54 @@ body.cine #hud,body.cine #topbar,body.cine #lower{opacity:0;pointer-events:none}
 .bar .skip{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.45)}
 .st-tag{display:inline-block;font-family:var(--H);font-size:26px;text-transform:uppercase;background:var(--yel);color:#111;padding:4px 14px;border-radius:8px}
 .st-tag.tone-crit{background:var(--red);color:#fff} .st-tag.tone-win{background:var(--pitch);color:#04140c}
-</style>
-<style>
-#grp{position:fixed;inset:0;z-index:40;background:radial-gradient(1200px 700px at 70% -10%,#16243a,#070b13);overflow:auto;color:var(--white);-webkit-user-select:none;user-select:none}
-#grp .gwrap{min-height:100%;padding:max(16px,env(safe-area-inset-top)) 18px 28px;max-width:1500px;margin:0 auto;position:relative}
-#grp .gclose{position:absolute;top:14px;right:14px;min-height:44px;padding:0 16px;background:rgba(255,255,255,.08);color:var(--white);font:800 14px var(--display);letter-spacing:.14em;text-transform:uppercase;z-index:3}
-#grp h1,#grp h2{font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:.02em;margin:0}
-#grp .gmenu{max-width:520px;margin:48px auto 0;display:grid;gap:14px}
-#grp .gmenu h1{font-size:44px}
-#grp .gmenu p,#grp .note{color:var(--muted);font-size:14px;margin:0}
-#grp .gmenu .box{padding:16px;background:rgba(255,255,255,.05);display:grid;gap:10px}
-#grp label{font:800 12px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-#grp input[type=text]{width:100%;min-height:52px;padding:0 14px;background:#0c1422;border:1.5px solid var(--line);color:var(--white);font:800 22px var(--body);text-transform:none;user-select:text;-webkit-user-select:text}
-#grp input.code{text-transform:uppercase;letter-spacing:.3em;text-align:center;font-size:30px}
-#grp .err{color:var(--bad);font-weight:700;font-size:14px}
-#grp .btn{min-height:56px;padding:0 20px;background:var(--volt);color:#10180a;font:900 22px var(--display);letter-spacing:.12em;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
-#grp .btn.alt{background:rgba(255,255,255,.1);color:var(--white)}
-#grp .btn:disabled{opacity:.4}
-/* TV */
-#grp .tv{display:grid;gap:clamp(10px,1.6vw,24px);padding-top:8px}
-#grp .tvh{display:flex;align-items:center;gap:clamp(12px,2vw,32px);flex-wrap:wrap}
-#grp .room{font:900 clamp(40px,7vw,112px)/1 var(--display);letter-spacing:.14em;color:var(--volt)}
-#grp .tvh small{display:block;font:800 clamp(12px,1.3vw,18px) var(--display);letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
-#grp .tvh.mini{gap:14px;padding-right:110px}
-#grp .room.sm{font-size:clamp(22px,2.6vw,40px);letter-spacing:.12em}
-#grp .tvh.mini small{display:inline}
-#grp .qr{width:clamp(110px,14vw,220px);flex:none}
-#grp .qr svg{width:100%;height:auto;display:block}
-#grp .join-how{font-size:clamp(14px,1.7vw,26px);color:#dbe4f0;max-width:34em}
-#grp .tvq{font:900 clamp(26px,4vw,64px)/1.08 var(--display);text-transform:none;letter-spacing:0;margin:0}
-#grp .tvmeta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font:800 clamp(14px,1.6vw,24px) var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-#grp .tvmeta b{color:var(--volt)}
-#grp .tvt{font:900 clamp(44px,6vw,96px)/1 var(--display);margin-left:auto;font-variant-numeric:tabular-nums}
-#grp .tvt.low{color:var(--bad)}
-#grp .topts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,18px)}
-#grp .topt{display:flex;gap:14px;align-items:center;padding:clamp(12px,1.6vw,26px);background:rgba(255,255,255,.07);font:800 clamp(18px,2.6vw,42px)/1.1 var(--body);border-left:6px solid rgba(255,255,255,.25)}
-#grp .topt i{font:900 1.1em var(--display);font-style:normal;color:var(--volt);min-width:1.2em}
-#grp .topt.ok{background:rgba(46,229,157,.22);border-left-color:var(--good)}
-#grp .topt.no{opacity:.45}
-#grp .tclue{padding:12px 16px;background:rgba(200,255,46,.1);font-size:clamp(15px,1.8vw,28px);color:#e8f2c8}
-#grp .tex{font-size:clamp(15px,1.8vw,28px);color:#dbe4f0}
-#grp .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(150px,18vw,260px),1fr));gap:10px}
-#grp .pcard{padding:10px 14px;background:rgba(255,255,255,.06);display:flex;justify-content:space-between;gap:8px;align-items:center;font:800 clamp(16px,1.9vw,30px) var(--body);min-height:48px}
-#grp .pcard.away{opacity:.5}
-#grp .pcard.ans{box-shadow:inset 4px 0 0 var(--volt)}
-#grp .pcard.rok{box-shadow:inset 4px 0 0 var(--good)}
-#grp .pcard.rno{box-shadow:inset 4px 0 0 var(--bad)}
-#grp .pcard .g{font:900 1.4em var(--display);color:var(--volt)}
-#grp .pcard small{display:block;font:700 .6em var(--body);color:var(--muted)}
-#grp .ctrls{display:flex;gap:10px;flex-wrap:wrap;position:sticky;bottom:0;padding:12px 0;background:linear-gradient(transparent,#070b13 30%)}
-#grp .ctrls .btn{min-width:150px}
-#grp .big{font:900 clamp(40px,7vw,110px)/1 var(--display);text-transform:uppercase}
-/* phone */
-#grp .ph{max-width:520px;margin:0 auto;display:grid;gap:12px;padding-top:70px}
-#grp .ph .st{gap:8px;font:800 13px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
-#grp .ph h2{font-size:26px;text-transform:none;line-height:1.12}
-#grp .ph .popts{display:grid;gap:10px}
-#grp .ph .popt{display:flex;gap:12px;align-items:center;text-align:left;min-height:64px;padding:12px 14px;background:rgba(255,255,255,.08);border:2px solid transparent;color:var(--white);font:700 18px var(--body)}
-#grp .ph .popt i{font:900 24px var(--display);font-style:normal;color:var(--volt);min-width:1.1em}
-#grp .ph .popt.sel{border-color:var(--volt);background:rgba(200,255,46,.14)}
-#grp .ph .popt.lk{border-color:var(--volt);background:var(--volt);color:#10180a}
-#grp .ph .popt.lk i{color:#10180a}
-#grp .ph .popt.ok{border-color:var(--good);background:rgba(46,229,157,.2)}
-#grp .ph .popt.no{border-color:var(--bad);background:rgba(255,77,90,.18)}
-#grp .ph .popt:disabled{opacity:.7}
-#grp .ph .res{font:900 40px var(--display);text-transform:uppercase}
-#grp .ph .res.good{color:var(--good)} #grp .ph .res.bad{color:var(--bad)}
-#grp .ph .bar{height:6px;background:rgba(255,255,255,.12)}
-#grp .ph .bar b{display:block;height:100%;background:var(--volt);width:100%}
-@media (max-width:700px){#grp .topts{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:no-preference){#grp .ph .bar b{transition:width .3s linear}}
+
+/* Play on TV: phone side */
+.tvbtn{width:100%;margin-top:10px}
+.tvsteps{padding-left:20px;margin:4px 0 10px;color:#dfe6fb}
+.tvsteps li{margin:8px 0}
+.tvsteps .url{display:inline-block;margin-top:4px;color:var(--yel);word-break:break-all}
+.codein{width:100%;font-family:var(--H);font-size:40px;letter-spacing:12px;text-align:center;text-transform:uppercase;background:rgba(0,0,0,.3);color:#fff;border:2px solid var(--line);border-radius:14px;padding:8px;user-select:text;-webkit-user-select:text}
+.codein:focus{outline:none;border-color:var(--yel)}
+body.remote #stage{display:none}
+body.remote{background:radial-gradient(120% 80% at 50% 0%,#1d3470,#0d1b3d 55%,#050b1c)}
+#tvBadge{position:absolute;top:calc(env(safe-area-inset-top) + 64px);left:50%;transform:translateX(-50%);background:var(--pitch);color:#04140c;font-weight:800;font-size:13px;border-radius:999px;padding:5px 12px;z-index:26}
+#tvwait{position:absolute;inset:0;z-index:28;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(120% 80% at 50% 30%,#1d3470,#050b1c);text-align:center;padding:20px}
+#tvwait .av{width:120px;height:120px;border-width:4px;animation:pop 1.2s infinite}
+#tvwait b{font-family:var(--H);font-weight:400;font-size:40px;text-transform:uppercase;color:var(--yel)}
+#tvwait span{color:var(--mut);font-weight:700}
+/* Play on TV: the TV side */
+body.tv #setup,body.tv #topbar #quit{display:none!important}
+#tvlobby{position:absolute;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;background:rgba(5,11,28,.55)}
+.tvl-card{text-align:center;background:linear-gradient(180deg,rgba(22,41,90,.96),rgba(13,27,61,.98));border:2px solid var(--line);border-radius:28px;padding:3vh 4vw;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.tvl-card .brand{font-size:9vh}
+.tvl-row{display:flex;align-items:center;gap:4vw;margin-top:3vh;text-align:left}
+#tvQr{width:26vh;height:26vh;background:#fff;border-radius:16px;padding:1vh}
+#tvQr svg{width:100%;height:100%}
+.tvl-txt p{margin:0 0 1vh;font-size:2.4vh;font-weight:700;color:#dfe6fb}
+.tvl-txt .or{color:var(--mut)}
+#tvCode{font-family:var(--H);font-size:14vh;letter-spacing:2vh;color:var(--yel);line-height:1;-webkit-text-stroke:3px #000;paint-order:stroke fill}
+#tvStatus{color:var(--mut)!important;font-weight:500!important}
+#tvSound{margin-top:2vh}
+#tvinfo{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);display:flex;align-items:center;gap:1.6vh;background:rgba(5,11,28,.88);border:2px solid var(--line);border-radius:999px;padding:1vh 4vh 1vh 1vh;z-index:15;animation:fadeup .35s;white-space:nowrap}
+#tvinfo .av{width:9vh;height:9vh}
+#tvinfo b{display:block;font-family:var(--H);font-weight:400;font-size:5vh;line-height:1;text-transform:uppercase}
+#tvinfo span{font-size:2.4vh;font-weight:700;color:var(--mut)}
+#tvq{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(86vw,1100px);background:linear-gradient(180deg,rgba(22,41,90,.97),rgba(13,27,61,.98));border:2px solid var(--line);border-radius:28px;padding:4vh 4vw;z-index:17;animation:up .4s}
+#tvq .eyebrow{font-size:2.2vh}
+#tvq h2{font-size:4.6vh;line-height:1.2;margin:1vh 0 3vh}
+.tvopts{display:grid;grid-template-columns:1fr 1fr;gap:1.6vh}
+.tvo{display:flex;align-items:center;gap:1.6vh;background:var(--navy3);border-radius:16px;padding:2vh;font-size:3vh;font-weight:700;border:3px solid transparent;transition:all .4s}
+.tvo .L{font-family:var(--H);font-size:3vh;background:rgba(255,255,255,.12);border-radius:10px;width:5vh;height:5vh;display:flex;align-items:center;justify-content:center;flex:none}
+.tvo.ok{background:#1f8f52;border-color:#7cffb5;transform:scale(1.04)}
+.tvo.no{background:#8f2330;border-color:#ff8a95}
+.tvo.dim{opacity:.35}
+.tvlock{margin:3vh 0 0;text-align:center;font-family:var(--H);font-size:3.4vh;text-transform:uppercase;color:var(--yel);animation:pop 1s infinite}
+#tvend{position:absolute;right:4vw;top:50%;transform:translateY(-50%);width:min(40vw,560px);background:linear-gradient(180deg,rgba(22,41,90,.96),rgba(13,27,61,.98));border:2px solid var(--line);border-radius:28px;padding:3vh 2.4vw;z-index:15;text-align:center}
+#tvend .verdict{font-size:6vh}
+body.tv #hud{left:2vw;right:auto;top:2vh;transform:scale(1.5);transform-origin:top left}
+body.tv #callout b{font-size:16vh}
+
+body.tv #callout{top:9%}
 </style>
 </head>
 <body>
@@ -328,6 +309,27 @@ body.cine #hud,body.cine #topbar,body.cine #lower{opacity:0;pointer-events:none}
   <div id="flash"></div>
   <div class="bar" id="barT"></div><div class="bar" id="barB"></div>
   <section id="lower" hidden></section>
+  <div id="tvBadge" hidden>Playing on TV</div>
+  <section id="tvwait" hidden></section>
+  <section id="tvlobby" hidden>
+    <div class="tvl-card">
+      <h1 class="brand"><em>Penalty</em> <span>IQ</span></h1>
+      <p class="tagline">Join on your phone</p>
+      <div class="tvl-row">
+        <div id="tvQr"></div>
+        <div class="tvl-txt">
+          <p>Scan with your phone camera</p>
+          <p class="or">or open <b id="tvUrl"></b>, tap <b>Play on TV</b> and type</p>
+          <div id="tvCode">----</div>
+          <p id="tvStatus">Starting…</p>
+        </div>
+      </div>
+      <button class="ghost" id="tvSound" type="button" onclick="SFX.init();SFX.lock();this.textContent='Sound on'">Tap for sound</button>
+    </div>
+  </section>
+  <section id="tvinfo" hidden></section>
+  <section id="tvq" hidden></section>
+  <section id="tvend" hidden></section>
 
   <section id="catsheet" class="sheet" aria-label="Choose a category">
     <div class="grab"></div>
@@ -383,7 +385,8 @@ body.cine #hud,body.cine #topbar,body.cine #lower{opacity:0;pointer-events:none}
       <label class="opt-row"><input type="checkbox" id="quick"><span>Quick kicks</span></label>
       <label class="opt-row"><input type="checkbox" id="commOn"><span>Commentary</span></label>
       <button class="cta" id="go" type="button"><span>Kick off</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
-      <div class="links"><button class="link" id="rulesBtn" type="button">How to play</button><button class="link" id="setBtn" type="button">Settings</button><button class="link" id="installBtn" type="button">Install</button><button class="link" id="aboutBtn" type="button">About</button><button class="link" id="tvBtn" type="button" hidden>TV + phones</button></div>
+      <button class="ghost tvbtn" id="tvBtn" type="button">Play on TV</button>
+      <div class="links"><button class="link" id="rulesBtn" type="button">How to play</button><button class="link" id="setBtn" type="button">Settings</button><button class="link" id="installBtn" type="button">Install</button><button class="link" id="aboutBtn" type="button">About</button></div>
       <noscript><p>Penalty IQ needs JavaScript to run.</p></noscript>
       <p class="stats" id="stats"></p>
       <p class="bank" id="bank"></p>
@@ -407,7 +410,6 @@ body.cine #hud,body.cine #topbar,body.cine #lower{opacity:0;pointer-events:none}
     </div>
   </section>
 </div>
-<section id="grp" hidden role="dialog" aria-modal="true" aria-label="TV and phones"><div class="gwrap"><button id="gclose" class="gclose" type="button">Close</button><div id="gv" aria-live="polite"></div></div></section>
 
 <script>
 'use strict';
@@ -581,6 +583,7 @@ const ARTX = {"bg": "data:image/webp;base64,UklGRriuBgBXRUJQVlA4IKyuBgCQqRSdASqI
    the keeper is a fixed version of his own.
    World units are pixels of the stadium artwork (1672 x 1721).
    ===================================================================== */
+var TVHOOK = null;   /* set by the Play-on-TV link */
 const TOPPAD = 260;
 const WORLD = {w:1672, h:1721};
 const GOAL = {l:583, r:1090, top:345 + TOPPAD, gnd:532 + TOPPAD, cx:836, bandY:497 + TOPPAD};
@@ -605,6 +608,7 @@ function resize(){
   cv.style.width = W + 'px'; cv.style.height = H + 'px';
   const goalW = GOAL.r - GOAL.l + 40;
   BASE = Math.min(.94*Math.min(W, 520)/goalW, .30*H/(GOAL.gnd - GOAL.top));
+  if(document.body.classList.contains('tv')) BASE = .34*H/(GOAL.gnd - GOAL.top);
   BASE = Math.max(BASE, W/WORLD.w, H/WORLD.h);
 }
 addEventListener('resize', resize);
@@ -796,8 +800,8 @@ function kickerIdle(pl, key){
 function setIdle(){ SC.mode = 'idle'; SC.ts = 1; dSkip = false; keeperIdle(); ballToSpot(); SC.extra.show = false; }
 function resetActors(){ setIdle(); }
 const STAGE = {
-  menu(pl){ setIdle(); kickerIdle(pl, P.idle); CAM.menu(); $('#logo').hidden = false; },
-  question(pl){ setIdle(); kickerIdle(pl, P.idle); CAM.question(); $('#logo').hidden = true; },
+  menu(pl){ if(TVHOOK && !TVHOOK.tv) TVHOOK.menu(pl); setIdle(); kickerIdle(pl, P.idle); CAM.menu(); $('#logo').hidden = false; },
+  question(pl){ if(TVHOOK && !TVHOOK.tv) TVHOOK.question(pl); setIdle(); kickerIdle(pl, P.idle); if(document.body.classList.contains('tv')) CAM.kick(); else CAM.question(); $('#logo').hidden = true; },
   hideKicker(){ SC.kick.show = false; },
   winner(pl){ setIdle(); $('#logo').hidden = false; SC.keep.show = false; Object.assign(SC.kick, {key:P.cup, look:lookOf(pl), x:SPOTW.x, y:SPOTW.y + 30, gy:SPOTW.y + 30, k:K_KICK*1.05, flip:false, rot:0, lift:0, show:true, alpha:1, idle:true});
     Object.assign(SC.extra, {key:P.kDown, look:KEEPER_LOOK, x:GOAL.cx + 60, y:GOAL.gnd + 4, gy:GOAL.gnd + 4, k:K_KEEP, flip:true, rot:0, show:true, alpha:1, shadow:true});
@@ -869,6 +873,10 @@ async function cutscene(st, pl, short){
 
 /* ---------- the kick ---------- */
 async function runKick(pi, corner, outcome, st, duel){
+  if(TVHOOK && TVHOOK.on && !TVHOOK.tv) return TVHOOK.kick(pi, corner, outcome, st, duel);
+  return runKickStage(pi, corner, outcome, st, duel);
+}
+async function runKickStage(pi, corner, outcome, st, duel){
   const pl = G.players[pi], look = lookOf(pl), T = TGT[corner], left = T.x < GOAL.cx;
   SC.mode = 'kick'; dSkip = false; SC.ts = 1; hideComm();
   setIdle(); SC.mode = 'kick';
@@ -1010,6 +1018,7 @@ const onCol = hex => { const h = hex.replace('#',''), v = [0,2,4].map(i => parse
 const markers = (p, slots) => { let d = ''; for(let k=0;k<slots;k++){ const v = p.kicks[k]; d += `<i class="${v===undefined?'':(v?'g':'m')}"></i>`; } return d; };
 /* ===== replacement UI functions (Bambam look) ===== */
 function renderHUD(active, popIdx){
+  if(TVHOOK && TVHOOK.on && !TVHOOK.tv) TVHOOK.hud(active, popIdx);
   const hud = $('#hud'); hud.hidden = false; hud.className = 'n' + G.players.length;
   const slots = Math.max(5, ...G.players.map(p => p.kicks.length));
   hud.innerHTML = G.players.map((p,i) => `<div class="pc ${i===active?'on':''} ${i===popIdx?'pop':''} ${isOut(i)?'out':''}" style="--k:${p.kit}"><img class="av" src="${avatarURL(lookOf(p))}" alt="${esc(p.name)}"><b>${esc(p.name)}</b><span class="pg">${goals(p)}</span><span class="dots">${markers(p, slots)}</span></div>`).join('');
@@ -1113,7 +1122,7 @@ function ask(q, pi, o = {}){
     if(o.keeper){ rd.textContent = 'In goal'; rd.className = 'rd sd'; }
     else if(G.phase === 'sd'){ rd.textContent = 'Sudden death'; rd.className = 'rd sd'; }
     else { rd.textContent = `Kick ${pl.kicks.length+1} of 5`; rd.className = 'rd'; }
-    const cd = [...CATS2, ...CATS].find(c => c.id === q.cat) || CAT_ALL; const cl = $('#catline'); cl.style.setProperty('--c', cd.col); cl.innerHTML = cd.icon + '<span>' + esc(cd.name) + '</span>';
+    const cd = [...CATS2, ...CATS].find(c => c.id === q.cat) || CAT_ALL; if(TVHOOK && TVHOOK.on && !o.keeper) TVHOOK.ask(pi, cd.name, TQ); const cl = $('#catline'); cl.style.setProperty('--c', cd.col); cl.innerHTML = cd.icon + '<span>' + esc(cd.name) + '</span>';
     $('#qtext').textContent = q.q;
     { const n = $('#qnote'); n.textContent = q.note || ''; n.hidden = !q.note; n.classList.toggle('pv', !!q.preview); }
     const clue = $('#clue'); clue.hidden = true; clue.innerHTML = '';
@@ -1198,7 +1207,7 @@ function passPhone(pi, st){
     $('#passState').textContent = st.state;
     $('#passStakes').innerHTML = `<div class="chips" aria-label="Lifelines"><span class="${pl.life.fifty ? '' : 'off'}">50:50</span><span class="${pl.life.clue ? '' : 'off'}">Clue</span></div>`;
     $('#passSub').textContent = 'Everyone else, look away until it\u2019s locked in.';
-    $('#pass').hidden = false;
+    $('#pass').hidden = false; if(TVHOOK && TVHOOK.on) TVHOOK.pass(pi, st);
     $('#ready').onclick = () => { SFX.init(); SFX.lock(); $('#pass').hidden = true; resolve(); };
   });
 }
@@ -1370,7 +1379,7 @@ async function playMatch(resume){
       if(outcome === 'save') pl[ki].saves++;
     }
     const sdNow = G.phase === 'sd';
-    G.lastInfo = {timeout: !!ans.timeout && ans.i < 0, correct};
+    G.lastInfo = {timeout: !!ans.timeout && ans.i < 0, correct}; G.lastQ = {q:q.q, opts:q.opts.map(o => o.t), right:q.opts.findIndex(o => o.ok), picked:ans.i, cat:(([...CATS2, ...CATS].find(c => c.id === q.cat) || CAT_ALL).name)};
     const scored = await runKick(pi, corner, outcome, st, duel);
     G.players[pi].kicks.push(scored); if(correct) G.players[pi].correct++;
     G.log.push({pi, k:G.players[pi].kicks.length, sd:sdNow, tier:q.tier, ok:correct, goal:scored, timeout:!!ans.timeout && ans.i < 0});
@@ -1405,6 +1414,7 @@ function showFeedback(q, ans, correct, scored, duel, pi){
   return dialog({title, cls: correct ? 'good' : 'bad', html: `<p class="ans">${esc(right)}</p>${q.ex ? `<p class="why">${esc(q.ex)}</p>` : ''}`, btns:[{t:'Continue', v:1},{t:'Report a problem with this question', v:2, link:true}]}).then(async v => { if(v === 2){ const sent = await reportQuestion(q, ans); if(sent) plog({e:'report', match:G.mid, qid:q.id, v:q.v}); await dialog({title: sent ? 'Thanks, noted' : 'Not reported', html: sent ? '<p class="why">Saved on this device. The kick stands for now.</p>' : '', btns:[{t:'Continue', v:1}]}); } return 1; });
 }
 function sdNotice(){
+  if(TVHOOK && TVHOOK.on) TVHOOK.sd();
   return dialog({title:'Sudden death', html:`<ul><li>Level after five kicks each${G.mode === 'duel' ? ' and level on saves' : ''}.</li><li>Tied players take one question each, at the same difficulty.</li><li>If one player scores and the others miss, that player wins.</li><li>If everyone scores, or everyone misses, go again.</li></ul>`, btns:[{t:'Continue', v:1}]});
 }
 const NBH = h => h.replace(/([A-Za-z])-(?=[A-Za-z])/g, '$1-\u2060');
@@ -1441,6 +1451,7 @@ function showEnd(w){
   $('#rank').innerHTML = order.map(i => `<div class="rrow ${i===w?'w':''}" style="--k:${P[i].kit}"><img class="av" src="${avatarURL(lookOf(P[i]))}" alt=""><b>${esc(P[i].name)}<small>${P[i].correct} of ${P[i].kicks.length} right</small></b><span class="dots">${markers(P[i], slots)}</span><span class="g">${goals(P[i])}</span></div>`).join('');
   $('#summary').innerHTML = '';
   $('#end').hidden = false; $('#copied').textContent = '';
+  if(TVHOOK && TVHOOK.on) TVHOOK.end(w);
   STAGE.winner(P[w]); SFX.cheerBig(); if(!QUICK) confettiBurst(220, [P[w].kit, '#ffffff', '#ffd21f', '#35d07f']);
   $('#rematch').textContent = 'Rematch';
   $('#copy').onclick = async () => {
@@ -1528,248 +1539,173 @@ function boot(data){
   requestAnimationFrame(t => { last = t; frame(t); });
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
-</script>
-<script>
-/* ===== TV + phones (group) mode =====
-   Host (TV) is the only sender of events on topic "state". Phones only set presence.
-   Phones commit sha256(code|k|choice|nonce) first and reveal after the host locks the round,
-   so nobody can see or copy another answer, and a first answer can't be swapped. */
-(function(){
-const g = $('#grp'), gv = $('#gv');
-const QR_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code that opens Penalty IQ"><rect x="-4" y="-4" width="37" height="37" fill="#fff"/><path d="M0 0h7v1h-7zM9 0h1v1h-1zM16 0h1v1h-1zM18 0h3v1h-3zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM11 1h5v1h-5zM17 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h3v1h-3zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h2v1h-2zM14 3h4v1h-4zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM18 4h3v1h-3zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h5v1h-5zM18 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM20 7h1v1h-1zM0 8h5v1h-5zM6 8h6v1h-6zM14 8h4v1h-4zM20 8h2v1h-2zM23 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM0 9h2v1h-2zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h2v1h-2zM15 9h2v1h-2zM18 9h7v1h-7zM28 9h1v1h-1zM3 10h2v1h-2zM6 10h4v1h-4zM13 10h6v1h-6zM23 10h2v1h-2zM0 11h2v1h-2zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h3v1h-3zM16 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h3v1h-3zM27 11h1v1h-1zM3 12h2v1h-2zM6 12h1v1h-1zM9 12h1v1h-1zM13 12h3v1h-3zM17 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM25 12h2v1h-2zM0 13h4v1h-4zM10 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM19 13h6v1h-6zM28 13h1v1h-1zM2 14h1v1h-1zM4 14h3v1h-3zM8 14h2v1h-2zM12 14h5v1h-5zM20 14h1v1h-1zM23 14h4v1h-4zM1 15h1v1h-1zM7 15h3v1h-3zM11 15h2v1h-2zM14 15h3v1h-3zM18 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM0 16h2v1h-2zM3 16h1v1h-1zM6 16h1v1h-1zM9 16h5v1h-5zM17 16h2v1h-2zM21 16h1v1h-1zM25 16h2v1h-2zM0 17h4v1h-4zM5 17h1v1h-1zM7 17h2v1h-2zM14 17h11v1h-11zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h7v1h-7zM10 18h1v1h-1zM13 18h3v1h-3zM17 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM0 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM7 19h2v1h-2zM10 19h3v1h-3zM14 19h2v1h-2zM19 19h5v1h-5zM27 19h1v1h-1zM0 20h5v1h-5zM6 20h2v1h-2zM10 20h1v1h-1zM14 20h1v1h-1zM19 20h6v1h-6zM26 20h3v1h-3zM8 21h1v1h-1zM11 21h1v1h-1zM14 21h3v1h-3zM20 21h1v1h-1zM24 21h5v1h-5zM0 22h7v1h-7zM8 22h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM15 22h2v1h-2zM18 22h3v1h-3zM22 22h1v1h-1zM24 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h2v1h-2zM12 23h1v1h-1zM15 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h1v1h-1zM11 24h1v1h-1zM13 24h4v1h-4zM20 24h5v1h-5zM26 24h2v1h-2zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h3v1h-3zM14 25h4v1h-4zM19 25h1v1h-1zM25 25h2v1h-2zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h2v1h-2zM15 26h4v1h-4zM20 26h8v1h-8zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h3v1h-3zM15 27h1v1h-1zM18 27h1v1h-1zM20 27h2v1h-2zM23 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h1v1h-1zM13 28h2v1h-2zM17 28h1v1h-1zM19 28h1v1h-1zM24 28h1v1h-1zM26 28h1v1h-1z" fill="#000"/></svg>`;
-const URL_TXT = 'claude.ai/artifact/QZiQHMgW6gGFw7RrtYsJW8';
-const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
-const QDUR = 30, MAXP = 12, ROUNDS = 5, SDMAX = 6;
-let cleanup = [], ctx = null;
-const clean = s => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁯﻿]/g, '').replace(/\s+/g,' ').trim().slice(0, 14);
-async function sha(s){
-  try{ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].slice(0,10).map(x => x.toString(16).padStart(2,'0')).join(''); }
-  catch(e){ let h = 5381; for(const c of s) h = ((h << 5) + h + c.charCodeAt(0)) >>> 0; return 'f' + h.toString(16); }
-}
-const rid = () => Array.from({length:10}, () => 'abcdefghjkmnpqrstuvwxyz23456789'[rand(31)]).join('');
-function open(){ g.hidden = false; document.body.style.overflow = 'hidden'; }
-function close(){ cleanup.forEach(f => { try{ f(); }catch(e){} }); cleanup = []; if(ctx && ctx.room){ try{ ctx.room.leave(); }catch(e){} } ctx = null; g.hidden = true; document.body.style.overflow = ''; }
-$('#gclose').onclick = close;
-$('#tvBtn').onclick = () => { open(); menu(); };
 
-function menu(err){
-  gv.innerHTML = `<div class="gmenu"><h1>TV + phones</h1>
-    <p>One screen hosts the match. Everyone else plays on their own phone, in secret, at the same time.</p>
-    <div class="box"><button class="btn" id="hostBtn" type="button">Host on this screen</button><p>Open this page on a TV or laptop browser. You need edit access to the game to host.</p></div>
-    <div class="box"><label for="jn">Your name (optional)</label><input id="jn" type="text" maxlength="14" autocomplete="off" placeholder="Player"><label for="jc">Room code</label><input id="jc" class="code" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" inputmode="text" placeholder="ABCD"><button class="btn alt" id="joinBtn" type="button">Join with code</button>
-    <p>Only your display name is shared with the room, and only while you are in it.</p></div>
-    <p class="err" id="gerr" role="alert">${err ? esc(err) : ''}</p>
-    <p class="note">Everyone needs to be signed in to Claude and allowed into this page. Anyone who opens it only from a public link cannot connect.</p></div>`;
-  $('#hostBtn').onclick = host; $('#joinBtn').onclick = join;
-  $('#jc').addEventListener('keydown', e => { if(e.key === 'Enter') join(); });
-}
-async function getRoom(name){
-  const R = await Promise.race([ (window.claude && claude.use) ? claude.use('room') : null, new Promise(r => setTimeout(() => r(undefined), 8000)) ]);
-  if(!R) throw new Error(R === undefined ? 'Could not reach the live room (timed out).' : 'Live rooms are not available for this viewer. Sign in to Claude and open the page from the shared link.');
-  const nr = await R.join(name);
-  return nr;
-}
+/* =====================================================================
+   Play on TV: the TV (or a laptop plugged into it) shows the stadium,
+   the drama and the scoreboard. The phone becomes the controller and
+   only shows the questions. The answer a player picks stays on the
+   phone until the ball has been kicked on the TV.
+   Link: PeerJS (WebRTC), no accounts. The TV opens ?tv and shows a code.
+   ===================================================================== */
+const TVL = (() => {
+  const PEER_JS = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+  const QR_JS = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+  const ID = c => 'bambam-piq-tv-' + c.toLowerCase();
+  const BASE = location.origin + location.pathname.replace(/[^/]*$/, '');
+  const loadScript = src => new Promise((res, rej) => { if(document.querySelector(`script[src="${src}"]`)) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  const code4 = () => Array.from({length:4}, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[rand(31)]).join('');
+  let peer = null, conn = null, waiters = {};
+  const api = {on:false, tv:false};
 
-/* ---------------- HOST (TV) ---------------- */
-async function host(){
-  $('#hostBtn').disabled = true; $('#gerr').textContent = 'Opening a room…';
-  let code = ''; for(let i=0;i<4;i++) code += ALPHA[rand(ALPHA.length)];
-  let nr; try{ nr = await getRoom('g-' + code.toLowerCase()); }catch(e){ return menu(e.message || 'Could not open a room.'); }
-  const H = ctx = {role:'host', room:nr, code, phase:'lobby', k:0, round:0, sd:false, sdRounds:0, tiers:makeTiers(), q:null, ci:-1, endAt:0, pausedRem:0, players:new Map(), commits:new Map(), reveals:new Map(), contenders:null, winners:[], rev:null, qUsed:[], cat:'all', timer:null, locking:false, sendErr:'', started:false};
-  const Gsave = G; G = {usedIds:H.qUsed, cat:'all'};  // pickQuestion keeps its own no-repeat list here
-  cleanup.push(() => { G = Gsave; clearInterval(H.timer); });
-  const peerPid = new Map();
-  const unP = nr.onPeers(ch => {
-    for(const p of ch.peers){
-      const pr = p.presence || {}; if(p.isMe || pr.role !== 'p' || typeof pr.pid !== 'string' || pr.pid.length > 16) continue;
-      peerPid.set(p.peer, pr.pid);
-      let pl = H.players.get(pr.pid);
-      if(!pl){ if(H.players.size >= MAXP) continue; pl = {pid:pr.pid, name:'', g:0, sd:0, jr:(H.phase === 'lobby' || H.phase === 'end') ? 0 : H.k + 1, away:false, peer:p.peer}; H.players.set(pr.pid, pl); }
-      pl.peer = p.peer; pl.away = false; const nm = clean(pr.name); if(nm) pl.name = nm;
-      const a = pr.a; if(a && Number.isInteger(a.k) && typeof a.h === 'string' && a.h.length <= 24 && H.phase === 'q' && a.k === H.k && pl.jr <= a.k){
-        const m = H.commits.get(a.k) || new Map(); H.commits.set(a.k, m); if(!m.has(pl.pid)) m.set(pl.pid, {h:a.h, at:Date.now()});
+  /* ---------------- shared ---------------- */
+  const snap = () => G ? {players:G.players.map(p => ({name:p.name, kit:p.kit, hair:p.hair, kicks:p.kicks, correct:p.correct, saves:p.saves})), phase:G.phase, contenders:G.contenders || [], mode:G.mode} : null;
+  api.send = m => { if(!api.on || !conn || !conn.open) return; try{ conn.send(m); }catch(e){} };
+  const wait = (type, ms) => new Promise(res => { const t = setTimeout(() => { delete waiters[type]; res(null); }, ms); waiters[type] = v => { clearTimeout(t); delete waiters[type]; res(v); }; });
+
+  /* ---------------- phone (controller) ---------------- */
+  function setRemote(on){
+    api.on = on; document.body.classList.toggle('remote', on);
+    const b = $('#tvBadge'); if(b) b.hidden = !on;
+    $('#tvBtn').textContent = on ? 'TV connected' : 'Play on TV';
+  }
+  async function connect(code){
+    code = (code || '').trim().toUpperCase(); if(code.length !== 4) throw new Error('Type the 4-character code shown on the TV.');
+    await loadScript(PEER_JS);
+    if(peer) try{ peer.destroy(); }catch(e){}
+    peer = new Peer();
+    await new Promise((res, rej) => { peer.on('open', res); peer.on('error', rej); setTimeout(() => rej(new Error('Could not reach the link server. Check your internet.')), 10000); });
+    let tries = 0;
+    while(true){
+      try{
+        conn = peer.connect(ID(code), {reliable:true});
+        await new Promise((res, rej) => { conn.on('open', res); conn.on('error', rej); peer.once('error', rej); setTimeout(() => rej(new Error('No TV found with that code.')), 6000); });
+        break;
+      }catch(e){ if(++tries >= 4) throw new Error('No TV found with code ' + code + '. Check the code on the TV.'); await sleep(1500); }
+    }
+    conn.on('data', m => { if(m && waiters[m.t]) waiters[m.t](m); });
+    conn.on('close', () => { if(api.on){ setRemote(false); dialog({title:'TV disconnected', html:'<p class="why">The game carries on here on the phone.</p>', btns:[{t:'OK', v:1}]}); } });
+    setRemote(true);
+    api.send({t:'hello', g:snap()});
+    if(!$('#setup').hidden) api.send({t:'menu', pl:setupState.players[0]});
+    store('piq_tvcode', code);
+    return true;
+  }
+  api.connect = connect;
+  api.disconnect = () => { try{ conn && conn.close(); peer && peer.destroy(); }catch(e){} setRemote(false); };
+
+  /* hooks the game calls (phone side only) */
+  const P_ = m => { if(!api.tv) api.send(m); };
+  api.question = (pl) => P_({t:'q', pl:pl ? {name:pl.name, kit:pl.kit, hair:pl.hair} : null, g:snap()});
+  api.pass = (pi, st) => P_({t:'pass', pi, st, g:snap()});
+  api.ask = (pi, cat, time) => P_({t:'ask', pi, cat, time, g:snap()});
+  api.hud = (active, pop) => P_({t:'hud', active, pop, g:snap()});
+  api.menu = (pl) => P_({t:'menu', pl});
+  api.end = (w) => P_({t:'end', w, g:snap()});
+  api.sd = () => P_({t:'sd'});
+  api.kick = async (pi, corner, outcome, st, duel) => {
+    const pl = G.players[pi];
+    const ov = $('#tvwait'); ov.innerHTML = `<img class="av" src="${avatarURL(lookOf(pl))}" alt=""><b>Eyes on the TV</b><span>${esc(pl.name)} is stepping up\u2026</span>`; ov.hidden = false;
+    api.send({t:'kick', pi, corner, outcome, st, duel, q:G.lastQ, quick:QUICK, g:snap()});
+    const r = await wait('kickdone', 45000);
+    ov.hidden = true;
+    return outcome === 'goal';
+  };
+
+  /* ---------------- TV (display) ---------------- */
+  async function startTV(given){
+    api.tv = true; document.body.classList.add('tv');
+    $('#setup').hidden = true; $('#tvlobby').hidden = false;
+    const code = (given || code4()).toUpperCase();
+    $('#tvCode').textContent = code;
+    const joinURL = BASE + '?join=' + code;
+    $('#tvUrl').textContent = BASE.replace(/^https?:\/\//, '');
+    try{ await loadScript(QR_JS); const qr = qrcode(0, 'M'); qr.addData(joinURL); qr.make(); $('#tvQr').innerHTML = qr.createSvgTag({cellSize:5, margin:2, scalable:true}); }catch(e){}
+    try{ await loadScript(PEER_JS); }catch(e){ $('#tvStatus').textContent = 'Could not load the link. Check the internet connection.'; return; }
+    const open = () => {
+      peer = new Peer(ID(code));
+      peer.on('open', () => { $('#tvStatus').textContent = 'Waiting for a phone\u2026'; });
+      peer.on('error', e => { if(e.type === 'unavailable-id'){ $('#tvStatus').textContent = 'Code taken, making a new one\u2026'; setTimeout(() => startTV(), 500); } else $('#tvStatus').textContent = 'Connection problem: ' + e.type + '. Retrying\u2026'; });
+      peer.on('disconnected', () => { try{ peer.reconnect(); }catch(e){} });
+      peer.on('connection', c => {
+        if(conn && conn.open) try{ conn.close(); }catch(e){}
+        conn = c; api.on = true;
+        c.on('data', m => onTV(m));
+        c.on('close', () => { api.on = false; $('#tvlobby').hidden = false; $('#tvStatus').textContent = 'Phone disconnected. Waiting for a phone\u2026'; tvHide(); $('#hud').hidden = true; STAGE.menu(null); });
+      });
+    };
+    open();
+    STAGE.menu(null);
+  }
+  api.startTV = startTV;
+  const tvHide = () => { ['#tvq','#tvinfo','#tvend'].forEach(s => { const e = $(s); if(e) e.hidden = true; }); };
+  let askTimer = null;
+  const setG = g => { if(g){ G = Object.assign(G || {}, g); } };
+  async function onTV(m){
+    if(!m) return;
+    if(m.g) setG(m.g);
+    switch(m.t){
+      case 'hello': $('#tvlobby').hidden = true; SFX.init(); SFX.lock(); break;
+      case 'menu': $('#tvlobby').hidden = true; tvHide(); $('#hud').hidden = true; STAGE.menu(m.pl || null); tvInfo('', 'Penalty IQ', 'Set up the players on your phone'); break;
+      case 'q': tvHide(); $('#tvlobby').hidden = true; STAGE.question(m.pl); break;
+      case 'hud': renderHUD(m.active, m.pop); break;
+      case 'pass': { const p = G.players[m.pi]; tvInfo(avatarURL(lookOf(p)), p.name, m.st && m.st.tag ? m.st.tag + ' \u2022 grab the phone' : 'Grab the phone'); break; }
+      case 'ask': { const p = G.players[m.pi]; clearInterval(askTimer); let t = m.time || 30; tvInfo(avatarURL(lookOf(p)), p.name + ' is thinking', m.cat + '  \u2022  ' + t + 's');
+        askTimer = setInterval(() => { t--; const s = $('#tvinfo span'); if(s) s.textContent = m.cat + '  \u2022  ' + Math.max(0, t) + 's'; if(t <= 5 && t > 0) SFX.tick(); if(t <= 0) clearInterval(askTimer); }, 1000); break; }
+      case 'sd': tvHide(); showCallout('SUDDEN DEATH', 'bad', 'Next miss could be fatal'); await sleep(2600); hideCallout(); break;
+      case 'kick': {
+        clearInterval(askTimer); tvHide(); QUICK = !!m.quick;
+        if(m.q) await tvQuestion(m.q, false);
+        await runKickStage(m.pi, m.corner, m.outcome, m.st, m.duel);
+        if(m.q) await tvQuestion(m.q, true);
+        api.send({t:'kickdone'});
+        break;
       }
-      const rv = pr.rv; if(rv && Number.isInteger(rv.k) && Number.isInteger(rv.ch) && typeof rv.n === 'string' && rv.n.length <= 24 && rv.k === H.k && H.phase === 'lock'){ const m = H.reveals.get(rv.k) || new Map(); H.reveals.set(rv.k, m); if(!m.has(pl.pid)) m.set(pl.pid, {ch:rv.ch, n:rv.n}); }
-    }
-    for(const p of ch.left){ const pid = peerPid.get(p.peer); const pl = pid && H.players.get(pid); if(pl && pl.peer === p.peer) pl.away = true; }
-    H.players.forEach(pl => { if(!pl.name) pl.name = 'Player ' + ([...H.players.keys()].indexOf(pl.pid) + 1); });
-    maybeAllIn(); draw(); send();
-  });
-  cleanup.push(unP);
-  const unC = nr.onConnection(c => { H.conn = c; draw(); });
-  cleanup.push(unC);
-  const rem = () => H.phase === 'q' ? Math.max(0, (H.endAt - Date.now()) / 1000) : (H.phase === 'pause' ? H.pausedRem : 0);
-  const eligible = () => [...H.players.values()].filter(p => !p.away && p.jr <= H.k && (!H.sd || H.contenders.includes(p.pid)));
-  function maybeAllIn(){ if(H.phase !== 'q') return; const m = H.commits.get(H.k) || new Map(); const el = eligible(); if(el.length && el.every(p => m.has(p.pid))) lock(); }
-  function state(){
-    const m = H.commits.get(H.k) || new Map(), r = rem();
-    const pl = [...H.players.values()].map(p => { const o = {i:p.pid, n:p.name, g:p.g}; if(p.away) o.aw = 1; if(H.phase === 'q' || H.phase === 'lock') { if(m.has(p.pid)) o.a = 1; if(p.jr > H.k) o.late = 1; } if(H.rev && H.phase === 'rev'){ const rr = H.rev.res[p.pid]; if(rr){ o.r = rr.ok ? 1 : (rr.ch < 0 ? -1 : 0); o.c = rr.ch; } } if(H.sd && H.contenders && H.contenders.includes(p.pid)) o.sd = 1; if(p.sd) o.sw = p.sd; return o; });
-    const s = {v:1, ph:H.phase, k:H.k, rd:H.round, sd:H.sd ? 1 : 0, rem:Math.round(r*10)/10, dur:QDUR, pl, code:H.code};
-    if(H.q && (H.phase === 'q' || H.phase === 'lock' || H.phase === 'pause' || H.phase === 'rev')){ s.q = {t:H.q.q, o:H.q.opts.map(o => o.t), tier:H.q.tier}; if(H.q.clue && (H.phase !== 'q' && H.phase !== 'pause' || r <= QDUR / 2)) s.q.cl = H.q.clue; }
-    if(H.phase === 'rev' && H.rev) s.rv = {c:H.ci, ex:H.q.ex};
-    if(H.phase === 'end') s.w = H.winners;
-    return s;
-  }
-  let sendTick = 0;
-  async function send(force){
-    const now = Date.now(); if(!force && now - sendTick < 250) return; sendTick = now;
-    try{ await nr.emit('state', state()); H.sendErr = ''; }catch(e){ if(e && e.code === 'not_permitted'){ H.sendErr = 'You need edit access to this game to host. Ask the owner to open the room, or sign in as them.'; draw(); } }
-  }
-  function startRound(){
-    H.round++; H.k++; H.locking = false; H.rev = null;
-    const tier = H.sd ? 'medium' : H.tiers[Math.min(H.round - 1, 4)];
-    H.q = pickQuestion(tier); H.ci = H.q.opts.findIndex(o => o.ok);
-    H.commits.set(H.k, new Map()); H.reveals.set(H.k, new Map());
-    H.phase = 'q'; H.endAt = Date.now() + QDUR * 1000; H.started = true; draw(); send(true);
-  }
-  async function lock(){
-    if(H.phase !== 'q' || H.locking) return; H.locking = true; H.phase = 'lock'; draw(); send(true);
-    const m = H.commits.get(H.k) || new Map(), t0 = Date.now();
-    await new Promise(res => { const iv = setInterval(() => { const rv = H.reveals.get(H.k) || new Map(); if(rv.size >= m.size || Date.now() - t0 > 3500){ clearInterval(iv); res(); } }, 120); });
-    const rv = H.reveals.get(H.k) || new Map(), res = {};
-    for(const pl of H.players.values()){
-      const c = m.get(pl.pid), r = rv.get(pl.pid); let ch = -1, ok = false, at = Infinity;
-      if(c && r && r.ch >= 0 && r.ch < 4 && await sha(H.code + '|' + H.k + '|' + r.ch + '|' + r.n) === c.h){ ch = r.ch; ok = ch === H.ci; at = c.at; }
-      res[pl.pid] = {ch, ok, at};
-    }
-    H.rev = {res}; H.players.forEach(pl => { if(res[pl.pid].ok && !H.sd) pl.g++; });
-    H.phase = 'rev'; decide(res); draw(); send(true);
-  }
-  function decide(res){
-    H.over = false;
-    const P = [...H.players.values()];
-    if(!H.sd){ if(H.round < ROUNDS) return; const mx = Math.max(...P.map(p => p.g)), top = P.filter(p => p.g === mx); if(top.length === 1){ H.winners = [top[0].pid]; H.over = true; } else { H.pendingSD = top.map(p => p.pid); } return; }
-    H.sdRounds++; const C = H.contenders.filter(pid => res[pid] && res[pid].ok);
-    if(C.length === 1){ H.winners = C; H.over = true; }
-    else if(C.length > 1 && H.sdRounds >= 3){ C.sort((a,b) => res[a].at - res[b].at); H.winners = [C[0]]; H.fast = true; H.over = true; }
-    else if(H.sdRounds >= SDMAX){ H.winners = H.contenders.slice(); H.over = true; }
-    if(H.over) P.forEach(p => { if(H.winners.includes(p.pid)) p.sd++; });
-  }
-  function next(){
-    if(H.phase === 'rev'){
-      if(H.over){ H.phase = 'end'; draw(); send(true); return; }
-      if(!H.sd && H.pendingSD){ H.sd = true; H.contenders = H.pendingSD; H.pendingSD = null; }
-      startRound();
+      case 'end': clearInterval(askTimer); tvHide(); tvEnd(m.w); break;
     }
   }
-  function pause(){ if(H.phase === 'q'){ H.pausedRem = rem(); H.phase = 'pause'; } else if(H.phase === 'pause'){ H.endAt = Date.now() + H.pausedRem * 1000; H.phase = 'q'; } draw(); send(true); }
-  function again(){ H.players.forEach(p => { p.g = 0; p.jr = 0; }); H.k += 0; H.round = 0; H.sd = false; H.sdRounds = 0; H.contenders = null; H.winners = []; H.over = false; H.pendingSD = null; H.fast = false; H.tiers = makeTiers(); H.q = null; H.rev = null; H.phase = 'lobby'; draw(); send(true); }
-  H.timer = setInterval(() => { if(H.phase === 'q'){ if(rem() <= 0) lock(); else { updTimer(); send(true); } } else if(Date.now() - sendTick > 2000) send(true); }, 500);
-  function updTimer(){ const t = $('#gtimer'); if(t){ const r = Math.ceil(rem()); t.textContent = r; t.classList.toggle('low', r <= 5); } const cl = $('#gclue'); if(cl && H.q && rem() <= QDUR / 2){ cl.hidden = false; } }
-  const keyH = e => { if(g.hidden || e.target.tagName === 'INPUT') return; if(e.key === ' ' || e.key === 'Enter'){ if(document.activeElement && document.activeElement.tagName === 'BUTTON') return; e.preventDefault(); primary(); } };
-  document.addEventListener('keydown', keyH); cleanup.push(() => document.removeEventListener('keydown', keyH));
-  function primary(){ if(H.phase === 'lobby') { if(eligibleLobby()) startRound(); } else if(H.phase === 'q') lock(); else if(H.phase === 'rev') next(); else if(H.phase === 'end') again(); else if(H.phase === 'pause') pause(); }
-  const eligibleLobby = () => [...H.players.values()].filter(p => !p.away).length >= 1;
-  H.api = {startRound, lock, next, pause, again};
-  window.__grpHost = H;
-  function card(p){
-    let c = 'pcard' + (p.away ? ' away' : ''), sub = '';
-    if(H.phase === 'q' || H.phase === 'lock'){ if(p.jr > H.k) sub = 'Joins next question'; else if((H.commits.get(H.k) || new Map()).has(p.pid)) { c += ' ans'; sub = 'Answered'; } else sub = 'Thinking'; }
-    if(H.phase === 'rev' && H.rev){ const r = H.rev.res[p.pid]; if(r){ if(r.ok){ c += ' rok'; sub = 'Correct'; } else { c += ' rno'; sub = r.ch < 0 ? 'No answer' : 'Wrong'; } } }
-    if(p.away) sub = 'Reconnecting';
-    return `<div class="${c}"><span>${esc(p.name)}${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="g">${H.sd && H.contenders && H.contenders.includes(p.pid) && H.phase !== 'lobby' ? p.g + '·SD' : p.g}</span></div>`;
+  function tvInfo(av, title, sub){
+    const el = $('#tvinfo'); el.innerHTML = (av ? `<img class="av" src="${av}" alt="">` : '') + `<div><b>${esc(title)}</b><span>${esc(sub || '')}</span></div>`; el.hidden = false;
   }
-  function draw(){
-    if(!ctx || ctx !== H) return;
-    const P = [...H.players.values()], m = H.commits.get(H.k) || new Map();
-    const head = `<div class="tvh"><div><small>Room code</small><div class="room" aria-label="Room code ${H.code.split('').join(' ')}">${H.code}</div></div><div class="qr">${QR_SVG}</div><p class="join-how">On your phone, open <b>${URL_TXT}</b> (or scan), tap <b>TV + phones</b>, then <b>Join with code</b> and enter <b>${H.code}</b>.</p></div>`;
-    const mini = H.phase !== 'lobby' && H.phase !== 'end';
-    const head2 = mini ? `<div class="tvh mini"><small>Room</small><span class="room sm">${H.code}</span><small>${P.length} playing</small></div>` : head;
-    let body = '', ctrl = '';
-    const err = H.sendErr ? `<p class="err" role="alert">${esc(H.sendErr)}</p>` : '';
-    if(H.phase === 'lobby'){
-      body = `<h2 class="big">${P.length ? P.length + ' joined' : 'Waiting for players'}</h2><div class="board">${P.map(card).join('')}</div><div class="gcats" id="g-cats" role="radiogroup" aria-label="Category">${[...activeCats(), CAT_ALL].map(c => `<button type="button" role="radio" aria-checked="${c.id === H.cat}" data-c="${c.id}" style="--c:${c.col}">${c.icon || ''}<span>${esc(c.name)}</span></button>`).join('')}</div><p class="note">Five questions, same question for everyone, one goal per correct answer. Level at the end? Sudden death between the leaders.</p>`;
-      ctrl = `<button class="btn" id="g-go" type="button" ${P.filter(p => !p.away).length ? '' : 'disabled'}>Start match</button>`;
-    } else if(H.phase === 'end'){
-      const W = H.winners.map(id => H.players.get(id)).filter(Boolean), rk = P.slice().sort((a,b) => b.g - a.g || ((H.winners.includes(b.pid) ? 1 : 0) - (H.winners.includes(a.pid) ? 1 : 0)));
-      body = `<h2 class="big">${W.length > 1 ? 'Shared win: ' + W.map(w => esc(w.name)).join(' & ') : esc(W[0] ? W[0].name : '') + ' wins'}</h2><p class="tex">${H.sd ? (H.fast ? 'Decided in sudden death by the fastest correct answer.' : 'Decided in sudden death.') : 'Most goals after five questions.'}</p><div class="board">${rk.map(card).join('')}</div>`;
-      ctrl = `<button class="btn" id="g-again" type="button">Rematch</button><button class="btn alt" id="g-end" type="button">Close room</button>`;
-    } else {
-      const r = Math.ceil(rem()), q = H.q, showCl = q.clue && (H.phase === 'rev' || H.phase === 'lock' || rem() <= QDUR / 2);
-      body = `<div class="tvmeta"><span>${H.sd ? '<b>Sudden death</b> · round ' + (H.sdRounds + (H.phase === 'rev' ? 0 : 1)) : 'Question <b>' + H.round + '</b> of ' + ROUNDS}</span><span>${esc(q.tier)}</span><span><b>${m.size}</b> of ${eligible().length} answered</span>${H.phase === 'q' || H.phase === 'pause' ? `<span class="tvt ${r <= 5 ? 'low' : ''}" id="gtimer" aria-label="seconds left">${H.phase === 'pause' ? '⏸' : r}</span>` : ''}</div>
-      <h2 class="tvq">${esc(q.q)}</h2>
-      <div class="topts">${q.opts.map((o,i) => `<div class="topt ${H.phase === 'rev' ? (i === H.ci ? 'ok' : 'no') : ''}"><i>${LETTERS[i]}</i><span>${esc(o.t)}</span></div>`).join('')}</div>
-      <div class="tclue" id="gclue" ${showCl ? '' : 'hidden'}><b>Clue:</b> ${esc(q.clue)}</div>
-      ${H.phase === 'rev' ? `<p class="tex"><b>${LETTERS[H.ci]}. ${esc(q.opts[H.ci].t)}.</b> ${esc(q.ex || '')}</p>` : ''}
-      ${H.phase === 'lock' ? '<p class="tex">Answers locked. Checking…</p>' : ''}${H.phase === 'pause' ? '<p class="tex">Paused. The clock is stopped.</p>' : ''}
-      <div class="board">${P.map(card).join('')}</div>`;
-      if(H.phase === 'q' || H.phase === 'pause') ctrl = `<button class="btn alt" id="g-pause" type="button">${H.phase === 'pause' ? 'Resume' : 'Pause'}</button><button class="btn" id="g-lock" type="button" ${H.phase === 'pause' ? 'disabled' : ''}>Lock answers now</button>`;
-      else if(H.phase === 'rev') ctrl = `<button class="btn" id="g-next" type="button">${H.over ? 'See result' : (H.pendingSD ? 'Sudden death' : 'Next question')}</button>`;
-    }
-    gv.innerHTML = `<div class="tv">${H.conn === false ? '<p class="err" role="alert">Connection to the room lost. Trying to reconnect. Answers sent in the meantime are missed.</p>' : ''}${err}${head2}${body}<div class="ctrls">${ctrl}<button class="btn alt" id="g-quit" type="button">End session</button></div></div>`;
-    const b = id => $('#' + id); if(b('g-go')) b('g-go').onclick = startRound; if(b('g-cats')) b('g-cats').onclick = e => { const x = e.target.closest('button'); if(!x) return; H.cat = x.dataset.c; G.cat = H.cat; draw(); }; if(b('g-pause')) b('g-pause').onclick = pause; if(b('g-lock')) b('g-lock').onclick = lock; if(b('g-next')) b('g-next').onclick = next; if(b('g-again')) b('g-again').onclick = again; if(b('g-end')) b('g-end').onclick = close; b('g-quit').onclick = close;
+  async function tvQuestion(q, reveal){
+    const el = $('#tvq');
+    el.innerHTML = `<p class="eyebrow">${esc(q.cat || '')}</p><h2>${esc(q.q)}</h2><div class="tvopts">${q.opts.map((t,i) => `<div class="tvo ${reveal ? (i === q.right ? 'ok' : (i === q.picked ? 'no' : 'dim')) : ''}"><span class="L">${LETTERS[i]}</span>${esc(t)}</div>`).join('')}</div>` + (reveal ? '' : '<p class="tvlock">Answer locked in\u2026</p>');
+    el.hidden = false; el.classList.toggle('rev', reveal);
+    await sleep(reveal ? 3200 : (QUICK ? 1600 : 3000));
+    el.hidden = true;
   }
-  draw(); send(true);
-}
-
-/* ---------------- PHONE ---------------- */
-async function join(){
-  const code = ($('#jc').value || '').toUpperCase().replace(/[^A-Z]/g, ''), nm = clean($('#jn').value);
-  if(code.length !== 4) return menu('Enter the 4-letter room code shown on the TV.');
-  $('#gerr').textContent = 'Joining…';
-  let nr; try{ nr = await getRoom('g-' + code.toLowerCase()); }catch(e){ return menu(e.message || 'Could not join.'); }
-  let pid = null; try{ pid = sessionStorage.getItem('sk_pid_' + code); }catch(e){} if(!pid){ pid = rid(); try{ sessionStorage.setItem('sk_pid_' + code, pid); }catch(e){} }
-  const P = ctx = {role:'phone', room:nr, code, pid, name:nm, S:null, got:0, sel:-1, mine:{}, view:''};
-  const setP = o => nr.presence(Object.assign({role:'p', pid, name:nm}, o)).catch(() => {});
-  setP({});
-  const unS = nr.on('state', m => { const d = m.data; if(!d || d.v !== 1 || m.isMe) return; P.S = d; P.got = Date.now(); P.endAt = Date.now() + (d.rem || 0) * 1000; onState(); });
-  cleanup.push(unS);
-  const unC = nr.onConnection(c => { P.conn = c; paint(true); }); cleanup.push(unC);
-  const iv = setInterval(tick, 250); cleanup.push(() => clearInterval(iv));
-  const keyP = e => { if(g.hidden || !P.S || P.S.ph !== 'q' || e.target.tagName === 'INPUT') return; const i = 'abcd'.indexOf(e.key.toLowerCase()); if(i >= 0 && $('#popts')) $('#popts').children[i].click(); };
-  document.addEventListener('keydown', keyP); cleanup.push(() => document.removeEventListener('keydown', keyP));
-  async function onState(){
-    const d = P.S, me = d.pl.find(p => p.i === pid);
-    if(d.ph === 'lock' && P.mine[d.k] && !P.mine[d.k].revealed){ const a = P.mine[d.k]; a.revealed = true; setP({rv:{k:d.k, ch:a.ch, n:a.n}}); }
-    if(d.ph === 'q' && P.sel !== -1 && P.lastK !== d.k){ P.sel = -1; }
-    P.lastK = d.k; paint();
+  function tvEnd(w){
+    const P = G.players, order = P.map((p,i) => i).sort((a,b) => (a === w ? -1 : b === w ? 1 : goals(P[b]) - goals(P[a])));
+    const el = $('#tvend');
+    el.innerHTML = `<p class="eyebrow">Full time</p><h2 class="verdict">${esc(P[w].name)} <span style="color:var(--yel)">wins</span></h2><div class="rank">` + order.map(i => `<div class="rrow ${i===w?'w':''}"><img class="av" src="${avatarURL(lookOf(P[i]))}" alt=""><b>${esc(P[i].name)}</b><span class="g">${goals(P[i])}</span></div>`).join('') + '</div>';
+    el.hidden = false; $('#hud').hidden = true;
+    STAGE.winner(P[w]); SFX.cheerBig(); confettiBurst(240, [P[w].kit, '#ffffff', '#ffd21f', '#35d07f']);
   }
-  async function lockIn(){
-    const d = P.S; if(!d || d.ph !== 'q' || P.sel < 0 || P.mine[d.k]) return;
-    const n = rid(), ch = P.sel, h = await sha(code + '|' + d.k + '|' + ch + '|' + n);
-    P.mine[d.k] = {ch, n, h}; await setP({a:{k:d.k, h}}); paint(true);
-  }
-  function tick(){
-    const d = P.S; if(!d) { if(Date.now() - P.start > 9000 && !P.warned){ P.warned = true; paint(true); } return; }
-    const stale = Date.now() - P.got > 7000; if(stale !== P.stale){ P.stale = stale; paint(true); }
-    if(d.ph === 'q'){ const r = Math.max(0, (P.endAt - Date.now()) / 1000), t = $('#ptimer'), b = $('#pbar'); if(t) t.textContent = Math.ceil(r) + 's'; if(b) b.style.width = (100 * r / d.dur) + '%'; }
-  }
-  P.start = Date.now();
-  function paint(force){
-    const d = P.S, me = d && d.pl.find(p => p.i === pid), mine = d && P.mine[d.k];
-    const key = d ? [d.ph, d.k, P.sel, !!mine, P.stale, P.conn, d.q && d.q.cl ? 1 : 0, me ? me.g : '', me ? me.r : ''].join('|') : 'wait|' + P.warned + P.conn;
-    if(!force && key === P.view) return; P.view = key;
-    let h = '';
-    const sub = `${esc(nm || 'You')} · room ${code}`;
-    if(!d){ h = `<div class="ph"><div class="st"><span>${sub}</span></div><h2>${P.warned ? 'No host found for room ' + code : 'Connected. Waiting for the host…'}</h2><p class="note">${P.warned ? 'Check the code on the TV. Make sure the TV is showing the lobby.' : 'Keep this screen open. The match starts when the host presses Start.'}</p></div>`; }
-    else {
-      const conn = (P.conn === false || P.stale) ? '<p class="err" role="alert">Connection lost. Reconnecting. Your last answer is kept if it was already sent.</p>' : '';
-      const sc = me ? me.g : 0;
-      if(d.ph === 'lobby' || d.ph === 'end'){
-        const win = d.ph === 'end' && d.w && d.w.includes(pid);
-        h = `<div class="ph"><div class="st"><span>${sub}</span><span>${sc} goal${sc === 1 ? '' : 's'}</span></div>${conn}<h2>${d.ph === 'end' ? (win ? 'You win!' : 'Match over') : 'You are in'}</h2><p class="note">${d.ph === 'end' ? 'Final score ' + sc + '. Look at the TV for the table.' : 'Waiting for the host to start. ' + d.pl.length + ' player' + (d.pl.length === 1 ? '' : 's') + ' here.'}</p></div>`;
-      } else if(d.q){
-        const q = d.q, ph = d.ph, late = me && me.late, out = d.sd && me && !me.sd;
-        let opts = q.o.map((t,i) => { let c = 'popt'; if(ph === 'rev'){ if(i === d.rv.c) c += ' ok'; else if(mine && mine.ch === i) c += ' no'; } else if(mine && mine.ch === i) c += ' lk'; else if(!mine && P.sel === i) c += ' sel'; const dis = ph !== 'q' || !!mine || late || out || ph === 'pause'; return `<button class="${c}" type="button" data-i="${i}" ${dis ? 'disabled' : ''} aria-label="${LETTERS[i]}, ${esc(t)}"><i>${LETTERS[i]}</i><span>${esc(t)}</span></button>`; }).join('');
-        let status = '';
-        if(late) status = 'You joined mid-question. You are in from the next one.'; else if(out) status = 'Sudden death is between the tied leaders. Watch the TV.';
-        else if(ph === 'q' && !mine) status = P.sel < 0 ? 'Pick an answer, then lock it in.' : 'Lock it in. You cannot change it after.';
-        else if(ph === 'q' && mine) status = 'Locked in. Waiting for the others. Answers stay hidden until the round ends.';
-        else if(ph === 'lock') status = mine ? 'Time. Checking answers…' : 'Time. No answer received.';
-        else if(ph === 'pause') status = 'Paused by the host.';
-        let res = '';
-        if(ph === 'rev'){ const r = me ? me.r : undefined; res = `<div class="res ${r === 1 ? 'good' : 'bad'}">${r === 1 ? 'Correct' : (r === -1 || r === undefined ? 'No answer' : 'Not quite')}</div><p class="note">${esc(d.rv.ex || '')}</p>`; }
-        h = `<div class="ph"><div class="st"><span>${d.sd ? 'Sudden death' : 'Question ' + d.rd + ' of 5'} · ${esc(q.tier)}</span><span>${sc} goal${sc === 1 ? '' : 's'}</span></div>${conn}${ph === 'q' ? '<div class="bar"><b id="pbar"></b></div><div class="st"><span></span><span id="ptimer"></span></div>' : ''}<h2>${esc(q.t)}</h2>${q.cl ? `<p class="tclue"><b>Clue:</b> ${esc(q.cl)}</p>` : ''}<div class="popts" id="popts">${opts}</div>${ph === 'q' && !mine && !late && !out ? `<button class="btn" id="plock" type="button" ${P.sel < 0 ? 'disabled' : ''}>Lock in</button>` : ''}<p class="note" role="status">${status}</p>${res}</div>`;
-      }
-    }
-    gv.innerHTML = h;
-    const po = $('#popts'); if(po) [...po.children].forEach(b => b.onclick = () => { if(b.disabled) return; P.sel = +b.dataset.i; paint(true); const nb = $('#popts') && $('#popts').children[P.sel]; if(nb) nb.focus(); });
-    const pl = $('#plock'); if(pl) pl.onclick = lockIn;
-    tick();
-  }
-  paint(true);
-}
+  return api;
 })();
+TVHOOK = TVL;
+
+/* ---- phone UI: Play on TV ---- */
+$('#tvBtn').hidden = false;
+$('#tvBtn').onclick = async () => {
+  if(TVL.on){ const v = await dialog({title:'Playing on the TV', html:'<p class="why">The stadium is on the TV. This phone shows the questions.</p>', btns:[{t:'Keep playing on TV', v:1},{t:'Disconnect', v:2, link:true}]}); if(v === 2) TVL.disconnect(); return; }
+  const tvURL = location.origin + location.pathname.replace(/[^/]*$/, '') + 'tv';
+  const castOK = !!window.PresentationRequest;
+  const pr = dialog({title:'Play on the TV', html:`<ol class="tvsteps"><li>On the TV's web browser, or a laptop plugged into the TV, open<br><b class="url">${esc(tvURL.replace(/^https?:\/\//, ''))}</b></li><li>Scan the code on the TV with this phone, or type it here:</li></ol><input id="tvCodeIn" class="codein" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="CODE" value=""><p class="why" id="tvErr"></p>${castOK ? '<p class="why">Got a Chromecast? Try <b>Cast to TV</b>: it opens the TV screen on it for you.</p>' : ''}`,
+    btns:[{t:'Connect', v:1}, ...(castOK ? [{t:'Cast to TV', v:3}] : []), {t:'Cancel', v:2, link:true}]});
+  const v = await pr; if(v === 2 || v === undefined) return;
+  let code = ($('#tvCodeIn') && $('#tvCodeIn').value) || '';
+  if(v === 3){
+    code = Array.from({length:4}, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[rand(31)]).join('');
+    try{ const req = new PresentationRequest([location.origin + location.pathname + '?tv=' + code]); await req.start(); }catch(e){ await dialog({title:'Could not cast', html:'<p class="why">No cast device answered. Open the TV page in the TV\u2019s browser instead.</p>', btns:[{t:'OK', v:1}]}); return; }
+  }
+  try{ await TVL.connect(code); await dialog({title:'Connected!', html:'<p class="why">The stadium is on the TV now. Set up the players here and kick off.</p>', btns:[{t:'Let\u2019s go', v:1}]}); }
+  catch(e){ await dialog({title:'Not connected', html:`<p class="why">${esc(e.message || 'Something went wrong.')}</p>`, btns:[{t:'OK', v:1}]}); }
+};
+{ const q = new URLSearchParams(location.search);
+  if(q.has('tv')) TVL.startTV(q.get('tv') || '');
+  else if(q.get('join')){ const c = q.get('join'); history.replaceState(null, '', location.pathname);
+    setTimeout(async () => { try{ await TVL.connect(c); await dialog({title:'Connected to the TV', html:'<p class="why">Set up the players here and kick off. The action plays on the TV.</p>', btns:[{t:'Let\u2019s go', v:1}]}); }catch(e){ await dialog({title:'Not connected', html:`<p class="why">${esc(e.message)}</p>`, btns:[{t:'OK', v:1}]}); } }, 600); }
+}
 </script>
 <script>
 /* ---------- home-screen web app: offline cache, install help, durable storage ---------- */
