@@ -1688,7 +1688,7 @@ TVHOOK = TVL;
 $('#tvBtn').hidden = false;
 $('#tvBtn').onclick = async () => {
   if(TVL.on){ const v = await dialog({title:'Playing on the TV', html:'<p class="why">The stadium is on the TV. This phone shows the questions.</p>', btns:[{t:'Keep playing on TV', v:1},{t:'Disconnect', v:2, link:true}]}); if(v === 2) TVL.disconnect(); return; }
-  const tvURL = location.origin + location.pathname.replace(/[^/]*$/, '') + 'tv';
+  const tvURL = location.hostname.endsWith('github.io') ? location.origin + '/tv' : location.origin + location.pathname.replace(/[^/]*$/, '') + 'tv';
   const castOK = !!window.PresentationRequest;
   const pr = dialog({title:'Play on the TV', html:`<ol class="tvsteps"><li>On the TV's web browser, or a laptop plugged into the TV, open<br><b class="url">${esc(tvURL.replace(/^https?:\/\//, ''))}</b></li><li>Scan the code on the TV with this phone, or type it here:</li></ol><input id="tvCodeIn" class="codein" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="CODE" value=""><p class="why" id="tvErr"></p>${castOK ? '<p class="why">Got a Chromecast? Try <b>Cast to TV</b>: it opens the TV screen on it for you.</p>' : ''}`,
     btns:[{t:'Connect', v:1}, ...(castOK ? [{t:'Cast to TV', v:3}] : []), {t:'Cancel', v:2, link:true}]});
